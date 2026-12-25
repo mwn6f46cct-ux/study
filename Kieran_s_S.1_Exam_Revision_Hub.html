@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kieran's S.1 Exam Revision Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Noto Sans TC', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.dark body {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    html.dark input[type="range"].lab-slider {
+      background: #334155;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+    .panel-anim {
+      animation: fadeUp 0.2s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popPulse {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .pop-pulse {
+      animation: popPulse 0.28s ease-out;
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -12px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: fall 1.4s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-8 transition-colors duration-200">
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-800 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 10l2.5 2.5L16 8"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">Kieran's S.1 Exam Revision Hub</h1>
+            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold border border-indigo-100 dark:border-indigo-800 shrink-0">HKFYG LSKC • S.1B (21)</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Mission Control • 1st Exam &amp; Mock Prep 2026–27</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="hdrStreak" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] sm:text-xs font-bold border border-amber-200 dark:border-amber-800" title="Daily Streak">🔥 1d</span>
+        <span id="hdrXp" class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800" title="Level & XP">Lv.1 • 0 XP</span>
+        <button id="openBadgesBtn" class="min-h-[38px] px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold border border-slate-200 dark:border-slate-700 transition-colors" title="Badges">
+          🏅 <span id="hdrBadgeCount">0</span>
+        </button>
+        <button id="darkModeBtn" class="min-h-[38px] w-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-sm border border-slate-200 dark:border-slate-700 transition-colors" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          🌙
+        </button>
+        <button id="openSettingsBtn" class="min-h-[38px] px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold border border-slate-200 dark:border-slate-700 transition-colors" title="Settings & Backup">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="hidden md:block max-w-6xl mx-auto px-6 pb-2" aria-label="Primary Navigation">
+      <div class="flex gap-1.5">
+        <button data-nav="hub" class="nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold transition-all">🏠 Hub</button>
+        <button data-nav="practice" class="nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold transition-all">🎯 Practice</button>
+        <button data-nav="heatmap" class="nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold transition-all">🌡️ Heatmap</button>
+        <button data-nav="labs" class="nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold transition-all">🧪 Labs</button>
+        <button data-nav="scope" class="nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold transition-all">📋 Scope</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ==================== TAB 1: HUB ==================== -->
+    <section id="view-hub" class="panel-anim space-y-5">
+      <!-- Greeting Hero + KPI Pills -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-gradient-to-br from-slate-900 via-indigo-900 to-indigo-700 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold tracking-wide uppercase">
+              <span>⚡</span><span>HKFYG LSKC • S.1B (21)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Ready to train, Kieran?</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+              Short, focused sprints beat cramming. Pick a duration below and knock out your priority Red topics first.
+            </p>
+          </div>
+          <!-- XP Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="hubLevelTitle">Lv.1 • Warm-Up</span>
+              <span id="hubXpProgressText">0 / 200 XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="hubXpBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Live KPI Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Daily Streak</span>
+            <div id="kpiStreak" class="text-2xl font-extrabold text-amber-500 mt-1">1 Day</div>
+            <span class="text-[11px] text-slate-400">Keep it rolling</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Weak Topics (Red)</span>
+            <div id="kpiWeakCount" class="text-2xl font-extrabold text-rose-500 mt-1">0</div>
+            <span id="kpiVaultCount" class="text-[11px] text-slate-400">0 in Mistake Vault</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Checklist Done</span>
+            <div id="kpiChecklistPct" class="text-2xl font-extrabold text-emerald-500 mt-1">0%</div>
+            <span class="text-[11px] text-slate-400">Across 9 subjects</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Accuracy</span>
+            <div id="kpiAccuracy" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0%</div>
+            <span id="kpiTotalAns" class="text-[11px] text-slate-400">0 answered</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Session Launcher Card -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold">Quick Session Launcher</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Configure your mission and jump straight into timed practice.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[40px] px-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <input id="optShowTimer" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Show Countdown Timer</span>
+          </label>
+        </div>
+
+        <!-- Step 1: Subject -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Choose Subject</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button data-subj="mixed" class="subj-btn min-h-[48px] px-4 rounded-xl text-sm font-bold border-2 transition-all">🧠 Mixed Smart Review</button>
+            <button data-subj="math" class="subj-btn min-h-[48px] px-4 rounded-xl text-sm font-bold border-2 transition-all">📐 Mathematics (EMI)</button>
+            <button data-subj="chinese" class="subj-btn min-h-[48px] px-4 rounded-xl text-sm font-bold border-2 transition-all">📖 Chinese Language</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Duration -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Choose Duration</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button data-dur="10" class="dur-btn min-h-[76px] p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold">10 min • Quick Sprint</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Fast</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">6 MCQ • Heavy focus on weak spots</p>
+            </button>
+            <button data-dur="20" class="dur-btn min-h-[76px] p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold">20 min • Standard Run</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">Recommended</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">6 MCQ + 2 Short Questions</p>
+            </button>
+            <button data-dur="30" class="dur-btn min-h-[76px] p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold">30 min • Deep Drill</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold">Exam Sim</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">6 MCQ + 4 Short Questions</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Focus Mode -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">3. Choose Focus Mode</div>
+          <div class="flex flex-wrap gap-2">
+            <button data-mode="weak" class="mode-btn min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all">🎯 Weak Spots First</button>
+            <button data-mode="vault" class="mode-btn min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all">🔄 Mistake Vault Only</button>
+            <button data-mode="all" class="mode-btn min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-all">📚 All Topics</button>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <label for="topicSelect" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Or pick a specific topic:</label>
+            <select id="topicSelect" class="flex-1 max-w-md min-h-[42px] px-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">-- Any Topic (Use Focus Mode above) --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-700 flex justify-end">
+          <button id="startMissionBtn" class="w-full sm:w-auto min-h-[52px] px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-extrabold text-base shadow-md shadow-indigo-200 dark:shadow-none transition-all">
+            🚀 Start Mission
+          </button>
+        </div>
+      </div>
+
+      <!-- Priority Red Topics + Quick Lab Jumps -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold">Priority Red Topics to Fix Now</h3>
+            <button onclick="navigate('heatmap')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">View Heatmap →</button>
+          </div>
+          <div id="hubPriorityList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 space-y-3">
+          <h3 class="text-base font-extrabold">Interactive Labs</h3>
+          <button onclick="openLab('tank')" class="w-full min-h-[52px] p-3 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-left transition-all">
+            <div><div class="text-sm font-bold">💧 Prism Tank &amp; Overflow Lab</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Ch.7 Q4/Q7 + Stepped Tank</div></div>
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">→</span>
+          </button>
+          <button onclick="openLab('melt')" class="w-full min-h-[52px] p-3 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-left transition-all">
+            <div><div class="text-sm font-bold">🧊 Melt &amp; Recast Lab</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Ch.7 Q5 &amp; Q9 Volume vs TSA</div></div>
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">→</span>
+          </button>
+          <button onclick="openLab('letter')" class="w-full min-h-[52px] p-3 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-left transition-all">
+            <div><div class="text-sm font-bold">✉️ Leave Letter Format Detective</div><div class="text-[11px] text-slate-500 dark:text-slate-400">HKFYG Rubric #1–#6 Check</div></div>
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRACTICE ==================== -->
+    <section id="view-practice" class="panel-anim hidden space-y-4">
+      <div id="practiceEmpty" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 text-center space-y-4">
+        <div class="text-4xl">🎯</div>
+        <h2 class="text-lg font-extrabold">No Active Mission</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Start a 10, 20, or 30 minute session from the Hub, or tap any topic on the Heatmap.</p>
+        <button onclick="navigate('hub')" class="min-h-[46px] px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Go to Hub</button>
+      </div>
+
+      <div id="practiceActive" class="hidden space-y-4">
+        <!-- Session HUD -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="pracCounter" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Q 1 / 8</span>
+              <span id="pracMeta" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-bold">Math • Ch.1</span>
+              <span id="pracType" class="px-2 py-0.5 rounded-md bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 text-[11px] font-bold border border-violet-200 dark:border-violet-800">MCQ</span>
+              <span id="pracDiff" class="text-xs text-amber-500 font-bold">★★☆</span>
+              <span id="pracMissedTag" class="hidden px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-bold">Previously Missed</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pracCombo" class="hidden px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold border border-emerald-200 dark:border-emerald-800">Combo ×2</span>
+              <div id="pracTimerWrap" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-xs font-extrabold">
+                <span>⏱️</span><span id="pracTimerText">10:00</span>
+                <button id="pracPauseBtn" class="ml-1 text-indigo-600 dark:text-indigo-400 hover:underline">Pause</button>
+                <button id="pracHideTimerBtn" class="ml-1 text-slate-400 hover:text-slate-600" title="Hide Timer">Hide</button>
+              </div>
+              <button id="pracFinishEarlyBtn" class="min-h-[34px] px-2.5 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">End</button>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden">
+            <div id="pracBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="pracCard" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4"></div>
+      </div>
+
+      <!-- Session Summary -->
+      <div id="practiceSummary" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-8 shadow-sm text-center space-y-5 panel-anim"></div>
+    </section>
+
+    <!-- ==================== TAB 3: HEATMAP & MISTAKE VAULT ==================== -->
+    <section id="view-heatmap" class="panel-anim hidden space-y-5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Mastery Heatmap</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">🔴 &lt;60% Needs Focus • 🟡 60–84% Building Up • 🟢 ≥85% Solid • ⚪ Not Tested Yet</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-hf="all" class="hf-btn min-h-[38px] px-3 rounded-xl text-xs font-bold">All</button>
+          <button data-hf="math" class="hf-btn min-h-[38px] px-3 rounded-xl text-xs font-bold">Mathematics</button>
+          <button data-hf="chinese" class="hf-btn min-h-[38px] px-3 rounded-xl text-xs font-bold">Chinese Language</button>
+        </div>
+      </div>
+
+      <div id="heatmapContainer" class="space-y-5"></div>
+
+      <!-- Mistake Vault -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Mistake Vault</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Answer a missed item correctly 2 times in a row to clear it.</p>
+          </div>
+          <button id="retestVaultBtn" class="min-h-[44px] px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+            🔄 Retest Vault
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-vf="all" class="vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold">All</button>
+          <button data-vf="math" class="vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold">Mathematics</button>
+          <button data-vf="chinese" class="vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold">Chinese Language</button>
+          <button data-vf="cleared" class="vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold">Cleared</button>
+        </div>
+        <div id="vaultList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: INTERACTIVE LABS ==================== -->
+    <section id="view-labs" class="panel-anim hidden space-y-5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-2 flex flex-wrap gap-2">
+        <button data-lab="tank" class="lab-btn min-h-[44px] px-4 rounded-xl text-sm font-bold">💧 Prism Tank &amp; Overflow Lab</button>
+        <button data-lab="melt" class="lab-btn min-h-[44px] px-4 rounded-xl text-sm font-bold">🧊 Melt &amp; Recast Lab</button>
+        <button data-lab="letter" class="lab-btn min-h-[44px] px-4 rounded-xl text-sm font-bold">✉️ Leave Letter Format Detective</button>
+      </div>
+
+      <!-- Lab 1: Prism Tank & Overflow -->
+      <div id="lab-tank" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button data-tmode="rect" class="tmode-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border">Rectangular Tank (Q4 / Q7)</button>
+            <button data-tmode="stepped" class="tmode-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border">Two-Tier Stepped Tank</button>
+          </div>
+          <button id="saveSnapBtn" class="min-h-[40px] px-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">
+            📌 Save Snapshot A
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
+            <svg id="tankSvg" viewBox="0 0 460 280" class="w-full h-auto max-h-[320px]"></svg>
+            <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span>Water Volume</span><span id="tankVolLabel" class="text-indigo-600 dark:text-indigo-400">5775 cm³</span>
+                </div>
+                <input id="tankVolSlider" type="range" min="0" max="8400" step="75" value="5775" class="lab-slider" />
+              </div>
+              <div id="prismSliderWrap">
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span>Submerged Triangular Prisms (140 cm³ each)</span><span id="tankPrismLabel" class="text-amber-600 dark:text-amber-400">0 prisms</span>
+                </div>
+                <input id="tankPrismSlider" type="range" min="0" max="20" step="1" value="0" class="lab-slider" />
+              </div>
+            </div>
+          </div>
+          <div id="tankStats" class="lg:col-span-5 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Melt & Recast -->
+      <div id="lab-melt" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button data-preset="q5" class="melt-preset-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border">Preset 1: Triangular Prism → Cuboid (Q5)</button>
+          <button data-preset="q9" class="melt-preset-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border">Preset 2: Two Cubes → Cuboid (Q9)</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
+            <svg id="meltSvg" viewBox="0 0 460 220" class="w-full h-auto"></svg>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs sm:text-sm font-bold">
+                <span>Adjust Recast Cuboid Height (h)</span>
+                <span id="meltHLabel" class="text-indigo-600 dark:text-indigo-400">31 cm</span>
+              </div>
+              <input id="meltHSlider" type="range" min="2" max="42" step="1" value="31" class="lab-slider" />
+              <button id="meltExactBtn" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Snap to Exact Match</button>
+            </div>
+          </div>
+          <div id="meltStats" class="lg:col-span-5 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Lab 3: Leave Letter Format Detective -->
+      <div id="lab-letter" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold">Leave Letter Format Detective</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tap every line containing a HKFYG formatting deduction (#1–#6) to flag &amp; fix it, then click Check Format.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="checkLetterBtn" class="min-h-[42px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Check Format</button>
+            <button id="resetLetterBtn" class="min-h-[42px] px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Reset</button>
+          </div>
+        </div>
+        <div id="letterScore" class="text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"></div>
+        <div id="letterDraft" class="bg-[#fffdf7] text-slate-900 rounded-2xl border-2 border-amber-200 p-5 sm:p-7 space-y-3 font-serif text-sm sm:text-base shadow-inner"></div>
+        <div id="letterFeedback" class="hidden space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SCOPE ==================== -->
+    <section id="view-scope" class="panel-anim hidden space-y-5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold">Full 9-Subject S.1 Exam Scope</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">HKFYG Lee Shau Kee College • 1st Exam &amp; Mock Exam 2627</p>
+          </div>
+          <span id="scopeOverallPct" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden">
+          <div id="scopeOverallBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="scopeSearch" type="text" placeholder="Search subject or topic (e.g., Algebra, Egypt, 木蘭辭)..." class="flex-1 min-h-[44px] px-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="flex flex-wrap gap-1.5">
+            <button data-sf="all" class="sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold">All Subjects</button>
+            <button data-sf="ready" class="sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold">Ready</button>
+            <button data-sf="pending" class="sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold">Pending Materials</button>
+            <button data-sf="completed" class="sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold">Completed</button>
+          </div>
+        </div>
+      </div>
+      <div id="scopeList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around items-center px-1 py-1.5" aria-label="Mobile Navigation">
+    <button data-nav="hub" class="m-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-bold"><span class="text-lg leading-none mb-0.5">🏠</span>Hub</button>
+    <button data-nav="practice" class="m-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-bold"><span class="text-lg leading-none mb-0.5">🎯</span>Practice</button>
+    <button data-nav="heatmap" class="m-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-bold"><span class="text-lg leading-none mb-0.5">🌡️</span>Heatmap</button>
+    <button data-nav="labs" class="m-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-bold"><span class="text-lg leading-none mb-0.5">🧪</span>Labs</button>
+    <button data-nav="scope" class="m-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-bold"><span class="text-lg leading-none mb-0.5">📋</span>Scope</button>
+  </nav>
+
+  <!-- Badges Modal -->
+  <div id="badgesModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">🏅 Unlocked Badges</h3>
+        <button id="closeBadgesBtn" class="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+      <div id="badgesGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">⚙️ Settings &amp; Progress Backup</h3>
+        <button id="closeSettingsBtn" class="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        All progress is saved automatically in your browser (<code>localStorage</code>). Export a backup before adding new question batches or switching devices.
+      </p>
+      <div class="space-y-2.5">
+        <button id="exportBtn" class="w-full min-h-[46px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Export Backup (JSON)</button>
+        <label class="w-full min-h-[46px] px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm font-bold flex items-center justify-center cursor-pointer">
+          Import Backup (JSON)
+          <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="resetDemoBtn" class="w-full min-h-[46px] px-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-sm font-bold">Reset Demo Data</button>
+      </div>
+      <div id="resetConfirmBox" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 space-y-2.5">
+        <p class="text-xs font-bold text-rose-800 dark:text-rose-200">Reset all progress back to Batch 1 diagnostic baseline?</p>
+        <div class="flex justify-end gap-2">
+          <button id="cancelResetBtn" class="min-h-[36px] px-3 rounded-lg bg-white dark:bg-slate-800 text-xs font-bold border">Cancel</button>
+          <button id="confirmResetBtn" class="min-h-[36px] px-3 rounded-lg bg-rose-600 text-white text-xs font-bold">Confirm Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-lg pop-pulse"></div>
+
+  <script>
+    // =========================================================================
+    // 1. TOPICS, BADGES, LEVELS & SCOPE
+    // =========================================================================
+    const STORAGE_KEY = 'kieran_s1_hub_v2_en';
+
+    const LEVELS = [
+      { min: 0, title: 'Lv.1 • Warm-Up' },
+      { min: 200, title: 'Lv.2 • Sharpshooter' },
+      { min: 500, title: 'Lv.3 • Tactician' },
+      { min: 900, title: 'Lv.4 • Exam Ace' }
+    ];
+
+    const BADGES = [
+      { id: 'first', icon: '🚀', name: 'First Sprint', desc: 'Complete your first session' },
+      { id: 'streak5', icon: '🔥', name: '5-Streak', desc: 'Reach a 5-answer combo' },
+      { id: 'sign', icon: '🕵️', name: 'Sign Detective', desc: 'Master a Ch.2 directed numbers item' },
+      { id: 'decoder', icon: '📜', name: 'Classical Decoder', desc: 'Answer 2 Classical Chinese items right' },
+      { id: 'format', icon: '✉️', name: 'Format Perfectionist', desc: 'Score 6/6 in Leave Letter Detective' },
+      { id: 'geo', icon: '📐', name: 'Prism Explorer', desc: 'Solve a Ch.7 area/volume question' }
+    ];
+
+    const TOPICS = [
+      { id: 'm-ch1-ops', subject: 'math', name: 'Ch.1 Fractions & Operations' },
+      { id: 'm-ch1-mix', subject: 'math', name: 'Ch.1 Mixed Fraction & Decimal' },
+      { id: 'm-ch1-div', subject: 'math', name: 'Ch.1 Divisibility Tests' },
+      { id: 'm-ch1-pow', subject: 'math', name: 'Ch.1 Powers & Negative Signs' },
+      { id: 'm-ch2-mix', subject: 'math', name: 'Ch.2 Directed Numbers Mixed Ops' },
+      { id: 'm-ch2-adv', subject: 'math', name: 'Ch.2 Complex Ops & Word Problems' },
+      { id: 'm-ch3', subject: 'math', name: 'Ch.3 Algebra & Linear Equations' },
+      { id: 'm-ch4', subject: 'math', name: 'Ch.4 Sequences & Formulae' },
+      { id: 'm-ch5', subject: 'math', name: 'Ch.5 Percentages, Profit & Loss' },
+      { id: 'm-ch7', subject: 'math', name: 'Ch.7 Areas, Volumes & Prisms' },
+      { id: 'c-vocab', subject: 'chinese', name: '文言實詞 (晏子與鑿壁偷光)' },
+      { id: 'c-trans', subject: 'chinese', name: '文言翻譯與理解 (齊景公/晏子)' },
+      { id: 'c-theme', subject: 'chinese', name: '課文主旨與人物分析 (木蘭辭/孫中山)' },
+      { id: 'c-classic', subject: 'chinese', name: '課外經典常識 (登樂遊原/鑿壁偷光)' },
+      { id: 'c-letter', subject: 'chinese', name: '實用文格式 (請假信)' },
+      { id: 'c-suo', subject: 'chinese', name: '文言虛詞 (所)' }
+    ];
+
+    const SCOPE_LIST = [
+      { id: 's-chi', name: 'Chinese Language', status: 'ready', tag: 'Ready • Practice Live', items: [
+        'Reading: 《木蘭辭》、《平民總統孫中山》、《傷仲永》',
+        'Extra Classical: 《長歌行》、《鑿壁偷光》',
+        'Tang Poems: 《登樂遊原》、《從軍行》',
+        'Language Usage: Parts of speech, Rhetorical devices, Classical Chinese basics',
+        'Writing: 記敘 / 抒情 / 敍事寫人, 請假信 / 啟事'
+      ]},
+      { id: 's-eng', name: 'English Language', status: 'pending', tag: 'Awaiting Batch 3: Module 2 Vocab', items: [
+        'Paper 1: Reading, Mixed Tenses (Simple Past & Present Perfect), Relative Clauses, Although/but, Proofreading',
+        'Paper 1 Sec C: Vocabulary from Module 2 cover page',
+        'Paper 2: Short story (personified characters) & Diary entry',
+        'Paper 3: Listening & Integrated Task'
+      ]},
+      { id: 's-math', name: 'Mathematics', status: 'ready', tag: 'Ready • Full Worksheet Live', items: [
+        'Book 1A Ch.1: Fractions, Decimals, Divisibility & Powers',
+        'Book 1A Ch.2: Directed Numbers',
+        'Book 1A Ch.3: Algebra & Linear Equations',
+        'Book 1A Ch.4: Sequences & Formulae',
+        'Book 1A Ch.5: Percentages, Profit & Loss',
+        'Book 1B Ch.7: Areas & Volumes of Prisms'
+      ]},
+      { id: 's-ces', name: 'CES', status: 'pending', tag: 'Awaiting Batch 3: TOC & Notes', items: ['Textbook P.6–30', 'Textbook P.49–115'] },
+      { id: 's-is', name: 'Integrated Science (IS)', status: 'pending', tag: 'Awaiting Batch 3: Summary Pages', items: ['Ch. 1.1–1.6', 'Ch. 2.1–2.3', 'Ch. 6.1–6.6'] },
+      { id: 's-chist', name: 'Chinese History', status: 'pending', tag: 'Awaiting Batch 3: TOC & Notes', items: ['Textbook P.44–83'] },
+      { id: 's-hist', name: 'History', status: 'pending', tag: 'Awaiting Batch 3: Quizzes & Dictations', items: ['Textbook p.6–31 (What is history, Stone Ages, Ancient Egypt)', 'All related assignments, dictations & quizzes'] },
+      { id: 's-geo', name: 'Geography', status: 'pending', tag: 'Awaiting Batch 3: C1 SDL & Quizzes', items: ['Textbook C1: Unit 1–4', 'Assignments, SDL, dictation & quiz'] },
+      { id: 's-cl', name: 'Computer Literacy', status: 'pending', tag: 'Optional Notes', items: ['Google Drive, Doc, Form, Spreadsheet', 'Apps Script & AI literacy'] }
+    ];
+
+    // =========================================================================
+    // 2. CRISP INLINE SVG DIAGRAMS (DARK-MODE FRIENDLY)
+    // =========================================================================
+    function getDiagramSvg(key) {
+      const m = {
+        'q48': `<svg viewBox="0 0 340 165" class="w-full max-w-[340px] h-auto mx-auto">
+          <polygon points="55,30 95,30 190,30 270,85 270,130 55,130" fill="#e0e7ff" stroke="#3730a3" stroke-width="2.2"/>
+          <line x1="95" y1="30" x2="95" y2="130" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="190" y1="30" x2="190" y2="130" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <text x="48" y="135" font-size="11" font-weight="700" fill="currentColor">B</text>
+          <text x="90" y="23" font-size="11" font-weight="700" fill="currentColor">A</text>
+          <text x="187" y="23" font-size="11" font-weight="700" fill="currentColor">E</text>
+          <text x="275" y="88" font-size="11" font-weight="700" fill="currentColor">D</text>
+          <text x="275" y="135" font-size="11" font-weight="700" fill="currentColor">C</text>
+          <text x="91" y="146" font-size="11" font-weight="700" fill="currentColor">F</text>
+          <text x="186" y="146" font-size="11" font-weight="700" fill="currentColor">G</text>
+          <text x="100" y="82" font-size="11" font-weight="700" fill="#3730a3">18 cm</text>
+          <text x="276" y="112" font-size="11" font-weight="700" fill="#4f46e5">9 cm</text>
+          <text x="68" y="123" font-size="10" font-weight="700" fill="#1e293b">4</text>
+          <text x="132" y="123" font-size="10" font-weight="700" fill="#1e293b">15 cm</text>
+          <text x="218" y="123" font-size="10" font-weight="700" fill="#1e293b">12 cm</text>
+        </svg>`,
+        'q49': `<svg viewBox="0 0 300 165" class="w-full max-w-[300px] h-auto mx-auto">
+          <polygon points="85,70 150,22 215,70" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <rect x="85" y="70" width="130" height="65" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+          <line x1="150" y1="22" x2="150" y2="70" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <text x="147" y="16" font-size="11" font-weight="700" fill="currentColor">E</text>
+          <text x="72" y="74" font-size="11" font-weight="700" fill="currentColor">A</text>
+          <text x="220" y="74" font-size="11" font-weight="700" fill="currentColor">D</text>
+          <text x="72" y="140" font-size="11" font-weight="700" fill="currentColor">B</text>
+          <text x="220" y="140" font-size="11" font-weight="700" fill="currentColor">C</text>
+          <text x="155" y="52" font-size="11" font-weight="700" fill="#b45309">x cm</text>
+          <text x="222" y="106" font-size="11" font-weight="700" fill="currentColor">6 cm</text>
+          <text x="135" y="153" font-size="11" font-weight="700" fill="currentColor">12 cm</text>
+        </svg>`,
+        'q50': `<svg viewBox="0 0 300 150" class="w-full max-w-[300px] h-auto mx-auto">
+          <polygon points="65,65 215,65 215,120 65,120" fill="#bae6fd" fill-opacity="0.75" stroke="#0284c7" stroke-width="1.5"/>
+          <polygon points="65,65 95,45 245,45 215,65" fill="#e0f2fe" fill-opacity="0.85" stroke="#0284c7" stroke-width="1.5"/>
+          <polyline points="65,30 65,120 215,120 215,30" fill="none" stroke="#64748b" stroke-width="2.2"/>
+          <polyline points="65,30 95,12 245,12 215,30" fill="none" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="245" y1="12" x2="245" y2="100" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="215" y1="120" x2="245" y2="100" stroke="#64748b" stroke-width="1.8"/>
+          <text x="122" y="138" font-size="12" font-weight="700" fill="currentColor">30 cm</text>
+          <text x="236" y="122" font-size="11" font-weight="700" fill="currentColor">10 cm</text>
+          <text x="140" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">V = 3300 cm³</text>
+        </svg>`,
+        'q51': `<svg viewBox="0 0 380 140" class="w-full max-w-[380px] h-auto mx-auto">
+          <polygon points="35,105 35,35 125,105" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/>
+          <polygon points="35,35 70,18 160,88 125,105" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.8"/>
+          <text x="10" y="75" font-size="11" font-weight="700" fill="currentColor">9 cm</text>
+          <text x="68" y="122" font-size="11" font-weight="700" fill="currentColor">15 cm</text>
+          <text x="146" y="102" font-size="11" font-weight="700" fill="currentColor">4 cm</text>
+          <text x="188" y="75" font-size="22" font-weight="900" fill="#6366f1">→</text>
+          <rect x="235" y="45" width="90" height="60" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+          <polygon points="235,45 262,28 352,28 325,45" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+          <polygon points="325,45 352,28 352,88 325,105" fill="#fcd34d" stroke="#92400e" stroke-width="1.8"/>
+          <text x="205" y="80" font-size="11" font-weight="700" fill="currentColor">h cm</text>
+          <text x="268" y="122" font-size="11" font-weight="700" fill="currentColor">9 cm</text>
+          <text x="342" y="102" font-size="11" font-weight="700" fill="currentColor">5 cm</text>
+        </svg>`,
+        'q52': `<svg viewBox="0 0 300 170" class="w-full max-w-[300px] h-auto mx-auto">
+          <path d="M90,45 L120,45 L120,108 L150,108 L150,45 L180,45 L180,142 L90,142 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <polygon points="90,45 120,25 150,25 120,45" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="150,45 180,25 210,25 180,45" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="180,45 210,25 210,122 180,142" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+          <text x="76" y="96" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">x cm</text>
+          <text x="155" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">6 cm</text>
+          <text x="135" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">3 cm</text>
+          <text x="135" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">3×3</text>
+        </svg>`,
+        'q53': `<svg viewBox="0 0 380 140" class="w-full max-w-[380px] h-auto mx-auto">
+          <rect x="30" y="45" width="130" height="60" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+          <polyline points="30,25 30,105 160,105 160,25" fill="none" stroke="#64748b" stroke-width="2.2"/>
+          <text x="95" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">35 × 15 cm</text>
+          <text x="24" y="68" text-anchor="end" font-size="10" font-weight="700" fill="currentColor">16</text>
+          <text x="95" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">5775 cm³</text>
+          <text x="195" y="72" font-size="16" font-weight="900" fill="#6366f1">+15×</text>
+          <polygon points="265,100 265,45 315,100" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+          <polygon points="265,45 290,32 340,87 315,100" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+          <text x="258" y="76" text-anchor="end" font-size="10" font-weight="700" fill="currentColor">8</text>
+          <text x="290" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">5 cm</text>
+          <text x="336" y="100" font-size="10" font-weight="700" fill="currentColor">7 cm</text>
+        </svg>`,
+        'q54': `<svg viewBox="0 0 320 155" class="w-full max-w-[320px] h-auto mx-auto">
+          <polygon points="70,40 165,65 165,125 70,125" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/>
+          <polygon points="70,40 105,22 200,47 165,65" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.8"/>
+          <polygon points="165,65 200,47 200,107 165,125" fill="#a5b4fc" stroke="#3730a3" stroke-width="1.8"/>
+          <text x="62" y="88" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">15 cm</text>
+          <text x="118" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">x cm</text>
+          <text x="160" y="34" font-size="11" font-weight="700" fill="#4f46e5">13 cm</text>
+          <text x="206" y="82" font-size="11" font-weight="700" fill="currentColor">10 cm</text>
+          <text x="194" y="124" font-size="11" font-weight="700" fill="currentColor">8 cm</text>
+        </svg>`,
+        'q55': `<svg viewBox="0 0 380 140" class="w-full max-w-[380px] h-auto mx-auto">
+          <rect x="25" y="65" width="44" height="44" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <text x="47" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">10 cm</text>
+          <rect x="90" y="50" width="59" height="59" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <text x="119" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">12 cm</text>
+          <text x="176" y="85" font-size="22" font-weight="900" fill="#6366f1">→</text>
+          <rect x="235" y="20" width="52" height="90" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/>
+          <polygon points="235,20 258,10 310,10 287,20" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.6"/>
+          <polygon points="287,20 310,10 310,100 287,110" fill="#a5b4fc" stroke="#3730a3" stroke-width="1.6"/>
+          <text x="226" y="70" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">h cm</text>
+          <text x="261" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">8 cm</text>
+          <text x="316" y="106" font-size="11" font-weight="700" fill="currentColor">11 cm</text>
+        </svg>`
+      };
+      return m[key] || '';
+    }
+
+    // =========================================================================
+    // 3. FULL 75-QUESTION BANK (55 MATH EMI + 20 CHINESE LANGUAGE)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- MATH CH.1 (9 items) ---
+      { id:'m1', topic:'m-ch1-mix', subject:'math', type:'short', diff:2, prompt:'Calculate (2 4/5 + 4.5 - 2 1/2) ÷ 1 1/2.', answerType:'numeric', expected:'16/5', accepts:['16/5','3 1/5','3.2'], hints:['Rewrite 4.5 as 4 1/2.','Inside brackets: 2 4/5 + (4 1/2 - 2 1/2) = 4 4/5 = 24/5.','Compute (24/5) × (2/3).'], explain:'2 4/5 + 2 = 24/5. Dividing by 3/2 multiplies by 2/3, giving 16/5 = 3 1/5 = 3.2.', trap:'Kieran wrote 4 2/5 (sum inside bracket became 6 6/10 instead of 4 8/10).' },
+      { id:'m2', topic:'m-ch1-mix', subject:'math', type:'short', diff:2, prompt:'Calculate 5.74 + 3.2 × (2/5 - 0.35).', answerType:'numeric', expected:'5.9', accepts:['5.9','59/10','5 9/10','5.90'], hints:['Convert 2/5 to decimal: 0.40.','Line up decimal places: 0.40 - 0.35 = ?','Multiply 3.2 × 0.05, then add 5.74.'], explain:'0.40 - 0.35 = 0.05. 3.2 × 0.05 = 0.16. 5.74 + 0.16 = 5.9.', trap:'Kieran calculated 0.4 - 0.35 as 0.5 instead of 0.05!' },
+      { id:'m3', topic:'m-ch1-div', subject:'math', type:'mcq', diff:2, prompt:'87★ is a 3-digit number divisible by 6. Find ALL possible value(s) of the digit ★.', choices:['0, 6','2, 8','0, 3, 6, 9','6 only'], answer:0, explain:'Divisible by 6 requires BOTH even (0,2,4,6,8) and digit sum 15+★ divisible by 3. Only 0 and 6 work.', trap:'8+7+2=17 and 8+7+8=23 are NOT multiples of 3. Write the digit itself, not 870, 876.' },
+      { id:'m4', topic:'m-ch1-pow', subject:'math', type:'mcq', diff:1, prompt:'Evaluate -3⁴, (-3)⁴, and -(-3)⁴ respectively.', choices:['-81, 81, -81','81, 81, -81','-81, -81, 81','81, -81, 81'], answer:0, explain:'-3⁴ = -(81) = -81; (-3)⁴ = +81; -(-3)⁴ = -(81) = -81.', trap:'Brackets decide whether the negative sign is raised to the 4th power.' },
+      { id:'m5', topic:'m-ch1-ops', subject:'math', type:'mcq', diff:2, prompt:'Calculate 1 1/25 - (8/15) × 2 1/4 ÷ 6.', choices:['21/25','19/25','1 1/5','4/5'], answer:0, explain:'(8/15) × (9/4) ÷ 6 = (6/5) × (1/6) = 1/5 = 5/25. Then 26/25 - 5/25 = 21/25.', trap:'Always multiply/divide before subtracting.' },
+      { id:'m6', topic:'m-ch1-ops', subject:'math', type:'short', diff:2, prompt:'Calculate 1 2/7 × 5/9 ÷ (1/2 - 3/7).', answerType:'numeric', expected:'10', accepts:['10'], hints:['1/2 - 3/7 = 1/14.','(9/7) × (5/9) = 5/7.','(5/7) × 14 = ?'], explain:'(9/7) × (5/9) ÷ (1/14) = (5/7) × 14 = 10.', trap:'Flip 1/14 to 14 when dividing.' },
+      { id:'m7', topic:'m-ch1-div', subject:'math', type:'mcq', diff:1, prompt:'Find the H.C.F. of 72, 90 and 162.', choices:['18','9','36','6'], answer:0, explain:'72 = 2³×3², 90 = 2×3²×5, 162 = 2×3⁴. H.C.F. = 2×3² = 18.', trap:'Take only the lowest powers of common prime factors.' },
+      { id:'m8', topic:'m-ch1-div', subject:'math', type:'mcq', diff:2, prompt:'Find the L.C.M. of 12, 18 and 81.', choices:['324','162','486','648'], answer:0, explain:'12 = 2²×3, 18 = 2×3², 81 = 3⁴. L.C.M. = 2²×3⁴ = 324.', trap:'Take the highest powers of all prime factors.' },
+      { id:'m9', topic:'m-ch1-ops', subject:'math', type:'short', diff:2, prompt:'Calculate 19/20 ÷ (4 4/5 × 3/8 + 1 1/4).', answerType:'numeric', expected:'19/61', accepts:['19/61'], hints:['(24/5) × (3/8) = 9/5.','9/5 + 5/4 = 61/20.','(19/20) × (20/61).'], explain:'19/20 ÷ (61/20) = 19/61.', trap:'Multiply inside the bracket before adding 1 1/4.' },
+
+      // --- MATH CH.2 (8 items) ---
+      { id:'m10', topic:'m-ch2-mix', subject:'math', type:'short', diff:2, prompt:'Evaluate (-8) - (-2)(+3)(-5).', answerType:'numeric', expected:'-38', accepts:['-38'], hints:['Count the negative signs in (-2)(+3)(-5): there are 2.','Two negatives multiply to +30.','Now calculate -8 - (+30).'], explain:'(-2)(+3)(-5) = +30, so -8 - (+30) = -38.', trap:'Triple negatives trap! Do not turn -8 - 30 into -8 + 30 = 22.' },
+      { id:'m11', topic:'m-ch2-mix', subject:'math', type:'short', diff:2, prompt:'Evaluate 15 / (-7 - (-12)) + (-4).', answerType:'numeric', expected:'-1', accepts:['-1'], hints:['Denominator: -7 - (-12) = -7 + 12.','15 ÷ 5 = 3.','3 + (-4) = ?'], explain:'15 / 5 - 4 = 3 - 4 = -1.', trap:'Denominator is -7 + 12 = 5 (not 3!).' },
+      { id:'m12', topic:'m-ch2-mix', subject:'math', type:'mcq', diff:2, prompt:'Evaluate (-5)[7(-3) - (-12)].', choices:['45','-45','165','-165'], answer:0, explain:'(-5)[-21 + 12] = (-5)(-9) = 45.', trap:'Negative times negative equals positive.' },
+      { id:'m13', topic:'m-ch2-mix', subject:'math', type:'mcq', diff:1, prompt:'Evaluate 2 - [(-5) + (-7)] / 3.', choices:['6','-2','2','14'], answer:0, explain:'2 - (-12)/3 = 2 - (-4) = 6.', trap:'Subtracting -4 adds +4.' },
+      { id:'m14', topic:'m-ch2-adv', subject:'math', type:'short', diff:3, prompt:'Evaluate [(-18) - (-12) + (-6)(+7)] ÷ {(+4) ÷ [(+9) ÷ (-27)]}.', answerType:'numeric', expected:'4', accepts:['4'], hints:['Numerator: -6 + (-42) = -48.','(+9) ÷ (-27) = -1/3.','(+4) ÷ (-1/3) = -12; then (-48) ÷ (-12).'], explain:'(-48) ÷ (-12) = 4.', trap:'Work from innermost brackets outward.' },
+      { id:'m15', topic:'m-ch2-adv', subject:'math', type:'mcq', diff:3, prompt:'Evaluate [(+3 1/2) - (-7/6) × (-2 1/4)] × [(-6/7) + 2/3].', choices:['-1/6','1/6','-7/6','-1/3'], answer:0, explain:'First bracket: 7/2 - 21/8 = 7/8. Second bracket: -18/21 + 14/21 = -4/21. Product: -1/6.', trap:'Keep the minus sign in front of the positive product.' },
+      { id:'m16', topic:'m-ch2-adv', subject:'math', type:'short', diff:3, prompt:'Evaluate [(-35.3 + 28.9) ÷ 16] + [(+8) ÷ (-4) - 1] / [5 + 2×(-7)].', answerType:'numeric', expected:'-1/15', accepts:['-1/15'], hints:['-6.4 ÷ 16 = -0.4 = -2/5.','Second term: (-2 - 1) / (5 - 14) = (-3)/(-9) = +1/3.','-2/5 + 1/3 = ?'], explain:'-2/5 + 1/3 = -6/15 + 5/15 = -1/15.', trap:'Convert -0.4 to -2/5 to keep an exact fraction.' },
+      { id:'m17', topic:'m-ch2-adv', subject:'math', type:'short', diff:2, prompt:'25 test questions: +3 correct, -2 blank/wrong. Joan got 18 right. (a) Her mark? (b) Pass mark is 45. She claims 1 more right answer passes. Do you agree? (e.g. "40, Yes")', answerType:'keywords', keywords:[['40'],['45'],['yes','agree']], hints:['(a) Wrong/blank = 25 - 18 = 7.','18×3 - 7×2 = 40.','(b) 1 more right gives +3 and removes -2 → net +5!'], explain:'(a) 18(3)-7(2) = 40. (b) 19(3)-6(2) = 45 ≥ 45. Yes, agree!', rubric:['18×3 − 7×2 = 40 marks (+1m)','19×3 − 6×2 = 45 marks (+1m)','Since 45 ≥ 45, Yes, agree (+1m)'], trap:'1 more right answer is a +5 net swing, not +3.' },
+
+      // --- MATH CH.3 (14 items) ---
+      { id:'m18', topic:'m-ch3', subject:'math', type:'mcq', diff:1, prompt:'Simplify 4v - (3v - 8v) ÷ 5.', choices:['5v','3v','-v','v'], answer:0, explain:'4v - (-5v) ÷ 5 = 4v + v = 5v.', trap:'Watch the double negative.' },
+      { id:'m19', topic:'m-ch3', subject:'math', type:'mcq', diff:2, prompt:'Simplify 5x × 2y ÷ (-6x - 4x) + 3y - 4xy.', choices:['2y - 4xy','4y - 4xy','-y - 4xy','2y + 4xy'], answer:0, explain:'10xy ÷ (-10x) + 3y - 4xy = -y + 3y - 4xy = 2y - 4xy.', trap:'Simplify inside brackets first.' },
+      { id:'m20', topic:'m-ch3', subject:'math', type:'mcq', diff:1, prompt:'Represent "Add 6 to p, then divide the sum by the result of subtracting q from 4" algebraically.', choices:['(p + 6) / (4 - q)','(p + 6) / (q - 4)','p + 6 / (4 - q)','(p - 6) / (4 - q)'], answer:0, explain:'"subtracting q from 4" means 4 - q.', trap:'Order matters for subtraction!' },
+      { id:'m21', topic:'m-ch3', subject:'math', type:'short', diff:2, prompt:'Solve 3[4(1 - 2d) + 3d] = d.', answerType:'numeric', expected:'3/4', accepts:['3/4','0.75'], hints:['4(1 - 2d) = 4 - 8d.','Inside bracket: 4 - 5d.','12 - 15d = d → 16d = 12.'], explain:'12 - 15d = d → d = 12/16 = 3/4.', trap:'Do not flip 12/16 into 4/3.' },
+      { id:'m22', topic:'m-ch3', subject:'math', type:'short', diff:2, prompt:'Solve 3[2 - 5(q - 1)] = -9.', answerType:'numeric', expected:'2', accepts:['2'], hints:['Divide both sides by 3 first.','2 - 5q + 5 = -3.','5q = 10.'], explain:'7 - 5q = -3 → q = 2.', trap:'-5 × (-1) = +5.' },
+      { id:'m23', topic:'m-ch3', subject:'math', type:'mcq', diff:2, prompt:'Solve (x - 1)/3 + x/4 = -1.', choices:['-8/7','-16/7','8/7','-1'], answer:0, explain:'Multiply by 12: 4(x-1) + 3x = -12 → 7x = -8 → x = -8/7.', trap:'Multiply the right-hand side (-1) by 12 too.' },
+      { id:'m24', topic:'m-ch3', subject:'math', type:'short', diff:3, prompt:'Solve (7 - x)/11 - (1 - 2x)/3 = x.', answerType:'numeric', expected:'5/7', accepts:['5/7'], hints:['Multiply all terms by LCM 33.','3(7-x) - 11(1-2x) = 33x.','10 + 19x = 33x.'], explain:'14x = 10 → x = 5/7.', trap:'-11(1 - 2x) = -11 + 22x.' },
+      { id:'m25', topic:'m-ch3', subject:'math', type:'short', diff:3, prompt:'Solve y/2 + 2(y - 8)/3 = (3y + 2)/4.', answerType:'numeric', expected:'14', accepts:['14'], hints:['Multiply by LCM 12.','6y + 8(y - 8) = 3(3y + 2).','14y - 64 = 9y + 6.'], explain:'5y = 70 → y = 14.', trap:'Remember 4 × 2 = 8 on the second term.' },
+      { id:'m26', topic:'m-ch3', subject:'math', type:'short', diff:2, prompt:'A child ticket costs half an adult ticket. Mr Lee, Mrs Lee and 2 children paid $960 in total. Find the adult ticket price ($).', answerType:'numeric', expected:'320', accepts:['320','$320'], hints:['Let adult = $x, child = $x/2.','2x + 2(x/2) = 960.','3x = 960.'], explain:'3x = 960 → x = $320.', trap:'2 children equal 1 adult ticket.' },
+      { id:'m27', topic:'m-ch3', subject:'math', type:'short', diff:2, prompt:'Desmond and Jay have $800 in total. If Desmond gives $160 to Jay, Jay will have 4 times as much as Desmond. How much did Desmond have originally ($)?', answerType:'numeric', expected:'320', accepts:['320','$320'], hints:['After giving, Desmond has 1 part and Jay has 4 parts (5 parts total).','1 part = 800 ÷ 5 = $160.','Add back the $160 given away.'], explain:'160 + 160 = $320.', trap:'Do not stop at $160!' },
+      { id:'m28', topic:'m-ch3', subject:'math', type:'mcq', diff:2, prompt:'Amy = 4/5 of Stephen; Stephen = 5/6 of Mr Wong. Mr Wong is 60 cm taller than Amy. Find Mr Wong\'s height.', choices:['180 cm','150 cm','120 cm','200 cm'], answer:0, explain:'Amy = (4/5)(5/6)W = (2/3)W. (1/3)W = 60 → W = 180 cm.', trap:'Simplify (4/5)×(5/6) = 2/3 first.' },
+      { id:'m29', topic:'m-ch3', subject:'math', type:'short', diff:2, prompt:'A father is now 4 times as old as his daughter. In 5 years, his age will be 1 less than 3 times hers. Find the daughter\'s present age.', answerType:'numeric', expected:'9', accepts:['9'], hints:['Now: x and 4x.','In 5 years: x+5 and 4x+5.','4x + 5 = 3(x + 5) - 1.'], explain:'4x + 5 = 3x + 14 → x = 9.', trap:'Add 5 to BOTH ages.' },
+      { id:'m30', topic:'m-ch3', subject:'math', type:'short', diff:1, prompt:'Tina\'s father is 46 now. 4 years ago, he was 6 times as old as Tina. Find Tina\'s age now.', answerType:'numeric', expected:'11', accepts:['11'], hints:['4 years ago, father was 42.','42 ÷ 6 = 7.','Add 4 back to today.'], explain:'7 + 4 = 11 years old.', trap:'Remember to add 4 years back.' },
+      { id:'m31', topic:'m-ch3', subject:'math', type:'short', diff:3, prompt:'1/4 of Donald\'s balls are red and the rest are blue. After replacing 3 blue balls with 3 red balls, blue balls are twice the red balls. Find the total number of balls.', answerType:'numeric', expected:'36', accepts:['36'], hints:['Let total = 4x (red = x, blue = 3x).','3x - 3 = 2(x + 3).','Find x, then multiply by 4.'], explain:'x = 9 → total = 4 × 9 = 36.', trap:'Question asks for total (4x), not x.' },
+
+      // --- MATH CH.4 (6 items) ---
+      { id:'m32', topic:'m-ch4', subject:'math', type:'mcq', diff:1, prompt:'Find x in the sequence: 1/2, x, 1/8, -1/16, 1/32, ...', choices:['-1/4','1/4','-1/3','-1/6'], answer:0, explain:'Multiply by -1/2 each step: (1/2) × (-1/2) = -1/4.', trap:'Signs alternate positive/negative.' },
+      { id:'m33', topic:'m-ch4', subject:'math', type:'mcq', diff:1, prompt:'If a = x² - y², find a when x = -3 and y = 2.', choices:['5','-13','13','-5'], answer:0, explain:'(-3)² - 2² = 9 - 4 = 5.', trap:'(-3)² = +9, not -9.' },
+      { id:'m34', topic:'m-ch4', subject:'math', type:'short', diff:2, prompt:'If E = t/r² - t/s, find E when r = -5, s = -4 and t = 100.', answerType:'numeric', expected:'29', accepts:['29'], hints:['100 / (-5)² = 100 / 25 = 4.','- 100 / (-4) = +25.','4 + 25 = ?'], explain:'E = 4 - (-25) = 29.', trap:'Square the negative sign in r².' },
+      { id:'m35', topic:'m-ch4', subject:'math', type:'short', diff:2, prompt:'General term is 50 - 7n. (a) Find the 6th term. (b) Find k if the kth term is -34. (e.g. "8, 12")', answerType:'keywords', keywords:[['8'],['12']], hints:['(a) Put n = 6 into 50 - 7n.','(b) Solve 50 - 7k = -34.'], explain:'(a) 50 - 42 = 8. (b) 7k = 84 → k = 12. (Part c: Yes, -20 is the 10th term.)', rubric:['6th term = 8 (+1m)','k = 12 (+1m)','Part (c) bonus: -20 is the 10th term (n=10)'], trap:'Solve carefully for positive integer n.' },
+      { id:'m36', topic:'m-ch4', subject:'math', type:'mcq', diff:2, prompt:'The general term of a sequence is 10 - 3n. Is -4 a term of this sequence?', choices:['No, because solving 10 - 3n = -4 gives n = 14/3 (not a positive integer)','Yes, it is the 4th term','Yes, it is the 5th term','No, because all terms are positive'], answer:0, explain:'10 - 3n = -4 → 3n = 14 → n = 14/3, not a positive integer.', trap:'A term exists only if n is a positive integer.' },
+      { id:'m37', topic:'m-ch4', subject:'math', type:'short', diff:2, prompt:'The 1st pattern has 2 dots. Each (n+1)th pattern adds (n+2) dots to the nth pattern. How many dots form the 8th pattern?', answerType:'numeric', expected:'44', accepts:['44'], hints:['1st = 2, 2nd = 2+3, 3rd = 2+3+4...','Sum 2+3+4+5+6+7+8+9.'], explain:'Sum from 2 to 9 = 44 dots.', trap:'Include 9 as the last term added.' },
+
+      // --- MATH CH.5 (10 items) ---
+      { id:'m38', topic:'m-ch5', subject:'math', type:'short', diff:2, prompt:'800 cooking channel members: 450 aged 25–40 (40% housewives), the rest over 40 (80% housewives). Find the total number of housewives.', answerType:'numeric', expected:'460', accepts:['460'], hints:['Over 40 = 800 - 450 = 350.','450 × 0.4 + 350 × 0.8.'], explain:'180 + 280 = 460 housewives.', trap:'Calculate each group separately.' },
+      { id:'m39', topic:'m-ch5', subject:'math', type:'mcq', diff:2, prompt:'5000 books: 1500 on 1st floor (70% English), 3500 on 2nd floor (45% English). Find the number of non-English books.', choices:['2375','2625','2150','1925'], answer:0, explain:'1500×0.30 + 3500×0.55 = 450 + 1925 = 2375.', trap:'2625 is the number of English books!' },
+      { id:'m40', topic:'m-ch5', subject:'math', type:'short', diff:3, prompt:'70% of plane passengers are Japanese, and 48% of Japanese passengers are female (84 people). If there are 106 male passengers in total, find the number of male non-Japanese passengers.', answerType:'numeric', expected:'15', accepts:['15'], hints:['Japanese = 84 ÷ 0.48 = 175.','Male Japanese = 175 - 84 = 91.','Male non-Japanese = 106 - 91.'], explain:'175 - 84 = 91 male Japanese → 106 - 91 = 15 male non-Japanese.', trap:'84 is female Japanese only.' },
+      { id:'m41', topic:'m-ch5', subject:'math', type:'mcq', diff:2, prompt:'A rectangle\'s length decreases by 25% to 3 cm, and its width increases by 10% to 2.2 cm. Find the percentage change in its AREA.', choices:['-17.5%','-15%','-13.3%','+17.5%'], answer:0, explain:'Old L = 4, Old W = 2 → Old A = 8. New A = 3×2.2 = 6.6. (6.6-8)/8 = -17.5%.', trap:'Divide by 0.75 to recover the original length.' },
+      { id:'m42', topic:'m-ch5', subject:'math', type:'mcq', diff:3, prompt:'Betty weighs 55 kg. Ada is 10% lighter than Betty, while Betty is 10% heavier than Cindy. I. Betty is the heaviest. II. Ada and Cindy weigh the same. III. All three weigh at least 50 kg.', choices:['I only','II only','I and III only','II and III only'], answer:0, explain:'Ada = 55×0.9 = 49.5 kg (< 50 kg!). Cindy = 55÷1.1 = 50 kg. Only I is true.', trap:'Classic HK I/II/III trap: +10% and -10% do NOT cancel!' },
+      { id:'m43', topic:'m-ch5', subject:'math', type:'short', diff:2, prompt:'A wine cabinet is sold for $4,080 at a loss of 15%. Find the loss (in $).', answerType:'numeric', expected:'720', accepts:['720','$720'], hints:['4080 = 85% of cost.','Cost = 4080 ÷ 0.85 = 4800.','Loss = Cost - 4080.'], explain:'Cost = $4,800 → Loss = $720.', trap:'Never take 15% of the selling price.' },
+      { id:'m44', topic:'m-ch5', subject:'math', type:'short', diff:2, prompt:'A toy is bought at a 25% discount, saving $35. What is its selling price (in $)?', answerType:'numeric', expected:'105', accepts:['105','$105'], hints:['Marked Price = 35 ÷ 0.25 = 140.','Selling Price = 140 - 35.'], explain:'Selling price = $140 - $35 = $105.', trap:'$140 is the marked price, not selling price.' },
+      { id:'m45', topic:'m-ch5', subject:'math', type:'mcq', diff:2, prompt:'A laptop has a 45% discount of $3,375. Find its selling price.', choices:['$4,125','$7,500','$3,375','$4,500'], answer:0, explain:'Marked = 3375 ÷ 0.45 = $7,500. Selling = 7500 - 3375 = $4,125.', trap:'Subtract the discount from the marked price.' },
+      { id:'m46', topic:'m-ch5', subject:'math', type:'short', diff:2, prompt:'A gaming console is sold at a 26% profit of $351. Find the selling price (in $).', answerType:'numeric', expected:'1701', accepts:['1701','$1701'], hints:['Cost = 351 ÷ 0.26 = 1350.','Selling = Cost + 351.'], explain:'Cost = $1,350 → Selling = $1,701.', trap:'Profit% is based on cost price.' },
+      { id:'m47', topic:'m-ch5', subject:'math', type:'mcq', diff:2, prompt:'Cost price of masks = $18x, marked price = $20x. Sold at 30% off. Find the loss in terms of x.', choices:['$4x','$6x','$2x','$14x'], answer:0, explain:'Selling = 20x × 0.7 = $14x. Loss = 18x - 14x = $4x.', trap:'Discount is taken off Marked Price ($20x).' },
+
+      // --- MATH CH.7 (8 items with crisp SVGs!) ---
+      { id:'m48', topic:'m-ch7', subject:'math', type:'short', diff:2, svg:'q48', prompt:'Find the area of polygon ABCDE (in cm²).', answerType:'numeric', expected:'468', accepts:['468'], hints:['Split into △ABF + rectangle + trapezium.','36 + 270 + 162.'], explain:'(4×18)/2 + (15×18) + (18+9)×12/2 = 36 + 270 + 162 = 468 cm².', trap:'Remember ÷ 2 for triangle and trapezium.' },
+      { id:'m49', topic:'m-ch7', subject:'math', type:'short', diff:2, svg:'q49', prompt:'Area of polygon ABCDE is 96 cm². Find the height x (in cm) of triangle ADE.', answerType:'numeric', expected:'4', accepts:['4'], hints:['Rectangle ABCD = 12×6 = 72.','△ADE = 96 - 72 = 24.','(12 × x)/2 = 24.'], explain:'6x = 24 → x = 4 cm.', trap:'Do not forget ÷ 2 in triangle area.' },
+      { id:'m50', topic:'m-ch7', subject:'math', type:'mcq', diff:1, svg:'q50', prompt:'3300 cm³ of water is poured into an empty rectangular container of length 30 cm and width 10 cm. Find the water depth.', choices:['11 cm','10 cm','110 cm','33 cm'], answer:0, explain:'Depth = 3300 ÷ (30×10) = 11 cm.', trap:'Divide by base area 300 cm².' },
+      { id:'m51', topic:'m-ch7', subject:'math', type:'short', diff:2, svg:'q51', prompt:'A solid metal right triangular prism is melted and recast into a cuboid. Find height h (in cm).', answerType:'numeric', expected:'6', accepts:['6'], hints:['Prism volume = (9×15/2) × 4 = 270 cm³.','9 × 5 × h = 270.'], explain:'h = 270 ÷ 45 = 6 cm.', trap:'Volume stays constant when recast.' },
+      { id:'m52', topic:'m-ch7', subject:'math', type:'short', diff:3, svg:'q52', prompt:'The solid\'s volume is 324 cm³ (a 6×6×x cuboid with a 3×3 groove leaving a 3 cm bottom). Find x.', answerType:'numeric', expected:'11', accepts:['11'], hints:['Outer volume = 36x.','Groove volume = 9(x - 3).','36x - 9(x - 3) = 324.'], explain:'27x + 27 = 324 → 27x = 297 → x = 11.', trap:'-9(x - 3) expands to -9x + 27.' },
+      { id:'m53', topic:'m-ch7', subject:'math', type:'short', diff:3, svg:'q53', prompt:'Tank (35×15×16 cm) holds 5775 cm³ water. If 15 right triangular prisms (base legs 8 cm, 5 cm; height 7 cm) are fully submerged, will water overflow? (e.g. "No, 2100 < 2625")', answerType:'keywords', keywords:[['no','not'],['2100'],['2625']], hints:['Depth = 5775 ÷ 525 = 11 cm.','Remaining capacity = 35×15×(16-11) = 2625 cm³.','15 × (8×5/2 × 7) = 15 × 140 = 2100 cm³.'], explain:'2100 cm³ < 2625 cm³, so NO, water will not overflow.', rubric:['Depth = 11 cm (+1m)','Remaining volume = 2625 cm³ (+1m)','15 prisms = 2100 cm³ → No overflow (+1m)'], trap:'Try this in the Prism Tank & Overflow Lab!' },
+      { id:'m54', topic:'m-ch7', subject:'math', type:'short', diff:3, svg:'q54', prompt:'A right trapezium prism has volume 1200 cm³. Find its total surface area (in cm²).', answerType:'numeric', expected:'700', accepts:['700'], hints:['Base area = 1200 ÷ 8 = 150 cm².','(15 + 10)x / 2 = 150 → x = 12.','TSA = 2×150 + (15+12+10+13)×8.'], explain:'x = 12 cm; TSA = 300 + 50×8 = 700 cm².', trap:'Include both bases and all four side walls.' },
+      { id:'m55', topic:'m-ch7', subject:'math', type:'short', diff:3, svg:'q55', prompt:'Two cubes (10 cm, 12 cm) are recast into a cuboid (8×11×h cm). Tom claims the cuboid\'s TSA > sum of cubes\' TSAs. Do you agree? (e.g. "No, 1354 < 1464")', answerType:'keywords', keywords:[['no','disagree'],['31'],['1354'],['1464']], hints:['Total volume = 1000 + 1728 = 2728 → h = 31 cm.','Cubes TSA = 600 + 864 = 1464 cm².','Cuboid TSA = 2(88 + 248 + 341) = 1354 cm².'], explain:'1354 cm² < 1464 cm², so disagree (No).', rubric:['h = 31 cm (+1m)','Cubes TSA = 1464 cm² (+1m)','Cuboid TSA = 1354 cm² → Disagree (+1m)'], trap:'Test this in the Melt & Recast Lab!' },
+
+      // --- CHINESE LANGUAGE (20 items — Traditional Chinese content, English UI) ---
+      { id:'c56', topic:'c-vocab', subject:'chinese', type:'mcq', diff:1, prompt:'「雨雪三日而不霽。」句中「霽」的意思是：', choices:['晴朗','寒冷','停風','大霧'], answer:0, explain:'「雨字頭」＋「齊」指雨雪停止、天色放晴。', trap:'Kieran wrote「寒冷」❌。記住「霽」＝雨雪停止放晴。' },
+      { id:'c57', topic:'c-vocab', subject:'chinese', type:'mcq', diff:1, prompt:'「晏子對曰：『天不寒乎？』」句中「對」的意思是：', choices:['回答','對着','正確','面對'], answer:0, explain:'文言「對曰」固定解作「回答說」。', trap:'Kieran wrote「對着」❌。' },
+      { id:'c58', topic:'c-vocab', subject:'chinese', type:'mcq', diff:1, prompt:'「乃令出裘發粟，以與飢寒者。」句中「與」的意思是：', choices:['給予','陪伴','參與','和'], answer:0, explain:'齊景公下令發放衣糧「給」飢寒的百姓。', trap:'Kieran wrote「陪伴」❌。' },
+      { id:'c59', topic:'c-vocab', subject:'chinese', type:'mcq', diff:2, prompt:'《鑿壁偷光》：「主人感嘆，資給以書，遂成大學。」句中「大學」是指：', choices:['學問淵博的人','學力淵高的人','高等學府','很多書籍'], answer:0, explain:'校內標準字眼係「學問淵博的人」。', trap:'避免寫成「學力淵高」。' },
+      { id:'c60', topic:'c-vocab', subject:'chinese', type:'mcq', diff:1, prompt:'《鑿壁偷光》：「鄰舍有燭而不逮。」句中「逮」的意思是：', choices:['到／及','逮捕','遮擋','照射'], answer:0, explain:'鄰家有燭光卻照「不到」這邊。', trap:'此處並非現代漢語「逮捕」。' },
+      { id:'c61', topic:'c-trans', subject:'chinese', type:'short', diff:2, prompt:'把句子譯為白話文：「晏聞古之賢君飽而知人之飢。」', answerType:'keywords', keywords:[['我','晏'],['聽聞','聽說'],['古代'],['賢明','賢'],['仍'],['知道'],['捱餓','飢餓']], hints:['「晏」＝我（晏嬰自稱）。','「聞」＝聽聞／聽說。','「而」＝仍然。'], explain:'參考答案：「我（晏子）聽聞古代賢明的君主吃飽了，仍知道有人在捱餓。」', rubric:['譯出「我（晏子）聽聞」(+1m)','譯出「古代賢明的君主吃飽」(+1m)','譯出「仍知道有人捱餓」(+1m)'], trap:'勿漏譯「晏＝我」、「聞＝聽聞」、「而＝仍」。' },
+      { id:'c62', topic:'c-trans', subject:'chinese', type:'mcq', diff:2, prompt:'景公說：「怪哉！雨雪三日而天不寒。」表達了他怎樣的感受？原因為何？', choices:['覺得奇怪；因為他穿了狐皮大衣保暖','覺得煩惱；因為雪下了三天不寒冷','覺得憤怒；因為晏子頂撞他','覺得欣喜；因為天氣溫暖'], answer:0, explain:'「怪哉」表示覺得奇怪；原因係身穿狐皮大衣保暖。', trap:'感受唔係「煩惱」。' },
+      { id:'c63', topic:'c-trans', subject:'chinese', type:'short', diff:3, prompt:'比較齊景公與《晉書》晉惠帝（「何不食肉糜？」）的相同之處與相異之處。', answerType:'keywords', keywords:[['富足','富裕'],['不知民間疾苦'],['知過能改'],['愚昧'],['關心百姓']], hints:['相同：兩人都過着怎樣的生活？','相異：聽完勸諫後誰知過能改？'], explain:'相同：都過着富足生活，不知民間疾苦。相異：齊景公聽完晏子進諫後知過能改、關心百姓；晉惠帝愚昧無知，沒有改正。', rubric:['相同：皆過富足生活，不知民間疾苦 (+2m)','相異：齊景公知過能改；晉惠帝愚昧無改正 (+2m)'], trap:'緊扣「不知民間疾苦」及「知過能改」。' },
+      { id:'c64', topic:'c-theme', subject:'chinese', type:'mcq', diff:2, prompt:'《木蘭辭》「木蘭不用尚書郎；願借明駝千里足，送兒還故鄉。」反映木蘭哪種性格？', choices:['不慕名利／淡泊名利','不慕有名','驕傲自大','畏懼戰場'], answer:0, explain:'木蘭推辭高官厚祿，反映她不慕名利／淡泊名利。', trap:'避免寫成唔通順嘅「不慕有名」。' },
+      { id:'c65', topic:'c-theme', subject:'chinese', type:'short', diff:2, prompt:'寫出《平民總統孫中山》一文的主旨。', answerType:'keywords', keywords:[['不限時'],['推開'],['簡樸'],['親民樸實'],['崇高']], hints:['接見平民點樣？斥責邊個衛士？','作風：親民樸實；品格：崇高。'], explain:'本文通過記敘孫中山先生接見平民不限時、斥責推開窮家小孩的衛士、生活簡樸、反對做壽等言行，反映孫中山先生親民樸實的作風及崇高的品格。', rubric:['舉出關鍵言行 (+2m)','寫出「親民樸實」作風 (+1m)','寫出「崇高」品格（勿寫錯字）(+1m)'], trap:'留意「崇高」唔好寫倒做「高崇」！' },
+      { id:'c66', topic:'c-theme', subject:'chinese', type:'mcq', diff:1, prompt:'以下哪項孫中山的言行，最能反映他「平等博愛」的精神？', choices:['責怪衛士推開窮家小孩，認為窮人也是人','任何環境都手不釋卷','不愛穿長袍馬褂和時髦西服','度假時認為自己是平民，不需警察保護'], answer:0, explain:'認為窮人也是人，更要特別關心，反映平等博愛。', trap:'按事件對應正確性格特質。' },
+      { id:'c67', topic:'c-theme', subject:'chinese', type:'mcq', diff:1, prompt:'孫中山「把錢花在革命事業，為了不讓黃金白銀外流而不穿西服」，反映他哪種形象？', choices:['愛國愛民','謙和低調','好學不倦','平易近人'], answer:0, explain:'不讓黃金白銀外流、節省資源投身革命，反映愛國愛民。', trap:'勿與「好學不倦」混淆。' },
+      { id:'c68', topic:'c-classic', subject:'chinese', type:'mcq', diff:1, prompt:'《登樂遊原》的作者及體裁分別是：', choices:['李商隱；五言絕詩','陳商隱；五言絕詩','李商隱；七言絕詩','杜牧；五言律詩'], answer:0, explain:'作者係唐代「李商隱」，五言絕詩。', trap:'Kieran wrote「陳商隱」❌。' },
+      { id:'c69', topic:'c-classic', subject:'chinese', type:'mcq', diff:1, prompt:'《登樂遊原》「夕陽無限好，只是近黃昏」除了表達對美景易逝的惋惜外，亦提醒我們應：', choices:['珍惜美好時光','欣賞夕陽景色','趕快回家休息','避開黃昏外出'], answer:0, explain:'勸勉我們珍惜美好時光。', trap:'應填動詞「珍惜」。' },
+      { id:'c70', topic:'c-classic', subject:'chinese', type:'mcq', diff:2, prompt:'《鑿壁偷光》出自哪一部典籍？與主人公匡衡相比，今天青少年的學習條件如何？', choices:['《西京雜記》；優越多了','葛洪；簡單多了','《世說新語》；艱苦多了','《晏子春秋》；複雜多了'], answer:0, explain:'出自《西京雜記》，今天學習條件「優越」多了。', trap:'題目問「典籍」書名，唔係作者葛洪。' },
+      { id:'c71', topic:'c-letter', subject:'chinese', type:'mcq', diff:1, prompt:'寫請假信給老師時，上款「班主任李老師」應該怎樣書寫才不會被扣 0.5 分？', choices:['頂格書寫，並在後面加上冒號「：」','空兩格書寫，不加標點','頂格書寫，後面加逗號「，」','靠右書寫，加冒號「：」'], answer:0, explain:'學校評分表扣分項 #1：稱謂冇頂格或冇用「冒號」扣 0.5 分！', trap:'Kieran 真實扣咗 -0.5 分嘅位置！' },
+      { id:'c72', topic:'c-letter', subject:'chinese', type:'mcq', diff:1, prompt:'以下哪個請假信「發出日期」寫法完全符合學校評分準則？', choices:['二零二三年十二月九日（靠最左）','2023年12月9日（靠最左）','二零二三年十二月九日（靠最右）','十二月九日（靠最左）'], answer:0, explain:'日期必須靠最左，用中文數字列明年、月、日。', trap:'唔好用阿拉伯數字，亦唔好漏咗年份。' },
+      { id:'c73', topic:'c-letter', subject:'chinese', type:'mcq', diff:2, prompt:'按內容性質分類，「下屬給上司的工作報告」和「堂妹寫信給負笈海外的堂兄」分別屬於：', choices:['事務信件（公函）；私函','公務信件；私函','私函；事務信件','上行書信；平行書信'], answer:0, explain:'非官方事務聯繫叫事務信件（公函）；親友往來叫私函。', trap:'公務信件只限官方機構。' },
+      { id:'c74', topic:'c-suo', subject:'chinese', type:'mcq', diff:2, prompt:'「此乃楊修之所教也。」句中「所」的用法是：', choices:['作助詞，與動詞結合表示「所……的事／內容」','補湊音節（如「何所」、「無所」）','表示地方處所','表示數量單位'], answer:0, explain:'「所教」表示楊修所教導的內容。', trap:'區分兩種「所」字用法。' },
+      { id:'c75', topic:'c-suo', subject:'chinese', type:'mcq', diff:2, prompt:'「問女何所思，問女何所憶。」句中「何所」的「所」字作用是：', choices:['用於句中補湊音節','解作「房間」','解作「所以」','解作「所有」'], answer:0, explain:'在「何所」、「無所」中，「所」作助詞補湊音節。', trap:'課本知識庫重點考點。' }
+    ];
+
+    // =========================================================================
+    // 4. PRE-SEEDED BASELINE STATE (BATCH 1 DIAGNOSTIC)
+    // =========================================================================
+    function makeBaseline() {
+      return {
+        darkMode: false,
+        xp: 120,
+        streak: 1,
+        combo: 0,
+        bestCombo: 0,
+        lastDate: new Date().toISOString().slice(0, 10),
+        badges: [],
+        subject: 'mixed',
+        duration: 20,
+        focusMode: 'weak',
+        selectedTopic: '',
+        showTimer: true,
+        topicStats: {
+          'm-ch1-ops': { correct: 6, total: 7 },
+          'm-ch1-mix': { correct: 0, total: 2 },
+          'm-ch1-div': { correct: 1, total: 2 },
+          'm-ch1-pow': { correct: 3, total: 3 },
+          'm-ch2-mix': { correct: 8, total: 10 },
+          'm-ch2-adv': { correct: 0, total: 0 },
+          'm-ch3': { correct: 0, total: 0 },
+          'm-ch4': { correct: 0, total: 0 },
+          'm-ch5': { correct: 0, total: 0 },
+          'm-ch7': { correct: 0, total: 0 },
+          'c-vocab': { correct: 4, total: 8 },
+          'c-trans': { correct: 2, total: 6 },
+          'c-theme': { correct: 2, total: 5 },
+          'c-classic': { correct: 3, total: 7 },
+          'c-letter': { correct: 4, total: 5 },
+          'c-suo': { correct: 0, total: 0 }
+        },
+        vault: {
+          'm1': { streak: 0, cleared: false },
+          'm2': { streak: 0, cleared: false },
+          'm3': { streak: 0, cleared: false },
+          'm10': { streak: 0, cleared: false },
+          'm11': { streak: 0, cleared: false },
+          'c56': { streak: 0, cleared: false },
+          'c57': { streak: 0, cleared: false },
+          'c58': { streak: 0, cleared: false },
+          'c59': { streak: 0, cleared: false },
+          'c61': { streak: 0, cleared: false },
+          'c62': { streak: 0, cleared: false },
+          'c63': { streak: 0, cleared: false },
+          'c64': { streak: 0, cleared: false },
+          'c65': { streak: 0, cleared: false },
+          'c68': { streak: 0, cleared: false },
+          'c69': { streak: 0, cleared: false },
+          'c70': { streak: 0, cleared: false },
+          'c71': { streak: 0, cleared: false }
+        },
+        scopeTicks: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return makeBaseline();
+        return { ...makeBaseline(), ...JSON.parse(raw) };
+      } catch (e) { return makeBaseline(); }
+    }
+    let state = loadState();
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    // =========================================================================
+    // 5. HELPERS: TOAST, CONFETTI, BADGES, NUMERIC CHECK
+    // =========================================================================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function burstConfetti() {
+      const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDuration = `${0.9 + Math.random() * 0.8}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    function unlockBadge(id) {
+      if (!state.badges.includes(id)) {
+        state.badges.push(id);
+        const b = BADGES.find(x => x.id === id);
+        if (b) showToast(`Badge Unlocked: ${b.icon} ${b.name}!`);
+        saveState();
+      }
+    }
+
+    function getLevelInfo() {
+      let cur = LEVELS[0], next = LEVELS[1] || { min: 1500 };
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (state.xp >= LEVELS[i].min) { cur = LEVELS[i]; next = LEVELS[i + 1] || { min: cur.min + 500 }; }
+      }
+      const span = Math.max(1, next.min - cur.min);
+      const pct = Math.min(100, Math.round(((state.xp - cur.min) / span) * 100));
+      return { title: cur.title, pct, label: `${state.xp} / ${next.min} XP` };
+    }
+
+    function parseFractionOrNum(str) {
+      if (!str) return NaN;
+      const raw = String(str).trim().replace(/−/g, '-');
+      const mixed = raw.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+      if (mixed) {
+        const w = Number(mixed[1]), n = Number(mixed[2]), d = Number(mixed[3]);
+        return d === 0 ? NaN : (w < 0 ? w - n / d : w + n / d);
+      }
+      const clean = raw.replace(/[$,%\s]|cm[23²³]?/gi, '');
+      const frac = clean.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+      if (frac) {
+        const d = Number(frac[2]);
+        return d === 0 ? NaN : Number(frac[1]) / d;
+      }
+      return Number(clean);
+    }
+
+    function gradeShort(q, text) {
+      const val = (text || '').trim();
+      if (q.answerType === 'numeric') {
+        const u = parseFractionOrNum(val);
+        const e = parseFractionOrNum(q.expected);
+        const ok = !isNaN(u) && !isNaN(e) && Math.abs(u - e) < 0.015;
+        return { ok, matched: ok ? [val] : [], missing: ok ? [] : [q.expected] };
+      }
+      const low = val.toLowerCase();
+      const matched = [], missing = [];
+      (q.keywords || []).forEach(group => {
+        const hit = group.find(k => low.includes(k.toLowerCase()));
+        if (hit) matched.push(group[0]);
+        else missing.push(group.join(' / '));
+      });
+      return { ok: missing.length === 0, matched, missing };
+    }
+
+    function getTopicPct(tid) {
+      const s = state.topicStats[tid];
+      if (!s || s.total === 0) return null;
+      return Math.round((s.correct / s.total) * 100);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & HEADER
+    // =========================================================================
+    let currentView = 'hub';
+    function navigate(view) {
+      currentView = view;
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const act = b.getAttribute('data-nav') === view;
+        b.className = act
+          ? 'nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all'
+          : 'nav-btn min-h-[40px] px-4 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+      });
+      document.querySelectorAll('.m-nav-btn').forEach(b => {
+        const act = b.getAttribute('data-nav') === view;
+        b.className = act
+          ? 'm-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60'
+          : 'm-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400';
+      });
+
+      if (view === 'hub') renderHub();
+      if (view === 'heatmap') renderHeatmap();
+      if (view === 'labs') renderLab();
+      if (view === 'scope') renderScope();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      document.getElementById('darkModeBtn').textContent = state.darkMode ? '☀️' : '🌙';
+    }
+
+    function updateHeader() {
+      const lv = getLevelInfo();
+      document.getElementById('hdrStreak').textContent = `🔥 ${state.streak}d`;
+      document.getElementById('hdrXp').textContent = `${lv.title.split(' •')[0]} • ${state.xp} XP`;
+      document.getElementById('hdrBadgeCount').textContent = state.badges.length;
+    }
+
+    // =========================================================================
+    // 7. TAB 1: HUB
+    // =========================================================================
+    function renderHub() {
+      const lv = getLevelInfo();
+      document.getElementById('hubLevelTitle').textContent = lv.title;
+      document.getElementById('hubXpProgressText').textContent = lv.label;
+      document.getElementById('hubXpBar').style.width = `${lv.pct}%`;
+      document.getElementById('kpiStreak').textContent = `${state.streak} Day${state.streak === 1 ? '' : 's'}`;
+
+      let totC = 0, totT = 0, red = 0;
+      const reds = [];
+      TOPICS.forEach(t => {
+        const s = state.topicStats[t.id] || { correct: 0, total: 0 };
+        totC += s.correct; totT += s.total;
+        const p = getTopicPct(t.id);
+        if (p !== null && p < 60) { red++; reds.push({ t, p }); }
+      });
+      reds.sort((a, b) => a.p - b.p);
+
+      const activeVault = Object.values(state.vault).filter(v => !v.cleared).length;
+      document.getElementById('kpiWeakCount').textContent = red;
+      document.getElementById('kpiVaultCount').textContent = `${activeVault} in Mistake Vault`;
+      document.getElementById('kpiAccuracy').textContent = totT ? `${Math.round((totC / totT) * 100)}%` : '0%';
+      document.getElementById('kpiTotalAns').textContent = `${totT} answered`;
+
+      let sTot = 0, sDone = 0;
+      SCOPE_LIST.forEach(s => s.items.forEach((_, i) => { sTot++; if (state.scopeTicks[`${s.id}-${i}`]) sDone++; }));
+      document.getElementById('kpiChecklistPct').textContent = sTot ? `${Math.round((sDone / sTot) * 100)}%` : '0%';
+
+      document.getElementById('optShowTimer').checked = state.showTimer;
+
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        const act = b.getAttribute('data-subj') === state.subject;
+        b.className = act
+          ? 'subj-btn min-h-[48px] px-4 rounded-xl text-sm font-bold border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-all'
+          : 'subj-btn min-h-[48px] px-4 rounded-xl text-sm font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-300 transition-all';
+      });
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        const act = Number(b.getAttribute('data-dur')) === state.duration;
+        b.className = act
+          ? 'dur-btn min-h-[76px] p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-left transition-all'
+          : 'dur-btn min-h-[76px] p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-300 text-left transition-all';
+      });
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        const act = b.getAttribute('data-mode') === state.focusMode;
+        b.className = act
+          ? 'mode-btn min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all'
+          : 'mode-btn min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all';
+      });
+
+      const sel = document.getElementById('topicSelect');
+      if (sel.options.length <= 1) {
+        TOPICS.forEach(t => {
+          const o = document.createElement('option');
+          o.value = t.id;
+          o.textContent = `${t.subject === 'math' ? 'Math' : 'Chinese'} • ${t.name}`;
+          sel.appendChild(o);
+        });
+      }
+      sel.value = state.selectedTopic;
+
+      const prioEl = document.getElementById('hubPriorityList');
+      if (reds.length === 0) {
+        prioEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 text-sm font-bold">All tested topics are out of Red! Try new chapters like Ch.3, Ch.5 or Ch.7.</div>`;
+      } else {
+        prioEl.innerHTML = reds.slice(0, 3).map(({ t, p }) => `
+          <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold truncate">${t.name}</div>
+              <div class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">${p}% accuracy • Needs Focus</div>
+            </div>
+            <button data-fix="${t.id}" class="fix-now-btn min-h-[38px] px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">Fix Now</button>
+          </div>
+        `).join('');
+        prioEl.querySelectorAll('.fix-now-btn').forEach(btn => {
+          btn.addEventListener('click', () => startTopicDrill(btn.getAttribute('data-fix')));
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 2: PRACTICE ENGINE
+    // =========================================================================
+    let session = null;
+    let timerId = null;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildSessionQuestions() {
+      const mcqN = 6;
+      const shortN = state.duration === 10 ? 0 : (state.duration === 20 ? 2 : 4);
+      let pool = QUESTIONS.slice();
+      if (state.selectedTopic) {
+        pool = pool.filter(q => q.topic === state.selectedTopic);
+      } else {
+        if (state.subject === 'math') pool = pool.filter(q => q.subject === 'math');
+        else if (state.subject === 'chinese') pool = pool.filter(q => q.subject === 'chinese');
+        if (state.focusMode === 'vault') {
+          pool = pool.filter(q => state.vault[q.id] && !state.vault[q.id].cleared);
+        }
+      }
+      if (pool.length === 0) pool = QUESTIONS.slice();
+
+      const rank = q => {
+        if (state.focusMode === 'all') return Math.random();
+        const inV = state.vault[q.id] && !state.vault[q.id].cleared ? 3 : 0;
+        const p = getTopicPct(q.topic);
+        const wk = p === null ? 1 : (p < 60 ? 2.5 : (p < 85 ? 1.5 : 0.3));
+        return inV + wk + Math.random();
+      };
+
+      const mcqs = pool.filter(q => q.type === 'mcq').sort((a, b) => rank(b) - rank(a));
+      const shorts = pool.filter(q => q.type === 'short').sort((a, b) => rank(b) - rank(a));
+      const out = [...mcqs.slice(0, mcqN), ...shorts.slice(0, shortN)];
+      return shuffle(out.length ? out : pool.slice(0, 6));
+    }
+
+    function startSession(customQs, customMins) {
+      const qs = customQs || buildSessionQuestions();
+      const mins = customMins || state.duration;
+      session = {
+        qs, idx: 0, results: [], skipped: [], xp: 0,
+        startSec: mins * 60, timeLeft: mins * 60,
+        paused: false, hideTimer: !state.showTimer,
+        graded: false
+      };
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (session && !session.paused && !session.hideTimer && currentView === 'practice') {
+          if (session.timeLeft > 0) session.timeLeft--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+      document.getElementById('practiceEmpty').classList.add('hidden');
+      document.getElementById('practiceSummary').classList.add('hidden');
+      document.getElementById('practiceActive').classList.remove('hidden');
+      navigate('practice');
+      renderQuestion();
+    }
+
+    function startTopicDrill(tid) {
+      const list = QUESTIONS.filter(q => q.topic === tid);
+      startSession(shuffle(list).slice(0, 8), 15);
+    }
+
+    function updateTimerDisplay() {
+      const wrap = document.getElementById('pracTimerWrap');
+      if (!session || session.hideTimer) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      const m = String(Math.floor(session.timeLeft / 60)).padStart(2, '0');
+      const s = String(session.timeLeft % 60).padStart(2, '0');
+      document.getElementById('pracTimerText').textContent = `${m}:${s}`;
+      document.getElementById('pracPauseBtn').textContent = session.paused ? 'Resume' : 'Pause';
+    }
+
+    function recordResult(q, isCorrect) {
+      if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+      state.topicStats[q.topic].total++;
+      if (isCorrect) {
+        state.topicStats[q.topic].correct++;
+        state.combo++;
+        if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+        const gain = 20 + (state.combo >= 3 ? 10 : (state.combo === 2 ? 5 : 0));
+        state.xp += gain;
+        session.xp += gain;
+        if (state.combo >= 3) burstConfetti();
+        if (state.combo >= 5) unlockBadge('streak5');
+        if (q.topic.startsWith('m-ch2')) unlockBadge('sign');
+        if (q.topic === 'm-ch7') unlockBadge('geo');
+        if (q.subject === 'chinese') {
+          const dec = (state.topicStats['c-vocab'].correct || 0) + (state.topicStats['c-trans'].correct || 0);
+          if (dec >= 6) unlockBadge('decoder');
+        }
+        if (state.vault[q.id] && !state.vault[q.id].cleared) {
+          state.vault[q.id].streak++;
+          if (state.vault[q.id].streak >= 2) {
+            state.vault[q.id].cleared = true;
+            showToast('Cleared from Mistake Vault!');
+          }
+        }
+      } else {
+        state.combo = 0;
+        if (!state.vault[q.id]) state.vault[q.id] = { streak: 0, cleared: false };
+        else { state.vault[q.id].streak = 0; state.vault[q.id].cleared = false; }
+      }
+      saveState();
+      updateHeader();
+    }
+
+    function renderQuestion() {
+      if (!session || session.idx >= session.qs.length) {
+        renderSummary();
+        return;
+      }
+      session.graded = false;
+      const q = session.qs[session.idx];
+      const topic = TOPICS.find(t => t.id === q.topic);
+      document.getElementById('pracCounter').textContent = `Q ${session.idx + 1} / ${session.qs.length}`;
+      document.getElementById('pracMeta').textContent = `${q.subject === 'math' ? 'Math' : 'Chinese'} • ${topic ? topic.name : q.topic}`;
+      document.getElementById('pracType').textContent = q.type === 'mcq' ? 'MCQ' : 'Short Q';
+      document.getElementById('pracDiff').textContent = '★'.repeat(q.diff) + '☆'.repeat(3 - q.diff);
+      document.getElementById('pracMissedTag').classList.toggle('hidden', !(state.vault[q.id] && !state.vault[q.id].cleared));
+      document.getElementById('pracBar').style.width = `${(session.idx / session.qs.length) * 100}%`;
+
+      const comboEl = document.getElementById('pracCombo');
+      if (state.combo >= 2) { comboEl.classList.remove('hidden'); comboEl.textContent = `Combo ×${state.combo}`; }
+      else comboEl.classList.add('hidden');
+      updateTimerDisplay();
+
+      const card = document.getElementById('pracCard');
+      const svgHtml = q.svg ? `<div class="bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">${getDiagramSvg(q.svg)}</div>` : '';
+
+      if (q.type === 'mcq') {
+        card.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-base sm:text-lg font-bold leading-relaxed">${q.prompt}</p>
+            ${svgHtml}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.choices.map((c, i) => `
+              <button data-i="${i}" class="opt-btn min-h-[54px] px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-left text-sm sm:text-base font-semibold flex items-center gap-3 transition-all">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-extrabold flex items-center justify-center shrink-0">${['A','B','C','D'][i]}</span>
+                <span>${c}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="fbBox" class="hidden"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+            <button id="skipBtn" class="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Skip for Now</button>
+            <button id="nextBtn" class="hidden min-h-[44px] px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold">Next Question →</button>
+          </div>
+        `;
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (session.graded) return;
+            session.graded = true;
+            const pick = Number(btn.getAttribute('data-i'));
+            const ok = pick === q.answer;
+            recordResult(q, ok);
+            session.results.push({ q, ok, skipped: false });
+            card.querySelectorAll('.opt-btn').forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.answer) b.className = 'opt-btn min-h-[54px] px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-left text-sm sm:text-base font-bold flex items-center gap-3 pop-pulse';
+              else if (i === pick && !ok) b.className = 'opt-btn min-h-[54px] px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 text-left text-sm sm:text-base font-semibold flex items-center gap-3';
+            });
+            const fb = document.getElementById('fbBox');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<div class="p-4 rounded-xl border text-sm space-y-1.5 ${ok ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800'}">
+              <div class="font-extrabold">${ok ? '✅ Correct!' : '❌ Added to Mistake Vault'}</div>
+              <p class="text-xs sm:text-sm">${q.explain}</p>
+              ${q.trap ? `<p class="text-xs opacity-90"><strong>⚠️ Trap Alert:</strong> ${q.trap}</p>` : ''}
+            </div>`;
+            document.getElementById('skipBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+          });
+        });
+      } else {
+        card.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-base sm:text-lg font-bold leading-relaxed">${q.prompt}</p>
+            ${svgHtml}
+          </div>
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-500 dark:text-slate-400">Your Answer ${q.answerType === 'numeric' ? '(accepts fractions like 16/5, mixed 3 1/5, decimals, $)' : '(write key points below for Keyword Check)'}:</label>
+            <textarea id="shortInput" rows="2" placeholder="Type your answer here..." class="w-full p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${(q.hints || []).map((_, i) => `<button data-hi="${i}" class="hint-btn min-h-[38px] px-3 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">Hint ${i + 1}</button>`).join('')}
+            <button id="showSolBtn" class="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Show Full Solution</button>
+          </div>
+          <div id="hintsArea" class="space-y-1.5"></div>
+          <button id="submitShortBtn" class="min-h-[46px] px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold">Submit Answer</button>
+          <div id="fbBox" class="hidden"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+            <button id="skipBtn" class="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Skip for Now</button>
+            <button id="nextBtn" class="hidden min-h-[44px] px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold">Next Question →</button>
+          </div>
+        `;
+        card.querySelectorAll('.hint-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const hi = Number(b.getAttribute('data-hi'));
+            if (!document.getElementById(`h-${hi}`)) {
+              const d = document.createElement('div');
+              d.id = `h-${hi}`;
+              d.className = 'p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm';
+              d.textContent = `Hint ${hi + 1}: ${q.hints[hi]}`;
+              document.getElementById('hintsArea').appendChild(d);
+            }
+          });
+        });
+        const revealGrading = (autoCheck) => {
+          if (session.graded) return;
+          session.graded = true;
+          const res = autoCheck ? gradeShort(q, document.getElementById('shortInput').value) : { ok: false, matched: [], missing: [] };
+          recordResult(q, res.ok);
+          session.results.push({ q, ok: res.ok, skipped: false });
+          const fb = document.getElementById('fbBox');
+          fb.classList.remove('hidden');
+          fb.innerHTML = `<div class="p-4 rounded-xl border text-sm space-y-2 ${res.ok ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800'}">
+            <div class="font-extrabold">${res.ok ? '✅ Checked Correct!' : '📝 Review &amp; Self-Grade'}</div>
+            ${q.answerType === 'keywords' && autoCheck ? `
+              <div class="text-xs font-bold">Check Keywords:</div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                ${res.matched.map(m => `<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-bold">✓ ${m}</span>`).join('')}
+                ${res.missing.map(m => `<span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900 text-amber-900 dark:text-amber-200 font-bold">Missing: ${m}</span>`).join('')}
+              </div>
+            ` : ''}
+            <p class="text-xs sm:text-sm"><strong>Model Answer:</strong> ${q.explain}</p>
+            ${q.trap ? `<p class="text-xs opacity-90"><strong>⚠️ Trap Alert:</strong> ${q.trap}</p>` : ''}
+            <div class="pt-2 border-t border-black/10 space-y-1.5">
+              <div class="text-xs font-extrabold">Self-Grade Rubric:</div>
+              ${(q.rubric || ['Correct method & setup (+1m)', 'Accurate final answer (+1m)']).map(r => `
+                <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" ${res.ok ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" /><span>${r}</span></label>
+              `).join('')}
+            </div>
+          </div>`;
+          document.getElementById('submitShortBtn').classList.add('hidden');
+          document.getElementById('showSolBtn').classList.add('hidden');
+          document.getElementById('skipBtn').classList.add('hidden');
+          document.getElementById('nextBtn').classList.remove('hidden');
+        };
+        document.getElementById('submitShortBtn').addEventListener('click', () => revealGrading(true));
+        document.getElementById('showSolBtn').addEventListener('click', () => revealGrading(false));
+      }
+
+      document.getElementById('skipBtn').addEventListener('click', () => {
+        session.results.push({ q, ok: false, skipped: true });
+        session.idx++;
+        renderQuestion();
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        session.idx++;
+        renderQuestion();
+      });
+    }
+
+    function renderSummary() {
+      clearInterval(timerId);
+      unlockBadge('first');
+      document.getElementById('practiceActive').classList.add('hidden');
+      const sum = document.getElementById('practiceSummary');
+      sum.classList.remove('hidden');
+
+      const attempted = session.results.filter(r => !r.skipped);
+      const correct = attempted.filter(r => r.ok).length;
+      const pct = attempted.length ? Math.round((correct / attempted.length) * 100) : 0;
+      const elapsed = Math.max(1, session.startSec - session.timeLeft);
+      const m = Math.floor(elapsed / 60), s = elapsed % 60;
+      const missed = attempted.filter(r => !r.ok).map(r => r.q);
+
+      sum.innerHTML = `
+        <div class="text-5xl">${pct >= 80 ? '🏆' : (pct >= 50 ? '💪' : '🌱')}</div>
+        <h2 class="text-2xl font-extrabold">Mission Complete!</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">Score</div><div class="text-xl font-extrabold">${correct}/${attempted.length}</div></div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800"><div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Accuracy</div><div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">${pct}%</div></div>
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800"><div class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">XP Earned</div><div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">+${session.xp}</div></div>
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800"><div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">Time</div><div class="text-xl font-extrabold text-amber-600 dark:text-amber-400">${m}m ${s}s</div></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          ${missed.length ? `<button id="retryMissedBtn" class="min-h-[46px] px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Retry Missed Now (${missed.length})</button>` : ''}
+          <button onclick="navigate('hub')" class="min-h-[46px] px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Back to Hub</button>
+          <button onclick="navigate('heatmap')" class="min-h-[46px] px-6 rounded-xl bg-slate-100 dark:bg-slate-700 text-sm font-bold">View Heatmap</button>
+        </div>
+      `;
+      if (missed.length) {
+        document.getElementById('retryMissedBtn').addEventListener('click', () => startSession(missed, 10));
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB 3: HEATMAP & MISTAKE VAULT
+    // =========================================================================
+    let hmFilter = 'all';
+    let vFilter = 'all';
+
+    function renderHeatmap() {
+      document.querySelectorAll('.hf-btn').forEach(b => {
+        const act = b.getAttribute('data-hf') === hmFilter;
+        b.className = act ? 'hf-btn min-h-[38px] px-3 rounded-xl text-xs font-bold bg-indigo-600 text-white' : 'hf-btn min-h-[38px] px-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700';
+      });
+      const groups = [
+        { key: 'math', label: 'Mathematics (EMI)' },
+        { key: 'chinese', label: 'Chinese Language' }
+      ].filter(g => hmFilter === 'all' || hmFilter === g.key);
+
+      document.getElementById('heatmapContainer').innerHTML = groups.map(g => {
+        const ts = TOPICS.filter(t => t.subject === g.key);
+        return `<div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${g.label}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${ts.map(t => {
+              const s = state.topicStats[t.id] || { correct: 0, total: 0 };
+              const p = getTopicPct(t.id);
+              let badge = '<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 text-[10px] font-bold">Not Tested Yet</span>';
+              let bar = 'bg-slate-300 dark:bg-slate-600';
+              if (p !== null) {
+                if (p >= 85) { badge = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Solid</span>'; bar = 'bg-emerald-500'; }
+                else if (p >= 60) { badge = '<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold">Building Up</span>'; bar = 'bg-amber-500'; }
+                else { badge = '<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-bold">Needs Focus</span>'; bar = 'bg-rose-500'; }
+              }
+              return `<button data-drill="${t.id}" class="hm-tile text-left bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 p-4 shadow-sm space-y-2.5 transition-all">
+                <div class="flex items-start justify-between gap-2"><span class="text-sm font-bold leading-snug">${t.name}</span>${badge}</div>
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden"><div class="h-full ${bar} rounded-full" style="width:${p ?? 0}%"></div></div>
+                  <span class="text-xs font-extrabold w-9 text-right">${p === null ? '—' : p + '%'}</span>
+                </div>
+                <div class="text-[11px] text-slate-400">${s.correct}/${s.total} correct • Tap to drill</div>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+      document.querySelectorAll('.hm-tile').forEach(b => b.addEventListener('click', () => startTopicDrill(b.getAttribute('data-drill'))));
+
+      document.querySelectorAll('.vf-btn').forEach(b => {
+        const act = b.getAttribute('data-vf') === vFilter;
+        b.className = act ? 'vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold bg-slate-900 dark:bg-indigo-600 text-white' : 'vf-btn min-h-[36px] px-3 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-700';
+      });
+      const rows = Object.entries(state.vault).map(([id, info]) => ({ q: QUESTIONS.find(x => x.id === id), info })).filter(x => x.q).filter(({ q, info }) => {
+        if (vFilter === 'math') return q.subject === 'math' && !info.cleared;
+        if (vFilter === 'chinese') return q.subject === 'chinese' && !info.cleared;
+        if (vFilter === 'cleared') return info.cleared;
+        return !info.cleared;
+      });
+      const vl = document.getElementById('vaultList');
+      if (rows.length === 0) vl.innerHTML = `<div class="text-center text-sm text-slate-500 py-5">Nothing in this filter.</div>`;
+      else vl.innerHTML = rows.map(({ q, info }) => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${info.cleared ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${info.cleared ? 'Cleared' : `Review (${info.streak}/2)`}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${q.subject === 'math' ? 'Math' : 'Chinese'}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold truncate">${q.prompt}</div>
+            ${q.trap ? `<div class="text-[11px] text-amber-600 dark:text-amber-400 truncate">${q.trap}</div>` : ''}
+          </div>
+          <button data-vq="${q.id}" class="vq-btn min-h-[38px] px-3.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-xs font-bold shrink-0">Practice</button>
+        </div>
+      `).join('');
+      vl.querySelectorAll('.vq-btn').forEach(b => b.addEventListener('click', () => {
+        const q = QUESTIONS.find(x => x.id === b.getAttribute('data-vq'));
+        if (q) startSession([q], 5);
+      }));
+    }
+
+    // =========================================================================
+    // 10. TAB 4: INTERACTIVE LABS
+    // =========================================================================
+    let activeLab = 'tank';
+    let tankMode = 'rect';
+    let tankVol = 5775;
+    let tankPrisms = 0;
+    let snapA = null;
+    let meltPreset = 'q9';
+    let meltH = 31;
+    let flaggedLines = {};
+
+    function openLab(id) { activeLab = id; navigate('labs'); }
+
+    function renderLab() {
+      document.querySelectorAll('.lab-btn').forEach(b => {
+        const act = b.getAttribute('data-lab') === activeLab;
+        b.className = act ? 'lab-btn min-h-[44px] px-4 rounded-xl text-sm font-bold bg-indigo-600 text-white' : 'lab-btn min-h-[44px] px-4 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-700';
+      });
+      document.getElementById('lab-tank').classList.toggle('hidden', activeLab !== 'tank');
+      document.getElementById('lab-melt').classList.toggle('hidden', activeLab !== 'melt');
+      document.getElementById('lab-letter').classList.toggle('hidden', activeLab !== 'letter');
+      if (activeLab === 'tank') renderTankLab();
+      if (activeLab === 'melt') renderMeltLab();
+      if (activeLab === 'letter') renderLetterLab();
+    }
+
+    function calcTank() {
+      if (tankMode === 'rect') {
+        const totalV = tankVol + tankPrisms * 140;
+        const maxV = 35 * 15 * 16; // 8400
+        const overflow = totalV > maxV;
+        const h = Math.min(16, totalV / 525);
+        const base = totalV > 0 ? 525 : 0;
+        const walls = 2 * (35 + 15) * h;
+        return { totalV, overflow, excess: Math.max(0, totalV - maxV), h, base, lower: walls, shelf: 0, upper: 0, wsa: base + walls };
+      } else {
+        const totalV = Math.min(4000, tankVol);
+        const h = totalV <= 1000 ? totalV / 200 : 5 + (totalV - 1000) / 300;
+        const base = totalV > 0 ? 200 : 0;
+        const lower = 60 * Math.min(h, 5);
+        const shelf = totalV >= 1000 ? 100 : 0;
+        const upper = totalV > 1000 ? 80 * (h - 5) : 0;
+        return { totalV, overflow: false, excess: 0, h, base, lower, shelf, upper, wsa: base + lower + shelf + upper };
+      }
+    }
+
+    function renderTankLab() {
+      document.querySelectorAll('.tmode-btn').forEach(b => {
+        const act = b.getAttribute('data-tmode') === tankMode;
+        b.className = act ? 'tmode-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-600 bg-indigo-600 text-white' : 'tmode-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700';
+      });
+      const vSlider = document.getElementById('tankVolSlider');
+      const pWrap = document.getElementById('prismSliderWrap');
+      if (tankMode === 'rect') {
+        vSlider.max = 8400; pWrap.classList.remove('hidden');
+      } else {
+        vSlider.max = 4000; if (tankVol > 4000) tankVol = 2500; pWrap.classList.add('hidden');
+      }
+      vSlider.value = tankVol;
+      document.getElementById('tankVolLabel').textContent = `${tankVol} cm³`;
+      document.getElementById('tankPrismSlider').value = tankPrisms;
+      document.getElementById('tankPrismLabel').textContent = `${tankPrisms} prisms (+${tankPrisms * 140} cm³)`;
+
+      const c = calcTank();
+      const svg = document.getElementById('tankSvg');
+      if (tankMode === 'rect') {
+        const bY = 235, sc = 11;
+        const wY = bY - c.h * sc;
+        svg.innerHTML = `
+          <rect x="75" y="${wY}" width="310" height="${bY - wY}" fill="${c.overflow ? '#fca5a5' : '#38bdf8'}" fill-opacity="0.45"/>
+          <polyline points="75,${bY - 16*sc} 75,${bY} 385,${bY} 385,${bY - 16*sc}" fill="none" stroke="#64748b" stroke-width="3"/>
+          ${c.totalV>0 ? `<line x1="75" y1="${bY}" x2="385" y2="${bY}" stroke="#2563eb" stroke-width="6"/><line x1="75" y1="${bY}" x2="75" y2="${wY}" stroke="#14b8a6" stroke-width="6"/><line x1="385" y1="${bY}" x2="385" y2="${wY}" stroke="#14b8a6" stroke-width="6"/>` : ''}
+          <text x="230" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Tank: 35 cm × 15 cm × 16 cm</text>
+          <text x="394" y="${wY + 4}" font-size="12" font-weight="800" fill="${c.overflow ? '#dc2626' : '#4f46e5'}">${c.h.toFixed(1)} cm</text>
+        `;
+      } else {
+        const bY = 240, sc = 12;
+        const lh = Math.min(c.h, 5) * sc, uh = Math.max(0, c.h - 5) * sc;
+        svg.innerHTML = `
+          <rect x="55" y="${bY - lh}" width="240" height="${lh}" fill="#38bdf8" fill-opacity="0.4"/>
+          ${c.totalV>1000 ? `<rect x="55" y="${180 - uh}" width="360" height="${uh}" fill="#38bdf8" fill-opacity="0.4"/>` : ''}
+          <polyline points="55,60 55,240 295,240 295,180 415,180 415,60" fill="none" stroke="#64748b" stroke-width="3"/>
+          ${c.totalV>0 ? `<line x1="55" y1="240" x2="295" y2="240" stroke="#2563eb" stroke-width="6"/><line x1="55" y1="240" x2="55" y2="${bY-lh}" stroke="#14b8a6" stroke-width="6"/><line x1="295" y1="240" x2="295" y2="${bY-lh}" stroke="#14b8a6" stroke-width="6"/>` : ''}
+          ${c.shelf>0 ? `<line x1="295" y1="180" x2="415" y2="180" stroke="#f59e0b" stroke-width="7"/>` : ''}
+          ${c.totalV>1000 ? `<line x1="55" y1="180" x2="55" y2="${180-uh}" stroke="#4f46e5" stroke-width="6"/><line x1="415" y1="180" x2="415" y2="${180-uh}" stroke="#4f46e5" stroke-width="6"/>` : ''}
+          <text x="175" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Lower 20×10</text>
+          <text x="355" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">Step 10×10</text>
+        `;
+      }
+
+      const snapHtml = snapA ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs space-y-1">
+        <div class="font-extrabold">Comparison vs Snapshot A</div>
+        <div>Δ Depth: <strong>${(c.h - snapA.h >= 0 ? '+' : '') + (c.h - snapA.h).toFixed(2)} cm</strong></div>
+        <div>Δ Wet Surface Area: <strong>${(c.wsa - snapA.wsa >= 0 ? '+' : '') + Math.round(c.wsa - snapA.wsa)} cm²</strong></div>
+      </div>` : '';
+
+      document.getElementById('tankStats').innerHTML = `
+        <div class="p-3.5 rounded-xl border ${c.overflow ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 text-rose-800 dark:text-rose-200' : 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 text-emerald-800 dark:text-emerald-200'}">
+          <div class="text-base font-extrabold">${c.overflow ? `OVERFLOW! (+${c.excess} cm³)` : 'Safe — No Overflow'}</div>
+          <div class="text-xs mt-0.5">Total Volume: ${c.totalV} cm³</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><div class="text-xs text-slate-500">Water Depth</div><div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${c.h.toFixed(2)} cm</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><div class="text-xs text-slate-500">Total Wet Area</div><div class="text-xl font-extrabold text-teal-600 dark:text-teal-400">${Math.round(c.wsa)} cm²</div></div>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex justify-between"><span>Base</span><strong>${c.base} cm²</strong></div>
+          <div class="p-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 flex justify-between"><span>Lower Walls</span><strong>${Math.round(c.lower)} cm²</strong></div>
+          ${tankMode === 'stepped' ? `<div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 flex justify-between"><span>Step Shelf</span><strong>${c.shelf} cm²</strong></div><div class="p-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 flex justify-between"><span>Upper Walls</span><strong>${Math.round(c.upper)} cm²</strong></div>` : ''}
+        </div>
+        ${snapHtml}
+      `;
+    }
+
+    function renderMeltLab() {
+      document.querySelectorAll('.melt-preset-btn').forEach(b => {
+        const act = b.getAttribute('data-preset') === meltPreset;
+        b.className = act ? 'melt-preset-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-600 bg-indigo-600 text-white' : 'melt-preset-btn min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700';
+      });
+      const isQ5 = meltPreset === 'q5';
+      const origV = isQ5 ? 270 : 2728;
+      const origTsa = isQ5 ? (2 * 67.5 + (9 + 15 + Math.sqrt(306)) * 4) : 1464;
+      const L = 9, W = 5;
+      const cL = isQ5 ? L : 8, cW = isQ5 ? W : 11;
+      const targetH = isQ5 ? 6 : 31;
+      document.getElementById('meltHSlider').value = meltH;
+      document.getElementById('meltHLabel').textContent = `${meltH} cm`;
+      const curV = cL * cW * meltH;
+      const curTsa = 2 * (cL * cW + cL * meltH + cW * meltH);
+      const match = meltH === targetH;
+      const rH = Math.min(165, meltH * (isQ5 ? 14 : 4.1));
+      document.getElementById('meltSvg').innerHTML = `
+        <rect x="45" y="110" width="70" height="60" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+        <text x="80" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Original (${origV} cm³)</text>
+        <text x="175" y="145" font-size="26" font-weight="900" fill="#4f46e5">→</text>
+        <rect x="250" y="${170 - rH}" width="84" height="${rH}" fill="${match ? '#a7f3d0' : '#c7d2fe'}" stroke="${match ? '#059669' : '#312e81'}" stroke-width="2.5"/>
+        <text x="292" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${cL}×${cW}×${meltH} (${curV} cm³)</text>
+      `;
+      const maxT = Math.max(origTsa, curTsa, 1);
+      document.getElementById('meltStats').innerHTML = `
+        <div class="p-3.5 rounded-xl border ${match ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300' : 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200'}">
+          <div class="font-extrabold text-sm">${match ? `Exact Match! h = ${targetH} cm` : `Target Volume: ${origV} cm³`}</div>
+          <div class="text-xs mt-1">Current Cuboid Volume: <strong>${curV} cm³</strong></div>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div><div class="flex justify-between font-bold mb-1"><span>Original TSA</span><span>${Math.round(origTsa)} cm²</span></div><div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full bg-slate-500 rounded-full" style="width:${(origTsa/maxT)*100}%"></div></div></div>
+          <div><div class="flex justify-between font-bold mb-1"><span>Recast Cuboid TSA</span><span>${curTsa} cm²</span></div><div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full ${match?'bg-emerald-500':'bg-indigo-500'} rounded-full" style="width:${(curTsa/maxT)*100}%"></div></div></div>
+        </div>
+      `;
+    }
+
+    const LETTER_LINES = [
+      { id:'sal', bad:'  班主任李老師', good:'班主任李老師：', hasErr:true, rule:'Deduction #1 (-0.5m): Salutation must align flush left and end with a colon 「：」 (稱謂沒有頂格書寫 / 沒有用「冒號」).' },
+      { id:'body', bad:'　　小兒何自強因參與校隊籃球決賽，原訂十二月十二日之比賽延期至十二月十七日（星期五）下午舉行，特此請假半天，望請校方批準。', good:'　　小兒何自強因參與校隊籃球決賽，原訂十二月十二日之比賽延期至十二月十七日（星期五）下午舉行，特此請假半天，望請校方批准。', hasErr:true, rule:'Deduction #6 (-0.5m): Typo 「批準」 should be 「批准」 (錯別字，每字扣0.5分).' },
+      { id:'wish1', bad:'敬祝', good:'　　敬祝', hasErr:true, rule:'Deduction #2 (-0.5m): 「祝」 must be indented two full-width spaces (「祝」字前沒有空兩格).' },
+      { id:'wish2', bad:'　　教安', good:'教安', hasErr:true, rule:'Deduction #2 (-0.5m): Closing wish 「教安」 must align flush left (祝頌語沒有頂格書寫).' },
+      { id:'sign', bad:'　　　　　　何大文', good:'　　　　　　家長 何大文謹啟', hasErr:true, rule:'Deduction #3 (-0.5m): Missing identity 「家長」 and closing verb 「謹啟」 before/after name (署名前欠身分 / 沒有啟告語).' },
+      { id:'date', bad:'　　　　　　2023年12月9日', good:'二零二三年十二月九日', hasErr:true, rule:'Deduction #4 (-0.5m): Date must be aligned left and written in full Chinese numerals (日期沒有靠最左 / 用阿拉伯數字書寫).' }
+    ];
+
+    function renderLetterLab() {
+      const flaggedCount = Object.values(flaggedLines).filter(Boolean).length;
+      document.getElementById('letterScore').textContent = `Lines flagged to fix: ${flaggedCount} / ${LETTER_LINES.length}`;
+      document.getElementById('letterDraft').innerHTML = LETTER_LINES.map(l => {
+        const fl = !!flaggedLines[l.id];
+        return `<button data-lid="${l.id}" class="l-line w-full text-left p-2.5 rounded-xl border-2 whitespace-pre-wrap transition-all ${fl ? 'border-emerald-500 bg-emerald-50' : 'border-transparent hover:border-amber-300 hover:bg-amber-50/40'}">${fl ? l.good : l.bad}${fl ? ' <span class="text-xs font-sans font-bold text-emerald-700 ml-2">[Fixed]</span>' : ''}</button>`;
+      }).join('');
+      document.querySelectorAll('.l-line').forEach(b => b.addEventListener('click', () => {
+        const id = b.getAttribute('data-lid');
+        flaggedLines[id] = !flaggedLines[id];
+        renderLetterLab();
+      }));
+    }
+
+    // =========================================================================
+    // 11. TAB 5: SCOPE CHECKLIST
+    // =========================================================================
+    let scopeFilter = 'all';
+    function renderScope() {
+      document.querySelectorAll('.sf-btn').forEach(b => {
+        const act = b.getAttribute('data-sf') === scopeFilter;
+        b.className = act ? 'sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold bg-indigo-600 text-white' : 'sf-btn min-h-[40px] px-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700';
+      });
+      const q = document.getElementById('scopeSearch').value.trim().toLowerCase();
+      let tot = 0, done = 0;
+      SCOPE_LIST.forEach(s => s.items.forEach((_, i) => { tot++; if (state.scopeTicks[`${s.id}-${i}`]) done++; }));
+      const pct = tot ? Math.round((done / tot) * 100) : 0;
+      document.getElementById('scopeOverallPct').textContent = `${pct}%`;
+      document.getElementById('scopeOverallBar').style.width = `${pct}%`;
+
+      const filtered = SCOPE_LIST.filter(s => {
+        const matchText = !q || s.name.toLowerCase().includes(q) || s.items.some(it => it.toLowerCase().includes(q));
+        if (!matchText) return false;
+        const allDone = s.items.every((_, i) => state.scopeTicks[`${s.id}-${i}`]);
+        if (scopeFilter === 'ready') return s.status === 'ready';
+        if (scopeFilter === 'pending') return s.status === 'pending';
+        if (scopeFilter === 'completed') return allDone;
+        return true;
+      });
+      document.getElementById('scopeList').innerHTML = filtered.map(s => `
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-extrabold">${s.name}</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 border ${s.status === 'ready' ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'}">${s.tag}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${s.items.map((it, i) => {
+              const id = `${s.id}-${i}`;
+              const chk = !!state.scopeTicks[id];
+              return `<label class="flex items-start gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer">
+                <input type="checkbox" data-sid="${id}" ${chk ? 'checked' : ''} class="scope-cb mt-0.5 w-4 h-4 rounded text-indigo-600 shrink-0" />
+                <span class="text-xs sm:text-sm ${chk ? 'line-through text-slate-400' : ''}">${it}</span>
+              </label>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.scope-cb').forEach(cb => cb.addEventListener('change', () => {
+        state.scopeTicks[cb.getAttribute('data-sid')] = cb.checked;
+        saveState();
+        renderScope();
+      }));
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION
+    // =========================================================================
+    function init() {
+      applyTheme();
+      updateHeader();
+      navigate('hub');
+
+      document.querySelectorAll('.nav-btn, .m-nav-btn').forEach(b => b.addEventListener('click', () => navigate(b.getAttribute('data-nav'))));
+      document.getElementById('darkModeBtn').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); });
+
+      // Hub Launcher controls
+      document.querySelectorAll('.subj-btn').forEach(b => b.addEventListener('click', () => { state.subject = b.getAttribute('data-subj'); saveState(); renderHub(); }));
+      document.querySelectorAll('.dur-btn').forEach(b => b.addEventListener('click', () => { state.duration = Number(b.getAttribute('data-dur')); saveState(); renderHub(); }));
+      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.focusMode = b.getAttribute('data-mode'); saveState(); renderHub(); }));
+      document.getElementById('topicSelect').addEventListener('change', e => { state.selectedTopic = e.target.value; saveState(); });
+      document.getElementById('optShowTimer').addEventListener('change', e => { state.showTimer = e.target.checked; saveState(); });
+      document.getElementById('startMissionBtn').addEventListener('click', () => startSession());
+
+      // Practice controls
+      document.getElementById('pracPauseBtn').addEventListener('click', () => { if (session) { session.paused = !session.paused; updateTimerDisplay(); } });
+      document.getElementById('pracHideTimerBtn').addEventListener('click', () => { if (session) { session.hideTimer = true; updateTimerDisplay(); } });
+      document.getElementById('pracFinishEarlyBtn').addEventListener('click', () => renderSummary());
+
+      // Heatmap / Vault
+      document.querySelectorAll('.hf-btn').forEach(b => b.addEventListener('click', () => { hmFilter = b.getAttribute('data-hf'); renderHeatmap(); }));
+      document.querySelectorAll('.vf-btn').forEach(b => b.addEventListener('click', () => { vFilter = b.getAttribute('data-vf'); renderHeatmap(); }));
+      document.getElementById('retestVaultBtn').addEventListener('click', () => {
+        const list = QUESTIONS.filter(q => state.vault[q.id] && !state.vault[q.id].cleared);
+        if (list.length) startSession(shuffle(list).slice(0, 8), 15);
+        else showToast('Mistake Vault is empty!');
+      });
+
+      // Labs
+      document.querySelectorAll('.lab-btn').forEach(b => b.addEventListener('click', () => { activeLab = b.getAttribute('data-lab'); renderLab(); }));
+      document.querySelectorAll('.tmode-btn').forEach(b => b.addEventListener('click', () => { tankMode = b.getAttribute('data-tmode'); snapA = null; renderTankLab(); }));
+      document.getElementById('tankVolSlider').addEventListener('input', e => { tankVol = Number(e.target.value); renderTankLab(); });
+      document.getElementById('tankPrismSlider').addEventListener('input', e => { tankPrisms = Number(e.target.value); renderTankLab(); });
+      document.getElementById('saveSnapBtn').addEventListener('click', () => { snapA = calcTank(); showToast('Snapshot A saved!'); renderTankLab(); });
+      document.querySelectorAll('.melt-preset-btn').forEach(b => b.addEventListener('click', () => { meltPreset = b.getAttribute('data-preset'); meltH = meltPreset === 'q5' ? 6 : 31; renderMeltLab(); }));
+      document.getElementById('meltHSlider').addEventListener('input', e => { meltH = Number(e.target.value); renderMeltLab(); });
+      document.getElementById('meltExactBtn').addEventListener('click', () => { meltH = meltPreset === 'q5' ? 6 : 31; renderMeltLab(); });
+
+      document.getElementById('checkLetterBtn').addEventListener('click', () => {
+        const found = LETTER_LINES.filter(l => flaggedLines[l.id]).length;
+        const fb = document.getElementById('letterFeedback');
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div class="p-3.5 rounded-xl border text-xs sm:text-sm font-bold ${found === 6 ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 text-emerald-800 dark:text-emerald-200' : 'bg-amber-50 dark:bg-amber-950/60 border-amber-300'}">Format Score: ${found} / 6 marks</div>` +
+          LETTER_LINES.map(l => `<div class="p-2.5 rounded-xl border text-xs ${flaggedLines[l.id] ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900'}">${flaggedLines[l.id] ? '✅ ' : '❌ '}${l.rule}</div>`).join('');
+        if (found === 6) { unlockBadge('format'); burstConfetti(); }
+      });
+      document.getElementById('resetLetterBtn').addEventListener('click', () => { flaggedLines = {}; document.getElementById('letterFeedback').classList.add('hidden'); renderLetterLab(); });
+
+      // Scope
+      document.getElementById('scopeSearch').addEventListener('input', renderScope);
+      document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => { scopeFilter = b.getAttribute('data-sf'); renderScope(); }));
+
+      // Badges & Settings modals
+      document.getElementById('openBadgesBtn').addEventListener('click', () => {
+        document.getElementById('badgesGrid').innerHTML = BADGES.map(b => {
+          const got = state.badges.includes(b.id);
+          return `<div class="p-3 rounded-xl border ${got ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 opacity-55'} flex items-center gap-2.5">
+            <span class="text-2xl">${b.icon}</span><div><div class="text-xs font-extrabold">${b.name}</div><div class="text-[11px] text-slate-500">${b.desc}</div></div>
+          </div>`;
+        }).join('');
+        document.getElementById('badgesModal').classList.remove('hidden');
+      });
+      document.getElementById('closeBadgesBtn').addEventListener('click', () => document.getElementById('badgesModal').classList.add('hidden'));
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => { document.getElementById('resetConfirmBox').classList.add('hidden'); document.getElementById('settingsModal').classList.remove('hidden'); });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'kieran_s1_backup_en.json'; a.click();
+        URL.revokeObjectURL(url); showToast('Backup exported!');
+      });
+      document.getElementById('importInput').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = { ...makeBaseline(), ...JSON.parse(r.result) }; saveState(); applyTheme(); updateHeader(); renderHub(); showToast('Backup imported!'); }
+          catch (err) { showToast('Invalid JSON backup file.'); }
+        };
+        r.readAsText(f);
+      });
+      document.getElementById('resetDemoBtn').addEventListener('click', () => document.getElementById('resetConfirmBox').classList.remove('hidden'));
+      document.getElementById('cancelResetBtn').addEventListener('click', () => document.getElementById('resetConfirmBox').classList.add('hidden'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = makeBaseline(); saveState(); applyTheme(); updateHeader(); renderHub();
+        document.getElementById('settingsModal').classList.add('hidden');
+        showToast('Reset to diagnostic baseline.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
