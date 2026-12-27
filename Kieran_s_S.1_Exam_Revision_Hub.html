@@ -178,6 +178,7 @@
     .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
     .btn-amber { background: var(--amber-soft); border-color: rgba(217,119,6,0.4); color: var(--amber); }
     .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .btn-violet { background: var(--violet); border-color: var(--violet); color: #fff; }
     .btn-danger { background: var(--danger-soft); border-color: rgba(220,38,38,0.4); color: var(--danger); }
     .btn-solid-danger { background: #DC2626; border-color: #DC2626; color: #fff; }
     .btn-sm { padding: 8px 12px; font-size: 13px; min-height: 44px; border-radius: 10px; }
@@ -202,7 +203,7 @@
     .stat-val { font-size: 24px; font-weight: 800; }
     .stat-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
-    /* Sticky High-Z-Index Active Session Bar */
+    /* Sticky Active Session Bar */
     .session-bar {
       position: sticky; top: 68px; z-index: 80;
       background: linear-gradient(135deg, #3730A3, #0F766E);
@@ -221,6 +222,42 @@
     .session-bar .s-btn:active { transform: scale(0.96); }
     .session-prog { width: 100%; height: 6px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
     .session-prog > div { height: 100%; background: #FDE047; transition: width 0.3s ease; }
+
+    /* Classical Passage Context Card */
+    .passage-card {
+      background: #FFFDF7; color: #1E293B;
+      border: 1px solid #E2D9C5; border-left: 5px solid var(--violet);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    body.dark .passage-card {
+      background: #1A2234; color: #F1F5F9; border-color: #3B4252; border-left-color: var(--violet);
+    }
+    .passage-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .passage-title { font-size: 14px; font-weight: 800; }
+    .passage-src { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .passage-body { font-size: 17px; line-height: 1.9; letter-spacing: 0.03em; margin: 0; }
+    .cc-ul { border-bottom: 2px dotted var(--amber); font-weight: 700; padding-bottom: 1px; }
+    .vocab-hints-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--bg-soft); border: 1px solid var(--border); font-size: 13px; line-height: 1.65;
+    }
+
+    /* Word Breakdown Chips */
+    .wb-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .wb-chip {
+      display: inline-flex; flex-direction: column; gap: 1px;
+      padding: 6px 10px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 12px; line-height: 1.35;
+    }
+    .wb-chip strong { font-size: 14px; color: var(--primary); }
+    .wb-chip small { color: var(--danger); font-weight: 700; font-size: 10px; }
+
+    .trap-bar {
+      margin-top: 9px; padding: 8px 11px; border-radius: 10px;
+      background: var(--amber-soft); border-left: 4px solid var(--amber);
+      color: var(--text); font-size: 12.5px; font-weight: 700;
+    }
 
     /* Question Card */
     .q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
@@ -298,6 +335,22 @@
     }
     .err-tag.fixed { border: 2px solid #10B981; background: #D1FAE5; color: #065F46; }
 
+    .tap-word {
+      display: inline; padding: 2px 5px; border-radius: 6px; border: none;
+      background: var(--amber-soft); color: #92400E;
+      border-bottom: 2px solid var(--amber); font-family: var(--font);
+      font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    body.dark .tap-word { color: #FDE68A; background: rgba(251,191,36,0.22); }
+    .tap-word:hover, .tap-word.active { background: var(--primary); color: #fff; border-bottom-color: var(--primary); }
+
+    .flashcard {
+      border: 2px solid var(--border); border-radius: 18px; padding: 24px 18px;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-soft));
+      text-align: center; cursor: pointer; min-height: 190px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+
     .scope-item { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; background: var(--bg-card); }
     .prog-track { width: 100%; height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .prog-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--teal)); transition: width 0.3s; }
@@ -370,9 +423,10 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <span class="badge b-primary">Exam Mix: Short-Q Heavy Edition</span>
               <span class="badge b-teal" id="bankCountBadge">Loading...</span>
+              <span class="badge b-violet">+44 Classical Chinese Qs</span>
             </div>
           </div>
-          <span class="badge b-emerald" style="font-size:12px; padding:6px 12px;">Zero Native Confirm() • Instant End</span>
+          <span class="badge b-emerald" style="font-size:12px; padding:6px 12px;">Instant End • Word-by-Word Breakdown</span>
         </div>
         <div class="grid-4">
           <div class="stat-tile"><div class="stat-val" id="hubXpStat" style="color:var(--primary);">0</div><div class="stat-lbl">Total XP (<span id="hubLevelStat">Warm-Up</span>)</div></div>
@@ -382,13 +436,29 @@
         </div>
       </div>
 
+      <!-- NEW Quick-Launch: Unseen Classical Chinese Drill -->
+      <div class="card" style="border-left:5px solid var(--violet); background:linear-gradient(135deg, rgba(124,58,237,0.08), rgba(79,70,229,0.04));">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="badge b-violet">NEW • 文言文特訓</span>
+            <h2 class="section-title" style="margin-top:6px;">Unseen Classical Chinese Drill</h2>
+            <p class="section-sub" style="margin:0;">6 classic passages (《管寧割席》《曾子殺豬》《楊氏之子》《刻舟求劍》《賣油翁》《鄭人買履》) + 虛詞 &amp; 古今異義 + full <strong>錯題拆解</strong>.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-violet btn-sm" onclick="launchClassicalDrill(10)">10 min Drill</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="launchClassicalDrill(20)">20 min Drill</button>
+            <button type="button" class="btn btn-sm" onclick="launchClassicalDrill(30)">30 min Drill</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Quick Focus & Mistake Vault -->
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="card" style="margin:0; border-left:5px solid var(--primary); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
           <div>
             <span class="badge b-primary">Weak-Spot Focus</span>
-            <h2 class="section-title" style="margin-top:6px; font-size:16px;" id="focusTopicTitle">Ch.1 Weak Spots &amp; Traps</h2>
-            <p class="section-sub" style="margin:0;" id="focusTopicSub">Target decimal subtraction &amp; divisibility by 6.</p>
+            <h2 class="section-title" style="margin-top:6px; font-size:16px;">Batch 1 Weak Spots &amp; Traps</h2>
+            <p class="section-sub" style="margin:0;">Target decimal traps, divisibility by 6, 齊景公 &amp; 請假信.</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnDrillFocus">Drill →</button>
         </div>
@@ -396,7 +466,7 @@
           <div>
             <span class="badge b-danger">Mistake Vault</span>
             <h2 class="section-title" style="margin-top:6px; font-size:16px;"><span id="hubVaultCount">0</span> Item(s) to Clear</h2>
-            <p class="section-sub" style="margin:0;">Pre-seeded with Batch 1 diagnostics.</p>
+            <p class="section-sub" style="margin:0;">Full explanations &amp; word breakdowns inside.</p>
           </div>
           <button type="button" class="btn btn-solid-danger btn-sm" onclick="retryAllMissed()">Retry Vault →</button>
         </div>
@@ -405,7 +475,7 @@
       <!-- Timed Session Launcher -->
       <div class="card">
         <h2 class="section-title">⏱️ Timed Session Launcher</h2>
-        <p class="section-sub">Default mode is <strong>Exam Mix (Short-Q Heavy)</strong>. Every session includes big, unobstructed <strong>Pause</strong> and <strong>End</strong> buttons.</p>
+        <p class="section-sub">Default mode is <strong>Exam Mix (Short-Q Heavy)</strong>. Every session has sticky <strong>Pause</strong> and <strong>End</strong> buttons.</p>
 
         <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">1. DURATION</div>
         <div class="pill-row" id="durPills">
@@ -484,6 +554,13 @@
             </select>
           </div>
         </div>
+        <!-- Sub-topic pills for Chinese -->
+        <div id="chiSubFilterRow" class="pill-row" style="display:none; margin-top:10px; margin-bottom:0;">
+          <button type="button" class="pill active" data-csf="all">All Chinese</button>
+          <button type="button" class="pill" data-csf="unseen_cc">Unseen 文言文 (6 Passages)</button>
+          <button type="button" class="pill" data-csf="particles_gj">虛詞 &amp; 古今異義</button>
+          <button type="button" class="pill" data-csf="texts_poems">課文・唐詩・語基・實用文</button>
+        </div>
         <div style="font-size:12px; color:var(--text-muted); font-weight:700; margin-top:8px;" id="poolInfo">Showing all questions</div>
       </div>
 
@@ -494,7 +571,7 @@
     <section id="view-heatmap" class="view">
       <div class="card">
         <h2 class="section-title">Mastery Heatmap</h2>
-        <p class="section-sub">Red (&lt;60%) • Amber (60–84%) • Green (≥85%) • Pre-seeded with Batch 1 diagnostics.</p>
+        <p class="section-sub">Red (&lt;60%) • Amber (60–84%) • Green (≥85%) • Batch 1 diagnostics pre-seeded; new unseen Classical Chinese starts fresh.</p>
         <div id="heatmapContainer"></div>
       </div>
 
@@ -502,7 +579,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
             <h2 class="section-title" style="margin-bottom:2px;">Mistake Vault</h2>
-            <p class="section-sub" style="margin:0;">Every missed or "Needs Review" question is saved here.</p>
+            <p class="section-sub" style="margin:0;">Tap <strong>Show Breakdown</strong> on any item to review the full explanation &amp; 逐字譯解.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <select id="vaultSubjFilter" style="width:auto; min-width:150px;">
@@ -519,13 +596,14 @@
       </div>
     </section>
 
-    <!-- TAB 4: 4 INTERACTIVE LABS -->
+    <!-- TAB 4: 5 INTERACTIVE LABS -->
     <section id="view-labs" class="view">
       <div class="pill-row" id="labTabs">
         <button type="button" class="pill active" data-lab="tank">1. Prism Tank &amp; Overflow</button>
         <button type="button" class="pill" data-lab="recast">2. Melt &amp; Recast Lab</button>
         <button type="button" class="pill" data-lab="letter">3. Leave Letter Detective</button>
         <button type="button" class="pill" data-lab="chist">4. C.Hist Exam Lab</button>
+        <button type="button" class="pill" data-lab="ccdecoder">5. Classical Chinese Decoder</button>
       </div>
 
       <!-- Lab 1: Prism Tank & Overflow Lab -->
@@ -618,6 +696,44 @@
           </div>
         </div>
       </div>
+
+      <!-- NEW Lab 5: Classical Chinese Decoder -->
+      <div id="lab-ccdecoder" class="lab-panel card" style="display:none;">
+        <h2 class="section-title">📜 Classical Chinese Decoder (文言詞彙・逐字解碼)</h2>
+        <div class="pill-row" id="ccLabSub">
+          <button type="button" class="pill active" data-ccsub="tappable">Tappable Passages (7)</button>
+          <button type="button" class="pill" data-ccsub="flash">古今異義 Flashcards (14)</button>
+          <button type="button" class="pill" data-ccsub="sort">虛詞「所」&amp;「安」Quick-Sort</button>
+        </div>
+
+        <!-- 5A: Tappable Passages -->
+        <div id="ccsub-tappable">
+          <p class="section-sub">Choose a passage and tap any highlighted word to see its <strong>古義</strong>, <strong>易錯陷阱</strong>, and <strong>原句翻譯</strong>.</p>
+          <div class="pill-row" id="ccPassagePills"></div>
+          <div id="ccPassageArea"></div>
+          <div id="ccWordDetail" class="feedback-box" style="display:none; background:var(--bg-soft);"></div>
+        </div>
+
+        <!-- 5B: Flashcards -->
+        <div id="ccsub-flash" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="badge b-teal" id="fcCounter">Card 1 / 14</span>
+            <span class="badge b-emerald" id="fcScore">Got it: 0 • Review: 0</span>
+          </div>
+          <div class="flashcard" id="fcCard" onclick="flipFlashcard()"></div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-amber btn-sm" onclick="markFlash('review')">Review Again</button>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="markFlash('got')">Got it! ✓</button>
+            <button type="button" class="btn btn-sm" onclick="flipFlashcard()">Flip Card</button>
+          </div>
+        </div>
+
+        <!-- 5C: Quick-Sort -->
+        <div id="ccsub-sort" style="display:none;">
+          <p class="section-sub">Classify each sentence's <strong>所</strong> or <strong>安</strong> usage (matching textbook IMG_6405).</p>
+          <div id="ccSortArea"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 5: SCOPE (9 SUBJECTS) -->
@@ -646,7 +762,7 @@
     </section>
   </main>
 
-  <!-- Bottom Nav (Mobile / iPad Portrait) -->
+  <!-- Bottom Nav -->
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <button type="button" class="bnav-btn active" data-tab="hub"><span style="font-size:20px;">🏠</span><span>Hub</span></button>
     <button type="button" class="bnav-btn" data-tab="practice"><span style="font-size:20px;">✍️</span><span>Practice</span></button>
@@ -655,7 +771,7 @@
     <button type="button" class="bnav-btn" data-tab="scope"><span style="font-size:20px;">📋</span><span>Scope</span></button>
   </nav>
 
-  <!-- Custom Confirm Modal (z-index: 9999) -->
+  <!-- Custom Confirm Modal (ZERO native alert/confirm/prompt) -->
   <div id="modalConfirm" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal">
       <h3 id="confirmTitle" style="margin:0 0 8px; font-size:18px;">Confirm</h3>
@@ -707,6 +823,103 @@
     const STORAGE_KEY = 'kieran_s1_hub_v2_en';
 
     /* ============================================================
+       PASSAGES DICTIONARY (Full Original Text + Toggleable Glosses)
+    ============================================================ */
+    const PASSAGES = {
+      yanzi: {
+        title: '《齊景公與晏子》',
+        source: '《晏子春秋》',
+        text: '景公之時，雨雪三日而不霽。公被狐白之裘，坐於堂側陛。晏子入見，立有間。公曰：「怪哉！雨雪三日而天不寒。」晏子對曰：「天不寒乎？」公笑。晏子曰：「嬰聞古之賢君飽而知人之飢，溫而知人之寒，逸而知人之勞。今君不知也。」公曰：「善！寡人聞命矣。」乃令出裘發粟，與飢寒者。',
+        vocabHints: ['霽（晴朗）','對（回答）','與（給予／賞賜）','聞（聽聞）'],
+        tappable: [
+          { w:'霽', g:'雨雪停止後放晴', trap:'易誤作「下雪」', trans:'下了三天雪也沒有放晴。' },
+          { w:'對', g:'回答', trap:'古文常作答話，非「反對」', trans:'晏子回答說：「天氣不冷嗎？」' },
+          { w:'與', g:'給予、賞賜', trap:'易誤作現代「和／陪伴」', trans:'送給飢餓寒冷的百姓。' }
+        ]
+      },
+      guanning: {
+        title: '《管寧割席》',
+        source: '劉義慶《世說新語・德行》',
+        text: '管寧、華歆共園中鋤菜，見地有片金，管揮鋤與瓦石不異，華捉而擲去之。又嘗同席讀書，有乘軒冕過門者，寧讀如故，歆廢書出看。寧割席分坐，曰：「子非吾友也。」',
+        vocabHints: ['嘗（曾經）','如故（像從前一樣）','廢（放下／停止）','捉（拾起／拿起）','子（你）'],
+        tappable: [
+          { w:'捉', g:'拾起、拿起', trap:'非現代「捉拿犯人」', trans:'華歆拾起金子後又把它拋掉。' },
+          { w:'嘗', g:'曾經', trap:'易誤作「品嚐／嘗試」', trans:'又曾經同坐一張草席讀書。' },
+          { w:'如故', g:'像從前一樣', trap:'非「故意」或「故事」', trans:'管寧照舊專心讀書。' },
+          { w:'廢', g:'放下、停止', trap:'非「廢棄／撕毀」', trans:'華歆放下書本出去觀看。' },
+          { w:'子', g:'你（尊稱）', trap:'非現代「兒子／子女」', trans:'你不是我的朋友了。' }
+        ]
+      },
+      zengzi: {
+        title: '《曾子殺豬》',
+        source: '《韓非子・外儲說左上》',
+        text: '曾子之妻之市，其子隨之而泣。其母曰：「女還，顧反為女殺彘。」妻適市來，曾子欲捕彘殺之。妻止之曰：「特與嬰兒戲耳。」曾子曰：「嬰兒非與戲也。嬰兒非有知也，待父母而學者也，聽父母之教。今子欺之，是教子欺也。」',
+        vocabHints: ['之（的／往）','女（通「汝」，你）','彘（豬）','特（只是／不過）','耳（罷了）'],
+        tappable: [
+          { w:'之', g:'助詞「的」／動詞「到、往」／代詞「他」', trap:'同一句可出現不同詞性！', trans:'曾子的妻子到市集去。' },
+          { w:'女', g:'通假字，通「汝」（你）', trap:'非「女兒／女性」', trans:'你回去，回來替你殺豬。' },
+          { w:'彘', g:'豬', trap:'記住字形，易寫錯字扣分', trans:'曾子準備捉豬來殺。' },
+          { w:'特', g:'只是、不過', trap:'易誤作「特別／特地」', trans:'只是和小孩子開玩笑罷了。' },
+          { w:'耳', g:'語氣詞，罷了', trap:'非人體「耳朵」', trans:'只是開玩笑罷了。' }
+        ]
+      },
+      yangshi: {
+        title: '《楊氏之子》',
+        source: '劉義慶《世說新語・言語》',
+        text: '梁國楊氏子九歲，甚聰惠。孔君平詣其父，父不在，乃呼兒出。為設果，果有楊梅。孔指以示兒曰：「此是君家果。」兒應聲答曰：「未聞孔雀是夫子家禽。」',
+        vocabHints: ['惠（通「慧」，聰明）','詣（拜訪）','乃（於是／就）','示（給……看）','家禽（您家的鳥）'],
+        tappable: [
+          { w:'惠', g:'通假字，通「慧」（聰明）', trap:'非「恩惠／優惠」', trans:'非常聰明。' },
+          { w:'詣', g:'拜訪', trap:'少見字，記讀音「藝」', trans:'孔君平去拜訪他的父親。' },
+          { w:'乃', g:'於是、就', trap:'常見文言連詞', trans:'於是叫孩子出來。' },
+          { w:'示', g:'給……看', trap:'動詞，非「表示」', trans:'孔君平指着楊梅給孩子看。' },
+          { w:'家禽', g:'您家的鳥（家＋禽）', trap:'古今異義！非現代「雞鴨等家禽」', trans:'沒聽說過孔雀是先生您家的鳥。' }
+        ]
+      },
+      kezhou: {
+        title: '《刻舟求劍》',
+        source: '《呂氏春秋・察今》',
+        text: '楚人有涉江者，其劍自舟中墜於水，遽契其舟，曰：「是吾劍之所從墜。」舟止，從其所契者入水求之。舟已行矣，而劍不行，求劍若此，不亦惑乎？',
+        vocabHints: ['涉（渡過）','遽（急忙／立刻）','是（這）','所（……的地方）','惑（糊塗／不明事理）'],
+        tappable: [
+          { w:'涉', g:'渡過、徒步過水', trap:'非現代「涉及」', trans:'有一個渡江的楚國人。' },
+          { w:'遽', g:'急忙、立刻', trap:'易誤作「距離」', trans:'急忙在船邊刻上記號。' },
+          { w:'是', g:'這（指示代詞）', trap:'非判斷詞「是」', trans:'這就是我寶劍掉下去的地方。' },
+          { w:'所', g:'助詞，表示「……的地方」', trap:'與動詞配合構成名詞性短語', trans:'從刻記號的地方下水找劍。' },
+          { w:'惑', g:'糊塗、不明事理', trap:'非單純「疑惑」', trans:'這樣找劍，不是很糊塗嗎？' }
+        ]
+      },
+      maiyou: {
+        title: '《賣油翁》',
+        source: '歐陽脩《歸田錄》節錄',
+        text: '陳康肅公善射，當世無雙，公亦以此自矜。嘗射於家圃，有賣油翁釋擔而立，睨之久而不去。見其發矢十中八九，但微頷之。康肅問曰：「汝亦知射乎？吾射不亦精乎？」翁曰：「無他，但手熟爾。」……翁曰：「以我酌油知之。」乃取一葫蘆置於地，以錢覆其口，徐以杓酌油瀝之，自錢孔入，而錢不濕。因曰：「我亦無他，惟手熟爾。」',
+        vocabHints: ['善（擅長）','釋（放下）','睨（斜着眼看）','去（離開）','但（只／只是）','徐（慢慢地）'],
+        tappable: [
+          { w:'善', g:'擅長、善於', trap:'非現代「善良」', trans:'陳康肅公擅長射箭。' },
+          { w:'釋', g:'放下', trap:'非「解釋／釋放」', trans:'賣油翁放下擔子站在一旁。' },
+          { w:'睨', g:'斜着眼看', trap:'帶輕視或審視的語氣', trans:'斜着眼看了他很久沒有離開。' },
+          { w:'去', g:'離開', trap:'古今異義！非「前往」', trans:'站了很久也沒有離開。' },
+          { w:'但', g:'只、只是', trap:'古今異義！非轉折「但是」', trans:'只是微微點頭。' },
+          { w:'徐', g:'慢慢地', trap:'如「清風徐來」', trans:'慢慢地用杓子舀油滴入。' }
+        ]
+      },
+      zhengren: {
+        title: '《鄭人買履》',
+        source: '《韓非子・外儲說左上》',
+        text: '鄭人有欲買履者，先自度其足，而置之其坐。至之市，而忘操之。已得履，乃曰：「吾忘持度。」反歸取之。及反，市罷，遂不得履。人曰：「何不試之以足？」曰：「寧信度，無自信也。」',
+        vocabHints: ['履（鞋子）','度（動詞：量度／名詞：尺碼）','反（通「返」，返回）','罷（結束／散市）','遂（於是／終於）','自信（相信自己）'],
+        tappable: [
+          { w:'履', g:'鞋子', trap:'如「削足適履」', trans:'有一個想買鞋子的鄭國人。' },
+          { w:'度', g:'前「量度」(動)；後「尺碼」(名)', trap:'同一篇文章詞性會轉變！', trans:'先自己量度腳的大小；我忘記帶尺碼。' },
+          { w:'反', g:'通「返」，返回', trap:'非「相反／反對」', trans:'等到他返回市集時。' },
+          { w:'罷', g:'結束、散市', trap:'非「罷免／罷工」', trans:'市集已經散了。' },
+          { w:'遂', g:'於是、終於', trap:'表示結果', trans:'於是買不到鞋子。' },
+          { w:'自信', g:'相信自己（的腳）', trap:'古今異義！非「自信心」', trans:'寧願相信尺碼，也不相信自己的腳。' }
+        ]
+      }
+    };
+
+    /* ============================================================
        INLINE SVGs FOR CH.7 AREA & VOLUME
     ============================================================ */
     const SVGS = {
@@ -737,266 +950,482 @@
     };
 
     /* ============================================================
-       VERIFIED QUESTION BANK (Math + Chinese + C.Hist; ZERO Shang Yang!)
+       VERIFIED QUESTION BANK (Maths + C.Hist + Chinese + 44 NEW CC!)
     ============================================================ */
     const QUESTIONS = [
       // === MATHEMATICS CH.1 ===
-      { id:'m1_1', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: 1 1/25 − (8/15) × 2 1/4 ÷ 6', answer:['21/25','0.84'],
-        hints:['Convert 2 1/4 = 9/4.','Multiply & divide first: (8/15)×(9/4)÷6 = 1/5.','1 1/25 − 5/25 = 21/25.'],
-        exp:'(8/15)×(9/4)=6/5; 6/5÷6=1/5=5/25; 26/25 − 5/25 = 21/25 (0.84).' },
-      { id:'m1_2', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: 1 1/5 × (2 3/8 − 1/2) ÷ 6/7', answer:['21/8','2 5/8','2.625'],
-        hints:['Bracket: 19/8 − 4/8 = 15/8.','Multiply by 6/5 → 9/4.','Divide by 6/7 (multiply by 7/6).'],
-        exp:'(6/5)×(15/8)×(7/6) = 21/8 = 2 5/8 (2.625).' },
-      { id:'m1_3', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: (3/5 + 7/10) × (4/9 − 1/6)', answer:['13/36'],
-        hints:['First bracket: 6/10 + 7/10 = 13/10.','Second bracket: 8/18 − 3/18 = 5/18.','Multiply: (13/10)×(5/18).'],
-        exp:'(13/10) × (5/18) = 13/36.' },
-      { id:'m1_4', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: 1 2/7 × 5/9 ÷ (1/2 − 3/7)', answer:['10'],
-        hints:['Bracket: 7/14 − 6/14 = 1/14.','9/7 × 5/9 = 5/7.','5/7 ÷ 1/14 = 10.'],
-        exp:'(5/7) × 14 = 10.' },
-      { id:'m1_5', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: 19/20 ÷ (4 4/5 × 3/8 + 1 1/4)', answer:['19/61'],
-        hints:['4 4/5 × 3/8 = 24/5 × 3/8 = 9/5.','9/5 + 5/4 = 36/20 + 25/20 = 61/20.','19/20 ÷ 61/20 = 19/61.'],
-        exp:'19/20 ÷ 61/20 = 19/61.' },
-      { id:'m1_6', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short',
-        q:'Evaluate: 1 3/5 × [(1 1/4 − 5/6) ÷ 10]', answer:['1/15'],
-        hints:['1 1/4 − 5/6 = 15/12 − 10/12 = 5/12.','Divide by 10 → 1/24.','Multiply by 8/5.'],
-        exp:'(8/5) × (1/24) = 1/15.' },
-      { id:'m1_7', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', weak:true,
-        q:'[WEAK SPOT] Evaluate: (2 4/5 + 4.5 − 2 1/2) ÷ 1 1/2', answer:['16/5','3 1/5','3.2'],
-        hints:['4.5 − 2 1/2 = 2!','Bracket = 2 4/5 + 2 = 4 4/5 = 4.8.','4.8 ÷ 1.5 = 3.2 (16/5).'],
-        exp:'Trap alert: common error is getting 6 6/10 instead of 4 8/10. Correct: (24/5) ÷ (3/2) = 16/5 = 3 1/5 = 3.2.' },
-      { id:'m1_8', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', weak:true,
-        q:'[WEAK SPOT] Evaluate: 5.74 + 3.2 × (2/5 − 0.35)', answer:['5.9','59/10','5.90'],
-        hints:['2/5 = 0.40.','0.40 − 0.35 = 0.05 (NOT 0.5!).','3.2 × 0.05 = 0.16; 5.74 + 0.16 = 5.9.'],
-        exp:'Decimal trap: 0.4 − 0.35 = 0.05, NOT 0.5! 5.74 + 0.16 = 5.9.' },
-      { id:'m1_9a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Find H.C.F. of 72, 90, and 162.', answer:['18'], hints:['All divisible by 9 → 8, 10, 18.','Divide by 2 → 4, 5, 9.'], exp:'9 × 2 = 18.' },
-      { id:'m1_9b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Find H.C.F. of 70, 245, and 350.', answer:['35'], hints:['All divisible by 5 and 7.'], exp:'5 × 7 = 35.' },
-      { id:'m1_10a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Find L.C.M. of 12, 18, and 81.', answer:['324'], hints:['12=2²×3, 18=2×3², 81=3⁴.','Take highest powers: 2² × 3⁴.'], exp:'4 × 81 = 324.' },
-      { id:'m1_10b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Find L.C.M. of 32, 56, and 80.', answer:['1120','1,120'], hints:['32=2⁵, 56=2³×7, 80=2⁴×5.'], exp:'32 × 5 × 7 = 1120.' },
-      { id:'m1_11a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short',
-        q:'87★ is divisible by 4. List ONLY the possible digit(s) for ★ (comma separated).', answer:['2,6'], listAnswer:true,
-        hints:['Check the last two digits: 7★.','72 and 76 are divisible by 4.'], exp:'★ = 2, 6 (write ONLY the digit, not 872).' },
-      { id:'m1_11b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short',
-        q:'87★ is divisible by 8. Write ONLY the digit ★.', answer:['2'], hints:['872 ÷ 8 = 109.'], exp:'★ = 2.' },
-      { id:'m1_11c', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short',
-        q:'87★ is divisible by 9. Write ONLY the digit ★.', answer:['3'], hints:['Digit sum 8+7+★ = 15+★.','Must be 18.'], exp:'★ = 3.' },
-      { id:'m1_11d', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short', weak:true,
-        q:'[WEAK SPOT] 87★ is divisible by 6. List ALL possible digits for ★ (comma separated).', answer:['0,6'], listAnswer:true,
-        hints:['Must be EVEN AND digit sum divisible by 3.','15+★ even & div by 3 → 0 or 6.'], exp:'★ = 0, 6 (write ONLY the digit, not 870).' },
-      { id:'m1_12a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Evaluate: −3⁴', answer:['-81'], hints:['Power applies ONLY to 3, then apply minus sign.'], exp:'−(3×3×3×3) = −81.' },
-      { id:'m1_12b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Evaluate: (−3)⁴', answer:['81'], hints:['Even power of a negative number is positive.'], exp:'81.' },
-      { id:'m1_12c', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short',
-        q:'Evaluate: −(−3)⁴', answer:['-81'], hints:['(−3)⁴ = 81, then apply outer minus.'], exp:'−81.' },
-      { id:'m1_ex1', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Weak-Spot Drills', type:'short', weak:true,
-        q:'[WEAK SPOT DRILL] Evaluate: 3.64 + 2.4 × (3/4 − 0.7)', answer:['3.76','94/25'],
-        hints:['3/4 = 0.75.','0.75 − 0.7 = 0.05.','2.4 × 0.05 = 0.12.'], exp:'3.64 + 0.12 = 3.76 (94/25).' },
-      { id:'m1_ex2', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Weak-Spot Drills', type:'short', weak:true,
-        q:'[WEAK SPOT DRILL] 54★ is divisible by 6. List ALL possible digits for ★ (comma separated).', answer:['0,6'], listAnswer:true,
-        hints:['5+4 = 9 (already div by 3).','So ★ must be even and div by 3: 0 or 6.'], exp:'★ = 0, 6.' },
+      { id:'m1_1', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: 1 1/25 − (8/15) × 2 1/4 ÷ 6', answer:['21/25','0.84'], hints:['Convert 2 1/4 = 9/4.','Multiply & divide first: (8/15)×(9/4)÷6 = 1/5.','1 1/25 − 5/25 = 21/25.'], exp:'(8/15)×(9/4)=6/5; 6/5÷6=1/5=5/25; 26/25 − 5/25 = 21/25 (0.84).' },
+      { id:'m1_2', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: 1 1/5 × (2 3/8 − 1/2) ÷ 6/7', answer:['21/8','2 5/8','2.625'], hints:['Bracket: 19/8 − 4/8 = 15/8.','Multiply by 6/5 → 9/4.','Divide by 6/7.'], exp:'(6/5)×(15/8)×(7/6) = 21/8 = 2 5/8 (2.625).' },
+      { id:'m1_3', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: (3/5 + 7/10) × (4/9 − 1/6)', answer:['13/36'], hints:['First bracket: 13/10.','Second bracket: 5/18.'], exp:'(13/10) × (5/18) = 13/36.' },
+      { id:'m1_4', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: 1 2/7 × 5/9 ÷ (1/2 − 3/7)', answer:['10'], hints:['Bracket: 1/14.','9/7 × 5/9 = 5/7.'], exp:'(5/7) × 14 = 10.' },
+      { id:'m1_5', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: 19/20 ÷ (4 4/5 × 3/8 + 1 1/4)', answer:['19/61'], hints:['4 4/5 × 3/8 = 9/5.','9/5 + 5/4 = 61/20.'], exp:'19/20 ÷ 61/20 = 19/61.' },
+      { id:'m1_6', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', q:'Evaluate: 1 3/5 × [(1 1/4 − 5/6) ÷ 10]', answer:['1/15'], hints:['1 1/4 − 5/6 = 5/12.','Divide by 10 → 1/24.'], exp:'(8/5) × (1/24) = 1/15.' },
+      { id:'m1_7', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', weak:true, q:'[WEAK SPOT] Evaluate: (2 4/5 + 4.5 − 2 1/2) ÷ 1 1/2', answer:['16/5','3 1/5','3.2'], hints:['4.5 − 2 1/2 = 2!','Bracket = 4 4/5 = 4.8.'], exp:'4.8 ÷ 1.5 = 3.2 (16/5 = 3 1/5).' },
+      { id:'m1_8', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Fractions & Decimals', type:'short', weak:true, q:'[WEAK SPOT] Evaluate: 5.74 + 3.2 × (2/5 − 0.35)', answer:['5.9','59/10','5.90'], hints:['2/5 = 0.40.','0.40 − 0.35 = 0.05 (NOT 0.5!).'], exp:'3.2 × 0.05 = 0.16; 5.74 + 0.16 = 5.9.' },
+      { id:'m1_9a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Find H.C.F. of 72, 90, and 162.', answer:['18'], hints:['Divide by 9, then 2.'], exp:'9 × 2 = 18.' },
+      { id:'m1_9b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Find H.C.F. of 70, 245, and 350.', answer:['35'], hints:['Divide by 5 and 7.'], exp:'5 × 7 = 35.' },
+      { id:'m1_10a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Find L.C.M. of 12, 18, and 81.', answer:['324'], hints:['2² × 3⁴.'], exp:'4 × 81 = 324.' },
+      { id:'m1_10b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Find L.C.M. of 32, 56, and 80.', answer:['1120','1,120'], hints:['2⁵ × 5 × 7.'], exp:'1120.' },
+      { id:'m1_11a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short', q:'87★ is divisible by 4. List ONLY the possible digit(s) for ★ (comma separated).', answer:['2,6'], listAnswer:true, hints:['72 and 76 are divisible by 4.'], exp:'★ = 2, 6.' },
+      { id:'m1_11b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short', q:'87★ is divisible by 8. Write ONLY the digit ★.', answer:['2'], hints:['872 ÷ 8 = 109.'], exp:'★ = 2.' },
+      { id:'m1_11c', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short', q:'87★ is divisible by 9. Write ONLY the digit ★.', answer:['3'], hints:['8+7+★ = 18.'], exp:'★ = 3.' },
+      { id:'m1_11d', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Divisibility', type:'short', weak:true, q:'[WEAK SPOT] 87★ is divisible by 6. List ALL possible digits for ★ (comma separated).', answer:['0,6'], listAnswer:true, hints:['Even AND digit sum div by 3.'], exp:'★ = 0, 6.' },
+      { id:'m1_12a', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Evaluate: −3⁴', answer:['-81'], hints:['Power applies ONLY to 3.'], exp:'−81.' },
+      { id:'m1_12b', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Evaluate: (−3)⁴', answer:['81'], hints:['Even power of negative is positive.'], exp:'81.' },
+      { id:'m1_12c', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 HCF, LCM & Powers', type:'short', q:'Evaluate: −(−3)⁴', answer:['-81'], hints:['Outer minus applies to 81.'], exp:'−81.' },
+      { id:'m1_ex1', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Weak-Spot Drills', type:'short', weak:true, q:'[DRILL] Evaluate: 3.64 + 2.4 × (3/4 − 0.7)', answer:['3.76','94/25'], hints:['0.75 − 0.7 = 0.05.'], exp:'3.64 + 0.12 = 3.76.' },
+      { id:'m1_ex2', subject:'math', topic:'m_ch1', topicName:'Math Ch.1 Weak-Spot Drills', type:'short', weak:true, q:'[DRILL] 54★ is divisible by 6. List ALL possible digits for ★ (comma separated).', answer:['0,6'], listAnswer:true, hints:['5+4=9 already div by 3.'], exp:'★ = 0, 6.' },
 
-      // === MATHEMATICS CH.2 DIRECTED NUMBERS ===
-      { id:'m2_1a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: (−9)×(−3) − 7 − (−4)', answer:['24'], hints:['27 − 7 + 4.'], exp:'24.' },
-      { id:'m2_1b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', weak:true,
-        q:'[WEAK SPOT] Evaluate: (−8) − (−2)(+3)(−5)', answer:['-38'],
-        hints:['Product (−2)(+3)(−5) = +30 (two negatives → positive).','Then −8 − 30.'], exp:'Trap: (−2)(+3)(−5) = +30, so −8 − 30 = −38.' },
-      { id:'m2_2a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: (−24)×(+2 1/3) − (−15)÷(+5)', answer:['-53'], hints:['−56 − (−3) = −56 + 3.'], exp:'−53.' },
-      { id:'m2_2b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', weak:true,
-        q:'[WEAK SPOT] Evaluate: 15 ÷ (−7 − (−12)) + (−4)', answer:['-1'],
-        hints:['Denominator: −7 + 12 = +5 (NOT 3).','15 ÷ 5 = 3; 3 − 4 = −1.'], exp:'Trap: −7 − (−12) = 5, so 15/5 − 4 = −1.' },
-      { id:'m2_3a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: (−5)[7(−3) − (−12)]', answer:['45'], hints:['−21 + 12 = −9.','(−5)(−9) = 45.'], exp:'45.' },
-      { id:'m2_3b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: [(−24) − (+20)] ÷ [(−15) − (−4)]', answer:['4'], hints:['−44 ÷ (−11).'], exp:'4.' },
-      { id:'m2_4a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: [2 − (−5)(−2)] ÷ (−4)', answer:['2'], hints:['(−5)(−2) = 10; 2−10 = −8.','−8 ÷ (−4) = 2.'], exp:'2.' },
-      { id:'m2_4b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: 2 − (−5 + (−7)) ÷ 3', answer:['6'], hints:['−12 ÷ 3 = −4.','2 − (−4) = 6.'], exp:'6.' },
-      { id:'m2_5a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: (+5) − (−3)×(−10)', answer:['-25'], hints:['5 − 30.'], exp:'−25.' },
-      { id:'m2_5b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: [36 + 4(−6)] ÷ (−1 − 3)', answer:['-3'], hints:['12 ÷ (−4).'], exp:'−3.' },
-      { id:'m2_6a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: {[(−18)−(−12)] + (−6)(+7)} ÷ {(+4) ÷ [(+9)÷(−27)]}', answer:['4'], hints:['Top = −6 − 42 = −48.','Bottom = 4 ÷ (−1/3) = −12.'], exp:'−48 ÷ (−12) = 4.' },
-      { id:'m2_6b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: [(+3 1/2) − (−7/6)×(−2 1/4)] × [(−6/7) + 2/3]', answer:['-1/6'], hints:['First = 7/2 − 21/8 = 7/8.','Second = −4/21.'], exp:'(7/8)×(−4/21) = −1/6.' },
-      { id:'m2_7', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'Evaluate: [(−35.3+28.9)÷16] + [(+8)÷(−4)−1] ÷ [5+2×(−7)]', answer:['-1/15'], hints:['−6.4÷16 = −0.4 = −2/5.','−3 ÷ (−9) = +1/3.'], exp:'−2/5 + 1/3 = −1/15.' },
-      { id:'m2_8', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short',
-        q:'25 Qs (+3 right, −2 wrong/blank). Joan got 18 right. Find her marks (a).', answer:['40'], hints:['18×3 − 7×2.'], exp:'54 − 14 = 40 marks. (Note: with 19 right & 6 wrong she gets 45 — pass!)' },
-      { id:'m2_ex1', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Weak-Spot Drills', type:'short', weak:true,
-        q:'[WEAK SPOT DRILL] Evaluate: (−12) − (−3)(+4)(−2)', answer:['-36'], hints:['(−3)(+4)(−2) = +24.','−12 − 24 = −36.'], exp:'−36.' },
-      { id:'m2_ex2', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Weak-Spot Drills', type:'short', weak:true,
-        q:'[WEAK SPOT DRILL] Evaluate: 18 ÷ (−5 − (−11)) + (−7)', answer:['-4'], hints:['Denom = −5+11 = 6.','18/6 − 7 = −4.'], exp:'−4.' },
+      // === MATHEMATICS CH.2 ===
+      { id:'m2_1a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: (−9)×(−3) − 7 − (−4)', answer:['24'], hints:['27 − 7 + 4.'], exp:'24.' },
+      { id:'m2_1b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', weak:true, q:'[WEAK SPOT] Evaluate: (−8) − (−2)(+3)(−5)', answer:['-38'], hints:['(−2)(+3)(−5) = +30.'], exp:'−8 − 30 = −38.' },
+      { id:'m2_2a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: (−24)×(+2 1/3) − (−15)÷(+5)', answer:['-53'], hints:['−56 + 3.'], exp:'−53.' },
+      { id:'m2_2b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', weak:true, q:'[WEAK SPOT] Evaluate: 15 ÷ (−7 − (−12)) + (−4)', answer:['-1'], hints:['−7 + 12 = +5.'], exp:'15/5 − 4 = −1.' },
+      { id:'m2_3a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: (−5)[7(−3) − (−12)]', answer:['45'], hints:['−21 + 12 = −9.'], exp:'45.' },
+      { id:'m2_3b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: [(−24) − (+20)] ÷ [(−15) − (−4)]', answer:['4'], hints:['−44 ÷ (−11).'], exp:'4.' },
+      { id:'m2_4a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: [2 − (−5)(−2)] ÷ (−4)', answer:['2'], hints:['−8 ÷ (−4).'], exp:'2.' },
+      { id:'m2_4b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: 2 − (−5 + (−7)) ÷ 3', answer:['6'], hints:['2 − (−4).'], exp:'6.' },
+      { id:'m2_5a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: (+5) − (−3)×(−10)', answer:['-25'], hints:['5 − 30.'], exp:'−25.' },
+      { id:'m2_5b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: [36 + 4(−6)] ÷ (−1 − 3)', answer:['-3'], hints:['12 ÷ (−4).'], exp:'−3.' },
+      { id:'m2_6a', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: {[(−18)−(−12)] + (−6)(+7)} ÷ {(+4) ÷ [(+9)÷(−27)]}', answer:['4'], hints:['−48 ÷ (−12).'], exp:'4.' },
+      { id:'m2_6b', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: [(+3 1/2) − (−7/6)×(−2 1/4)] × [(−6/7) + 2/3]', answer:['-1/6'], hints:['(7/8)×(−4/21).'], exp:'−1/6.' },
+      { id:'m2_7', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'Evaluate: [(−35.3+28.9)÷16] + [(+8)÷(−4)−1] ÷ [5+2×(−7)]', answer:['-1/15'], hints:['−2/5 + 1/3.'], exp:'−1/15.' },
+      { id:'m2_8', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Directed Numbers', type:'short', q:'25 Qs (+3 right, −2 wrong/blank). Joan got 18 right. Find her marks.', answer:['40'], hints:['18×3 − 7×2.'], exp:'40 marks. (19 right & 6 wrong = 45 = PASS!)' },
+      { id:'m2_ex1', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Weak-Spot Drills', type:'short', weak:true, q:'[DRILL] Evaluate: (−12) − (−3)(+4)(−2)', answer:['-36'], hints:['(−3)(+4)(−2) = +24.'], exp:'−12 − 24 = −36.' },
+      { id:'m2_ex2', subject:'math', topic:'m_ch2', topicName:'Math Ch.2 Weak-Spot Drills', type:'short', weak:true, q:'[DRILL] Evaluate: 18 ÷ (−5 − (−11)) + (−7)', answer:['-4'], hints:['18/6 − 7.'], exp:'−4.' },
 
-      // === MATHEMATICS CH.3 ALGEBRA & EQUATIONS ===
-      { id:'m3_1a', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Simplify: 7 + 3a − 4a − 2a', answer:['7-3a','-3a+7'], hints:['Combine the a terms.'], exp:'7 − 3a.' },
-      { id:'m3_1f', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Simplify: 4v − (3v − 8v) ÷ 5', answer:['5v'], hints:['(3v−8v)÷5 = −v.','4v − (−v) = 5v.'], exp:'5v.' },
-      { id:'m3_1h', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Simplify: 15 − 6b ÷ 2 + 3 + 2b', answer:['18-b','-b+18'], hints:['15+3=18; −3b+2b = −b.'], exp:'18 − b.' },
-      { id:'m3_1k', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Simplify: 5x × 2y ÷ (−6x − 4x) + 3y − 4xy', answer:['2y-4xy','-4xy+2y'], hints:['10xy ÷ (−10x) = −y.'], exp:'−y + 3y − 4xy = 2y − 4xy.' },
-      { id:'m3_3e', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Solve: 5(2e + 1) − 2(3e − 1) = 19', answer:['3'], hints:['4e + 7 = 19.'], exp:'e = 3.' },
-      { id:'m3_3f', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Solve: 3[4(1 − 2d) + 3d] = d', answer:['3/4','0.75'], hints:['3(4 − 5d) = d → 12 − 15d = d.'], exp:'16d = 12 ⇒ d = 3/4.' },
-      { id:'m3_3j', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Solve: (x − 1)/3 + x/4 = −1', answer:['-8/7'], hints:['Multiply by 12: 4x − 4 + 3x = −12.'], exp:'7x = −8 ⇒ x = −8/7.' },
-      { id:'m3_3k', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Solve: (7 − x)/11 − (1 − 2x)/3 = x', answer:['5/7'], hints:['Multiply by 33.'], exp:'10 − 14x = 0 ⇒ x = 5/7.' },
-      { id:'m3_3l', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Solve: y/2 + 2(y − 8)/3 = (3y + 2)/4', answer:['14'], hints:['Multiply by 12: 6y + 8(y−8) = 9y + 6.'], exp:'5y = 70 ⇒ y = 14.' },
-      { id:'m3_4', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'2 adult tickets + 2 half-price child tickets cost $960. Find the adult ticket price ($).', answer:['320','$320'], hints:['3a = 960.'], exp:'$320.' },
-      { id:'m3_5', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Desmond & Jay share $800. After Desmond gives Jay $160, Jay has 4× Desmond. Find Desmond’s original amount ($).', answer:['320','$320'], hints:['After: D−160 = 800/5 = 160.'], exp:'D = $320.' },
-      { id:'m3_7', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'Father is now 4× daughter. In 5 years, father will be 1 less than 3× daughter. Find daughter’s age now.', answer:['9'], hints:['4d + 5 = 3(d + 5) − 1.'], exp:'d = 9.' },
-      { id:'m3_9', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short',
-        q:'1/4 of balls are red, rest blue. Replace 3 blue with 3 red → blue = 2× red. Find total balls.', answer:['36'], hints:['After: red = x/4 + 3 = x/3.'], exp:'x/12 = 3 ⇒ x = 36.' },
+      // === MATHEMATICS CH.3 ===
+      { id:'m3_1a', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Simplify: 7 + 3a − 4a − 2a', answer:['7-3a','-3a+7'], hints:['Combine a terms.'], exp:'7 − 3a.' },
+      { id:'m3_1f', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Simplify: 4v − (3v − 8v) ÷ 5', answer:['5v'], hints:['4v − (−v).'], exp:'5v.' },
+      { id:'m3_1h', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Simplify: 15 − 6b ÷ 2 + 3 + 2b', answer:['18-b','-b+18'], hints:['18 − 3b + 2b.'], exp:'18 − b.' },
+      { id:'m3_1k', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Simplify: 5x × 2y ÷ (−6x − 4x) + 3y − 4xy', answer:['2y-4xy','-4xy+2y'], hints:['10xy÷(−10x) = −y.'], exp:'2y − 4xy.' },
+      { id:'m3_3e', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Solve: 5(2e + 1) − 2(3e − 1) = 19', answer:['3'], hints:['4e + 7 = 19.'], exp:'e = 3.' },
+      { id:'m3_3f', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Solve: 3[4(1 − 2d) + 3d] = d', answer:['3/4','0.75'], hints:['12 − 15d = d.'], exp:'d = 3/4.' },
+      { id:'m3_3j', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Solve: (x − 1)/3 + x/4 = −1', answer:['-8/7'], hints:['Multiply by 12.'], exp:'x = −8/7.' },
+      { id:'m3_3k', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Solve: (7 − x)/11 − (1 − 2x)/3 = x', answer:['5/7'], hints:['Multiply by 33.'], exp:'x = 5/7.' },
+      { id:'m3_3l', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Solve: y/2 + 2(y − 8)/3 = (3y + 2)/4', answer:['14'], hints:['5y = 70.'], exp:'y = 14.' },
+      { id:'m3_4', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'2 adult + 2 half-price child tickets cost $960. Find adult ticket price ($).', answer:['320','$320'], hints:['3a = 960.'], exp:'$320.' },
+      { id:'m3_5', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Desmond & Jay share $800. After Desmond gives Jay $160, Jay has 4× Desmond. Find Desmond’s original amount ($).', answer:['320','$320'], hints:['D−160 = 160.'], exp:'$320.' },
+      { id:'m3_7', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'Father is now 4× daughter. In 5 years, father will be 1 less than 3× daughter. Daughter’s age now?', answer:['9'], hints:['4d+5 = 3(d+5)−1.'], exp:'9.' },
+      { id:'m3_9', subject:'math', topic:'m_ch3', topicName:'Math Ch.3 Algebra & Equations', type:'short', q:'1/4 of balls are red, rest blue. Replace 3 blue with 3 red → blue = 2× red. Total balls?', answer:['36'], hints:['x/4+3 = x/3.'], exp:'36.' },
 
-      // === MATHEMATICS CH.4 SEQUENCES & FORMULAS ===
-      { id:'m4_1b', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'Find x in the sequence: 1/2, x, 1/8, −1/16, 1/32', answer:['-1/4','-0.25'], hints:['Multiply by −1/2 each step.'], exp:'−1/4.' },
-      { id:'m4_1c', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'Find x in the sequence: 10, 9, 7, x, 0', answer:['4'], hints:['Differences: −1, −2, −3, −4.'], exp:'7 − 3 = 4.' },
-      { id:'m4_4', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'W = 200 / [(u + 3)(4 − v)]. Find W when u = −8, v = 6.', answer:['20'], hints:['(−5)(−2) = 10.'], exp:'200 / 10 = 20.' },
-      { id:'m4_5', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'E = t/r² − t/s. Find E when r = −5, s = −4, t = 100.', answer:['29'], hints:['100/25 − 100/(−4) = 4 + 25.'], exp:'29.' },
-      { id:'m4_6', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'General term T(n) = 50 − 7n. Find the 6th term.', answer:['8'], hints:['50 − 42.'], exp:'8.' },
-      { id:'m4_9', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short',
-        q:'1st pattern has 2 dots. Each (n+1)th pattern adds (n+2) dots. How many dots in the 8th pattern?', answer:['44'], hints:['2 + 3 + 4 + 5 + 6 + 7 + 8 + 9.'], exp:'44 dots.' },
+      // === MATHEMATICS CH.4 ===
+      { id:'m4_1b', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'Find x in: 1/2, x, 1/8, −1/16, 1/32', answer:['-1/4','-0.25'], hints:['×(−1/2).'], exp:'−1/4.' },
+      { id:'m4_1c', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'Find x in: 10, 9, 7, x, 0', answer:['4'], hints:['−1, −2, −3, −4.'], exp:'4.' },
+      { id:'m4_4', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'W = 200 / [(u + 3)(4 − v)]. Find W when u = −8, v = 6.', answer:['20'], hints:['200/10.'], exp:'20.' },
+      { id:'m4_5', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'E = t/r² − t/s. Find E when r = −5, s = −4, t = 100.', answer:['29'], hints:['4 + 25.'], exp:'29.' },
+      { id:'m4_6', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'T(n) = 50 − 7n. Find the 6th term.', answer:['8'], hints:['50 − 42.'], exp:'8.' },
+      { id:'m4_9', subject:'math', topic:'m_ch4', topicName:'Math Ch.4 Sequences & Formulas', type:'short', q:'1st pattern has 2 dots. Each (n+1)th adds (n+2) dots. Dots in 8th pattern?', answer:['44'], hints:['2+3+4+5+6+7+8+9.'], exp:'44.' },
 
-      // === MATHEMATICS CH.5 PERCENTAGES ===
-      { id:'m5_1', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'800 members: 450 aged 25–40 (40% housewives); rest 80% housewives. Total housewives?', answer:['460'], hints:['180 + 280.'], exp:'460.' },
-      { id:'m5_3a', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'70% of plane passengers are Japanese; 48% of Japanese are female (= 84). Total passengers?', answer:['250'], hints:['0.7 × 0.48 × N = 84.'], exp:'250.' },
-      { id:'m5_4a', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'Triangle b = 15, h = 30. Height decreases by 20%. Find new area.', answer:['180'], hints:['New h = 24.'], exp:'15 × 24 ÷ 2 = 180.' },
+      // === MATHEMATICS CH.5 ===
+      { id:'m5_1', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'800 members: 450 aged 25–40 (40% housewives); rest 80% housewives. Total housewives?', answer:['460'], hints:['180 + 280.'], exp:'460.' },
+      { id:'m5_3a', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'70% of passengers are Japanese; 48% of Japanese are female (= 84). Total passengers?', answer:['250'], hints:['0.7×0.48×N = 84.'], exp:'250.' },
+      { id:'m5_4a', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'Triangle b=15, h=30. Height decreases by 20%. New area?', answer:['180'], hints:['15×24÷2.'], exp:'180.' },
       { id:'m5_7', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'mcq', pinOrder:true,
         q:'Betty weighs 55 kg. Ada is 10% lighter than Betty (49.5 kg). Betty is 10% heavier than Cindy (50 kg).\nI. Betty is the heaviest.\nII. Ada and Cindy have the same weight.\nIII. All three weigh at least 50 kg.',
         options:['I only','II only','I and III only','I, II and III'], ans:0,
-        exp:'I is TRUE (55 > 50 > 49.5). II is FALSE (49.5 ≠ 50). III is FALSE (Ada is 49.5 kg < 50 kg). Answer: I only!' },
-      { id:'m5_8', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'A wine cabinet is sold for $4,080 at a 15% loss. Find the loss ($).', answer:['720','$720'], hints:['CP = 4080 ÷ 0.85 = 4800.'], exp:'$4,800 − $4,080 = $720.' },
-      { id:'m5_10', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'A laptop at 45% discount saves $3,375. Find the selling price ($).', answer:['4125','$4125','4,125'], hints:['MP = 3375 ÷ 0.45 = 7500.'], exp:'$7,500 − $3,375 = $4,125.' },
-      { id:'m5_11', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short',
-        q:'A console sold at 26% profit gives $351 profit. Find the selling price ($).', answer:['1701','$1701','1,701'], hints:['CP = 351 ÷ 0.26 = 1350.'], exp:'$1,350 + $351 = $1,701.' },
+        exp:'I is true (55 > 50 > 49.5). II is false. III is false (Ada is 49.5 kg < 50 kg).' },
+      { id:'m5_8', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'Sold for $4,080 at a 15% loss. Find the loss ($).', answer:['720','$720'], hints:['CP = 4080÷0.85 = 4800.'], exp:'$720.' },
+      { id:'m5_10', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'45% discount saves $3,375. Find selling price ($).', answer:['4125','$4125','4,125'], hints:['MP = 7500.'], exp:'$4,125.' },
+      { id:'m5_11', subject:'math', topic:'m_ch5', topicName:'Math Ch.5 Percentages', type:'short', q:'26% profit gives $351 profit. Find selling price ($).', answer:['1701','$1701','1,701'], hints:['CP = 1350.'], exp:'$1,701.' },
 
-      // === MATHEMATICS CH.7 AREA & VOLUME (with Inline SVGs) ===
-      { id:'m7_1a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.compQ1,
-        q:'Find the total area (cm²) of the composite figure: right triangle (b=4, h=18) + rectangle (15×18) + trapezium (18, 9, h=12).', answer:['468','468 cm²'],
-        hints:['36 + 270 + 162.'], exp:'468 cm².' },
-      { id:'m7_2b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.polyQ2,
-        q:'Rectangle ABCD (12×6) + triangle ADE gives total area 96 cm². Find height x (cm) of triangle ADE.', answer:['4','4 cm'],
-        hints:['Area ADE = 96 − 72 = 24.','12x ÷ 2 = 24.'], exp:'x = 4 cm.' },
-      { id:'m7_4', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'3,300 cm³ of water is poured into a 30 cm × 10 cm rectangular container. Find depth (cm).', answer:['11','11 cm'], hints:['3300 ÷ 300.'], exp:'11 cm.' },
-      { id:'m7_5b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'A triangular prism (base 15, h 9, length 4) is recast into a 9×5×h cuboid. Find h (cm).', answer:['6','6 cm'], hints:['Volume = 270 cm³.','270 ÷ 45.'], exp:'h = 6 cm.' },
-      { id:'m7_6', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.grooveQ6,
-        q:'A solid has a 6×6 cross-section with a 3×3 groove cut out, length x. If volume is 324 cm³, find x (cm).', answer:['12','12 cm'],
-        hints:['Base area = 36 − 9 = 27 cm².','324 ÷ 27 = 12.'], exp:'Note: 36 − 9 = 27 ⇒ 324 ÷ 27 = 12 cm.' },
-      { id:'m7_8a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'Right trapezium prism (parallel sides 15 & 10, height x, length 8) has volume 1,200 cm³. Find x (cm).', answer:['12','12 cm'], hints:['Base area = 150 cm².'], exp:'(25x/2)=150 ⇒ x = 12 cm.' },
-      { id:'m7_8b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'Using x = 12 and slant side 13 for the prism above, find its Total Surface Area (cm²).', answer:['700','700 cm²'], hints:['2×150 + (15+10+12+13)×8.'], exp:'300 + 400 = 700 cm².' },
-      { id:'m7_9a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'Two cubes (sides 10 & 12) are recast into an 8×11×h cuboid. Find h (cm).', answer:['31','31 cm'], hints:['1000 + 1728 = 2728.','2728 ÷ 88.'], exp:'h = 31 cm.' },
-      { id:'m7_step', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short',
-        q:'Stepped tank: lower 30×20 up to h=10 (6,000 cm³); upper total 50×20 up to h=25. Pour 15,000 cm³ water. Find depth (cm).', answer:['19','19 cm'], hints:['Remaining = 9,000 cm³ in area 1,000 cm².'], exp:'10 + 9 = 19 cm (wet area = 3,260 cm²).' },
+      // === MATHEMATICS CH.7 ===
+      { id:'m7_1a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.compQ1, q:'Find total area (cm²) of right triangle (4,18) + rectangle (15×18) + trapezium (18,9,h=12).', answer:['468','468 cm²'], hints:['36+270+162.'], exp:'468 cm².' },
+      { id:'m7_2b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.polyQ2, q:'Rectangle (12×6) + triangle ADE gives total area 96 cm². Find height x (cm).', answer:['4','4 cm'], hints:['12x÷2 = 24.'], exp:'4 cm.' },
+      { id:'m7_4', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'3,300 cm³ water in a 30×10 cm tank. Find depth (cm).', answer:['11','11 cm'], hints:['3300÷300.'], exp:'11 cm.' },
+      { id:'m7_5b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'Triangular prism (b=15,h=9,l=4) recast into 9×5×h cuboid. Find h (cm).', answer:['6','6 cm'], hints:['270÷45.'], exp:'6 cm.' },
+      { id:'m7_6', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', svg:SVGS.grooveQ6, q:'6×6 base with 3×3 groove, length x. Volume = 324 cm³. Find x (cm).', answer:['12','12 cm'], hints:['Base = 27.'], exp:'324÷27 = 12 cm.' },
+      { id:'m7_8a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'Right trapezium prism (15,10,h=x,l=8) has V=1,200 cm³. Find x (cm).', answer:['12','12 cm'], hints:['Base = 150.'], exp:'12 cm.' },
+      { id:'m7_8b', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'Using x=12, slant=13 for the prism above, find TSA (cm²).', answer:['700','700 cm²'], hints:['300+400.'], exp:'700 cm².' },
+      { id:'m7_9a', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'Two cubes (10,12) recast into 8×11×h cuboid. Find h (cm).', answer:['31','31 cm'], hints:['2728÷88.'], exp:'31 cm.' },
+      { id:'m7_step', subject:'math', topic:'m_ch7', topicName:'Math Ch.7 Area & Volume', type:'short', q:'Stepped tank (30×20×10 lower; 50×20 upper). Pour 15,000 cm³. Find depth (cm).', answer:['19','19 cm'], hints:['10 + 9000/1000.'], exp:'19 cm.' },
 
-      // === CHINESE LANGUAGE (Traditional Chinese content, English UI) ===
-      { id:'ch_m1', subject:'chinese', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'mcq', weak:true,
+      // === CHINESE LANGUAGE — EXISTING BATCH 1 (WITH FULL BREAKDOWNS) ===
+      { id:'ch_m1', subject:'chinese', subcat:'texts_poems', passageId:'yanzi', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'mcq', weak:true,
         q:'《齊景公與晏子》：「雪三日而不霽」中「霽」字的意思是：',
-        options:['下雪','晴朗','寒冷','刮風'], ans:1, exp:'「霽」解作雨雪停止後天空晴朗。（提醒：錯字扣 0.5 分）' },
-      { id:'ch_m2', subject:'chinese', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'mcq',
-        q:'「晏子對曰」的「對」字解作：', options:['面對','答','反對','一對'], ans:1, exp:'「對」解作回答。' },
-      { id:'ch_m3', subject:'chinese', topic:'chi_mulan', topicName:'中文：《木蘭辭》與虛詞', type:'mcq',
+        options:['下雪','晴朗','寒冷','刮風'], ans:1,
+        wrongReasons:{ '下雪':'「雨雪」已表示下雪，「霽」是雪停放晴。', '寒冷':'「寒」才是寒冷。', '刮風':'文中沒有提到刮風。' },
+        wordBreakdown:[{w:'雨雪',g:'下雪（動詞）'},{w:'而',g:'卻／竟然'},{w:'霽',g:'雨雪停止後放晴',note:'常考實詞'}],
+        trap:'易錯提醒：「霽」指雨後或雪後放晴，不是下雨／下雪！',
+        exp:'「霽」解作雨雪停止後天空放晴。' },
+      { id:'ch_m2', subject:'chinese', subcat:'texts_poems', passageId:'yanzi', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'mcq',
+        q:'「晏子對曰」的「對」字解作：',
+        options:['面對','回答','反對','一對'], ans:1,
+        wrongReasons:{ '面對':'文言對話中「對曰」專指回答。', '反對':'晏子是委婉勸諫，並非直接反對。', '一對':'此處作動詞，不是量詞。' },
+        wordBreakdown:[{w:'對',g:'回答',note:'對話動詞'},{w:'曰',g:'說'}],
+        trap:'見到「XX對曰」，通常解作「XX回答說」。',
+        exp:'「對」解作回答。' },
+      { id:'ch_m3', subject:'chinese', subcat:'texts_poems', topic:'chi_mulan', topicName:'中文：《木蘭辭》與虛詞', type:'mcq',
         q:'「不用尚書郎，願借明駝千里足，送兒還故鄉」表現了木蘭甚麼性格？',
-        options:['貪圖富貴','不慕名利、孝順戀家','害怕打仗','驕傲自滿'], ans:1, exp:'木蘭拒絕高官厚祿，只求快馬回家孝敬父母。' },
-      { id:'ch_m4', subject:'chinese', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'mcq', weak:true,
+        options:['貪圖富貴','不慕名利、孝順戀家','害怕打仗','驕傲自滿'], ans:1,
+        wrongReasons:{ '貪圖富貴':'剛好相反，木蘭拒絕了「尚書郎」高官。', '害怕打仗':'當時戰爭已勝利結束。', '驕傲自滿':'木蘭態度謙遜，只想回家。' },
+        wordBreakdown:[{w:'不用',g:'不接受／不要'},{w:'還',g:'返回'}],
+        trap:'抓住關鍵詞「不用尚書郎」即可判斷不慕名利。',
+        exp:'木蘭拒絕高官厚祿，只求快馬回家孝敬父母。' },
+      { id:'ch_m4', subject:'chinese', subcat:'texts_poems', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'mcq', weak:true,
         q:'《登樂遊原》的作者是誰？體裁是甚麼？',
-        options:['李白・七言絕句','李商隱・五言絕句','杜甫・五言律詩','王維・七言律詩'], ans:1, exp:'李商隱，五言絕句（「夕陽無限好，只是近黃昏」）。' },
-      { id:'ch_m5', subject:'chinese', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'mcq', weak:true,
-        q:'《鑿壁偷光》一文出自哪本典籍？', options:['《西京雜記》','《史記》','《論語》','《戰國策》'], ans:0, exp:'出自《西京雜記》（注意：不是葛洪，葛洪是編者）。' },
-      { id:'ch_s1', subject:'chinese', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short', weak:true,
-        q:'[WEAK SPOT] 解釋文言字詞：「與」（如「景公發衣與之」）。（錯字扣 0.5 分）',
-        keywordGroups:[['給','給予','賞賜']], hints:['送出去給對方。'], exp:'給 / 給予。' },
-      { id:'ch_s2', subject:'chinese', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short', weak:true,
-        q:'[WEAK SPOT] 翻譯句子：「晏聞古之賢君飽而知人之飢」。（錯字扣 0.5 分）',
-        keywordGroups:[['我','晏'],['聽聞','聽說'],['仍然','卻','而']], hints:['晏=我；聞=聽聞；而=仍。'],
+        options:['李白・七言絕詩','李商隱・五言絕詩','杜甫・五言律詩','王維・七言律詩'], ans:1,
+        wrongReasons:{ '李白・七言絕詩':'每句只有五個字，不是七言。', '杜甫・五言律詩':'全詩只有四句，是絕句不是律詩。', '王維・七言律詩':'作者是晚唐李商隱。' },
+        wordBreakdown:[{w:'五言',g:'每句五字'},{w:'絕詩',g:'全詩四句'}],
+        trap:'「夕陽無限好，只是近黃昏」＝李商隱《登樂遊原》。',
+        exp:'作者為晚唐李商隱，體裁是五言絕詩。' },
+      { id:'ch_m5', subject:'chinese', subcat:'texts_poems', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'mcq', weak:true,
+        q:'《鑿壁偷光》一文出自哪本典籍？',
+        options:['《西京雜記》','《史記》','《論語》','《戰國策》'], ans:0,
+        wrongReasons:{ '《史記》':'匡衡是西漢人，《史記》主要記載至漢武帝初年。', '《論語》':'記錄孔子及其弟子言行。', '《戰國策》':'記載戰國時期謀臣策士故事。' },
+        wordBreakdown:[{w:'西京雜記',g:'東晉葛洪編纂筆記小說'}],
+        trap:'出處寫《西京雜記》，編者才是葛洪！',
+        exp:'《鑿壁偷光》出自《西京雜記》。' },
+      { id:'ch_s1', subject:'chinese', subcat:'texts_poems', passageId:'yanzi', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short', weak:true,
+        q:'[WEAK SPOT] 解釋文言字詞：「與」（如「與飢寒者」）。（錯字扣 0.5 分）',
+        keywordGroups:[['給','給予','賞賜']], hints:['送出去給對方。'],
+        wordBreakdown:[{w:'與',g:'給予、賞賜',note:'古今異義'}],
+        trap:'易錯提醒：此處「與」作動詞解「給予」，唔好誤用現代「陪伴／同埋」意思！',
+        exp:'「與」在文中作動詞，解作「給、給予、賞賜」。' },
+      { id:'ch_s2', subject:'chinese', subcat:'texts_poems', passageId:'yanzi', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short', weak:true,
+        q:'[WEAK SPOT] 翻譯句子：「嬰聞古之賢君飽而知人之飢」。（錯字扣 0.5 分）',
+        keywordGroups:[['我','晏嬰'],['聽聞','聽說'],['仍然','卻','而']], hints:['聞=聽聞；而=仍然。'],
+        wordBreakdown:[{w:'嬰',g:'晏嬰自稱（我）'},{w:'聞',g:'聽聞'},{w:'而',g:'仍然／卻'}],
+        trap:'記得譯出「而」的轉折意思（仍然／卻），唔好漏譯！',
         exp:'我聽聞古代賢明的君主自己吃飽，仍然知道百姓飢餓。' },
-      { id:'ch_s3', subject:'chinese', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short',
-        q:'比較齊景公與晉惠帝（「何不食肉糜」）的相同與相異之處。（錯字扣 0.5 分）',
-        keywordGroups:[['不知民間疾苦','富足'],['知過能改','愚昧','不改']], hints:['相同：處身富足不知民苦。','相異：景公知過能改。'],
+      { id:'ch_s3', subject:'chinese', subcat:'texts_poems', passageId:'yanzi', topic:'chi_yanzi', topicName:'中文：齊景公與晏子', type:'short',
+        q:'比較齊景公與晉惠帝（「何不食肉糜」）的相同與相異之處。',
+        keywordGroups:[['不知民間疾苦','富足'],['知過能改','愚昧','不改']], hints:['相同：不知民苦；相異：知過能改。'],
+        wordBreakdown:[{w:'齊景公',g:'知過能改'},{w:'晉惠帝',g:'愚昧不知變通'}],
+        trap:'比較題必須同時寫「相同」和「相異」。',
         exp:'相同：處身富足而不知民間疾苦；相異：齊景公聽勸後知過能改關心百姓，晉惠帝愚昧不改。' },
-      { id:'ch_s4', subject:'chinese', topic:'chi_sun', topicName:'中文：《平民總統孫中山》', type:'short', weak:true,
+      { id:'ch_s4', subject:'chinese', subcat:'texts_poems', topic:'chi_sun', topicName:'中文：《平民總統孫中山》', type:'short', weak:true,
         q:'寫出《平民總統孫中山》的主旨（注意不要寫錯「崇高」為「高崇」！）。',
-        keywordGroups:[['親民','樸實'],['崇高']], hints:['親民樸實、品格崇高。'], exp:'讚揚孫中山親民樸實、具備崇高品格。' },
-      { id:'ch_s5', subject:'chinese', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'short',
-        q:'解釋《鑿壁偷光》中「逮」和「償」的字義。（錯字扣 0.5 分）',
-        keywordGroups:[['到'],['報酬','償還']], hints:['逮=到；償=報酬。'], exp:'逮：到；償：報酬。' },
-      { id:'ch_s6', subject:'chinese', topic:'chi_letter', topicName:'中文：請假信實用文', type:'short', weak:true,
-        q:'寫出請假信「上款」與「日期」的兩個格式要求。（錯字扣 0.5 分）',
+        keywordGroups:[['親民','樸實'],['崇高','高尚']], hints:['親民樸實、品格崇高。'],
+        wordBreakdown:[{w:'崇高',g:'品格高尚偉大',note:'防錯字：崇高'}],
+        trap:'錯字警告：「崇高」切勿寫成「高崇」（錯字扣 0.5 分）！',
+        exp:'讚揚孫中山親民樸實、具備高尚／崇高品格。' },
+      { id:'ch_s5', subject:'chinese', subcat:'texts_poems', topic:'chi_leyou', topicName:'中文：《登樂遊原》與《鑿壁偷光》', type:'short',
+        q:'解釋《鑿壁偷光》中「逮」和「償」的字義。',
+        keywordGroups:[['到'],['報酬','償還']], hints:['逮=到；償=報酬。'],
+        wordBreakdown:[{w:'逮',g:'到、及'},{w:'償',g:'報酬'}],
+        trap:'「逮」非現代「逮捕」，解作「到」。',
+        exp:'逮：到；償：報酬。' },
+      { id:'ch_s6', subject:'chinese', subcat:'texts_poems', topic:'chi_letter', topicName:'中文：請假信實用文', type:'short', weak:true,
+        q:'寫出請假信「上款」與「日期」的兩個格式要求。',
         keywordGroups:[['頂格','冒號'],['全中文','靠左','年份']], hints:['上款頂格加冒號。','日期全中文靠左連年份。'],
+        wordBreakdown:[{w:'上款',g:'頂格＋冒號（：）'},{w:'日期',g:'全中文＋靠左＋連年份'}],
+        trap:'漏寫上款冒號扣 0.5 分！日期切忌寫 27/12/2026。',
         exp:'上款頂格加冒號；日期全中文寫於靠左位置並連年份。' },
 
-      // === CHINESE HISTORY (STRICTLY P.44–83, ZERO SHANG YANG REFORM!) ===
-      { id:'h_m1', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'mcq',
-        q:'下列哪位人物主張「兼愛、非攻、節儉」？', options:['孔子','墨子','老子','韓非'], ans:1, exp:'墨家墨子主張兼愛、非攻、節儉。' },
-      { id:'h_m2', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'mcq',
-        q:'主張「法、術、勢」及以法治國的學派與代表人物是：', options:['儒家・孟子','道家・莊子','法家・韓非','墨家・墨子'], ans:2, exp:'法家韓非主張法、術、勢結合，以法治國。' },
-      { id:'h_m3', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'mcq',
-        q:'秦朝統一中國於公元前哪一年？', options:['公元前 221 年','公元前 209 年','公元前 206 年','公元前 202 年'], ans:0, exp:'公元前 221 年秦滅六國，建立中國首個大一統王朝。' },
-      { id:'h_m4', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'mcq',
-        q:'秦始皇下令開鑿哪條運河以連繫長江與珠江流域，開發嶺南？', options:['都江堰','鄭國渠','靈渠','大運河'], ans:2, exp:'靈渠連繫湘江（長江）與漓江（珠江），香港當時歸入南海郡番禺縣。' },
-      { id:'h_m5', subject:'chist', topic:'ch_fall', topicName:'中史：秦亡與楚漢相爭 (p.67–75)', type:'mcq',
-        q:'公元前 209 年在漁陽誤期、揭竿起義的人物是：', options:['陳勝、吳廣','項羽、劉邦','趙高、胡亥','衛青、霍去病'], ans:0, exp:'陳勝、吳廣大澤鄉起義。' },
-      { id:'h_m6', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'mcq',
-        q:'漢武帝採納哪位儒學家的建議推行「罷黜百家，獨尊儒術」？', options:['陸賈','張湯','董仲舒','李斯'], ans:2, exp:'董仲舒建議「罷黜百家，獨尊儒術」，取消其他學派博士官（未禁絕民間學習）。' },
-      { id:'h_m7', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'mcq',
-        q:'漢武帝首創以年號紀年，第一個年號是：', options:['開元','貞觀','建元','洪武'], ans:2, exp:'「建元」是中國歷史上第一個年號。' },
-      { id:'h_s1', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'short',
-        q:'簡述「百家爭鳴」出現的政治、社會及經濟原因。（錯字扣 0.5 分）',
-        keywordGroups:[['列國求賢','政治'],['平民','教育普及','社會'],['養士','交通','經濟']], hints:['政治：列國求賢；社會：教育普及；經濟：貴族養士。'],
-        exp:'政治（列國求賢）、社會（貴族淪為平民、教育普及）、經濟（貴族養士、交通發達）。' },
-      { id:'h_s2', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'short',
-        q:'寫出秦朝中央「三公」的名稱及其各自職責。（錯字扣 0.5 分）',
-        keywordGroups:[['丞相','行政'],['太尉','軍事'],['御史大夫','監察']], hints:['行政、軍事、監察。'],
-        exp:'丞相（行政）、太尉（軍事）、御史大夫（監察）。' },
-      { id:'h_s3', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'short',
-        q:'秦始皇「焚書坑儒」時，特意保留了哪三類書籍？（錯字扣 0.5 分）',
-        keywordGroups:[['醫藥'],['卜筮'],['種植']], hints:['實用類書籍。'], exp:'醫藥、卜筮、種植。' },
-      { id:'h_s4', subject:'chist', topic:'ch_fall', topicName:'中史：秦亡與楚漢相爭 (p.67–75)', type:'short',
-        q:'比較劉邦「約法三章」與項羽「火燒阿房宮」如何影響楚漢相爭的結局。（錯字扣 0.5 分）',
-        keywordGroups:[['約法三章','民心'],['火燒阿房宮','殘暴','失民心']], hints:['得民心者得天下。'],
-        exp:'劉邦「約法三章」得民心，項羽「火燒阿房宮」殘暴失民心，最終劉邦勝出建西漢（前202年，都長安）。' },
-      { id:'h_s5', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'short',
-        q:'解釋漢武帝統治為何被稱為「儒表法裏」。（錯字扣 0.5 分）',
-        keywordGroups:[['尊君','仁孝','儒家'],['酷吏','法家','張湯','趙禹','集權']], hints:['表面行儒，實際用法。'],
-        exp:'表面推行儒家尊君仁孝（獨尊儒術），實際重用酷吏張湯、趙禹行法家中央集權。' },
-      { id:'h_s6', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'short',
-        q:'寫出漢武帝在河西走廊設置的「河西四郡」名稱。（錯字扣 0.5 分）',
-        keywordGroups:[['武威'],['張掖'],['酒泉'],['敦煌']], hints:['武、張、酒、敦。'],
-        exp:'武威、張掖、酒泉、敦煌。' }
+      // === NEW 1: 《管寧割席》 (5 Qs) ===
+      { id:'chi_cc_gn_1', subject:'chinese', subcat:'unseen_cc', passageId:'guanning', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「又嘗同席讀書」中「嘗」的意思是：',
+        options:['曾經','品嚐','嘗試','常常'], ans:0,
+        wrongReasons:{ '品嚐':'文言中只有極少數指食物時才解品嚐。', '嘗試':'「嘗試」是現代常用義，此處接「同席讀書」指過去發生過。', '常常':'「常」才是常常，「嘗」解曾經。' },
+        wordBreakdown:[{w:'嘗',g:'曾經',note:'易混：嘗≠常'},{w:'同席',g:'同坐一張草席'}],
+        trap:'易錯：「嘗」在敘事句多解「曾經」，唔好同「常（常常）」撈亂！',
+        exp:'「又嘗同席讀書」解作「又曾經同坐一張草席讀書」。' },
+      { id:'chi_cc_gn_2', subject:'chinese', subcat:'unseen_cc', passageId:'guanning', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「寧讀如故，歆廢書出看」中「如故」與「廢」解釋正確的是：',
+        options:['像從前一樣；放下／停止','故意；廢棄','因為；丟棄','像故事；撕毀'], ans:0,
+        wrongReasons:{ '故意；廢棄':'「如故」不是故意，「廢書」只是放下書本。', '因為；丟棄':'華歆是暫停讀書出去看，不是丟掉書。', '像故事；撕毀':'「故」指從前／舊日，不是故事。' },
+        wordBreakdown:[{w:'如故',g:'像從前一樣'},{w:'廢',g:'放下、停止',note:'非廢棄'}],
+        trap:'「如故」是常用成語／短語（例如「依然如故」）。',
+        exp:'管寧照舊專心讀書，華歆卻放下書本出去觀看乘車官員。' },
+      { id:'chi_cc_gn_3', subject:'chinese', subcat:'unseen_cc', passageId:'guanning', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'寫出「華捉而擲去之」中「捉」和「子非吾友也」中「子」的意思。',
+        keywordGroups:[['拾起','拿起'],['你']], hints:['捉=拾起；子=你。'],
+        wordBreakdown:[{w:'捉',g:'拾起、拿起'},{w:'子',g:'你（尊稱）',note:'非兒子'}],
+        trap:'「子」在文言對話中通常是第二人稱「你」！',
+        exp:'捉＝拾起／拿起；子＝你。' },
+      { id:'chi_cc_gn_4', subject:'chinese', subcat:'unseen_cc', passageId:'guanning', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「管揮鋤與瓦石不異，華捉而擲去之。」為白話文。',
+        keywordGroups:[['管寧','揮動鋤頭'],['瓦石','沒有分別'],['華歆','拾起','拋']], hints:['不異=沒有分別；擲去=拋掉。'],
+        wordBreakdown:[{w:'不異',g:'沒有分別'},{w:'擲去',g:'拋棄、丟掉'},{w:'之',g:'它（指金片）'}],
+        trap:'記得譯出「之」所指代的金片。',
+        exp:'管寧揮動鋤頭，覺得金片跟瓦礫石頭沒有分別；華歆卻拾起它後再拋掉。' },
+      { id:'chi_cc_gn_5', subject:'chinese', subcat:'unseen_cc', passageId:'guanning', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'管寧為何要與華歆「割席分坐」？反映二人志趣有何不同？',
+        keywordGroups:[['不貪','名利','專心'],['富貴','金錢','志向不同']], hints:['從金片與軒冕兩件事分析。'],
+        wordBreakdown:[{w:'割席分坐',g:'斷絕朋友關係'}],
+        trap:'要同時交代管寧與華歆各自的性格／志趣。',
+        exp:'因為管寧不貪錢財與名利、專心讀書；華歆卻未能忘懷金錢與富貴，二人志向不同，所以割席絕交。' },
+
+      // === NEW 2: 《曾子殺豬》 (5 Qs) ===
+      { id:'chi_cc_zz_1', subject:'chinese', subcat:'unseen_cc', passageId:'zengzi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「曾子之妻之市」中兩個「之」的詞義分別是：',
+        options:['的；到／往','到；的','他；去','的；他'], ans:0,
+        wrongReasons:{ '到；的':'前後次序倒轉了！', '他；去':'第一個「之」連接「曾子」與「妻」，表所屬。', '的；他':'「市」是地點，第二個「之」須作動詞「去／到」。' },
+        wordBreakdown:[{w:'之(1)',g:'助詞「的」'},{w:'之(2)',g:'動詞「到、往」',note:'一字多義'}],
+        trap:'文言最常考同一句出現兩個不同詞性的「之」！',
+        exp:'第一個「之」是助詞「的」；第二個「之」是動詞「到／往」。' },
+      { id:'chi_cc_zz_2', subject:'chinese', subcat:'unseen_cc', passageId:'zengzi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「特與嬰兒戲耳」中「特」和「耳」的解釋是：',
+        options:['只是／不過；罷了','特別；耳朵','特地；而已','只有；而已'], ans:0,
+        wrongReasons:{ '特別；耳朵':'「特」在此非特別，「耳」是句末語氣詞非耳朵。', '特地；而已':'不是故意去開玩笑，是「只是」。', '只有；而已':'「特」作副詞解「只是／不過」。' },
+        wordBreakdown:[{w:'特',g:'只是、不過',note:'古今異義'},{w:'耳',g:'罷了（語氣詞）'}],
+        trap:'見到「……耳」，九成九解作「……罷了」！',
+        exp:'「特與嬰兒戲耳」＝只是和小孩子開玩笑罷了。' },
+      { id:'chi_cc_zz_3', subject:'chinese', subcat:'unseen_cc', passageId:'zengzi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'寫出「女還，顧反為女殺彘」中「女」（通假字）和「彘」的意思。',
+        keywordGroups:[['汝','你'],['豬']], hints:['女通「汝」。','彘是一種家畜。'],
+        wordBreakdown:[{w:'女',g:'通「汝」，你',note:'通假字'},{w:'彘',g:'豬'}],
+        trap:'「女」作人稱代詞通「汝」（你），寫答案要寫明通「汝」。',
+        exp:'女＝通「汝」，你；彘＝豬。' },
+      { id:'chi_cc_zz_4', subject:'chinese', subcat:'unseen_cc', passageId:'zengzi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「今子欺之，是教子欺也。」為白話文。',
+        keywordGroups:[['現在','你','欺騙'],['這就是'],['教導','說謊','欺騙']], hints:['今=現在；是=這（就是）。'],
+        wordBreakdown:[{w:'子',g:'你（指妻子）'},{w:'之',g:'他（指孩子）'},{w:'是',g:'這'}],
+        trap:'留意兩個「子」意思不同：前指妻子（你），後指孩子。',
+        exp:'現在你欺騙他，這就是教導孩子欺騙說謊。' },
+      { id:'chi_cc_zz_5', subject:'chinese', subcat:'unseen_cc', passageId:'zengzi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'曾子最終仍要殺豬，反映了他怎樣的品德及教育觀？',
+        keywordGroups:[['誠實','守信','言出必行'],['身教','以身作則']], hints:['從對孩子承諾的角度思考。'],
+        wordBreakdown:[{w:'身教',g:'父母以身作則'}],
+        trap:'答題要兼顧「品德（守信）」和「教育觀（身教）」。',
+        exp:'反映他誠實守信、言出必行，並重視身教，認為父母應以身作則教導子女。' },
+
+      // === NEW 3: 《楊氏之子》 (5 Qs) ===
+      { id:'chi_cc_ys_1', subject:'chinese', subcat:'unseen_cc', passageId:'yangshi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「孔君平詣其父……孔指以示兒曰」中「詣」和「示」解作：',
+        options:['拜訪；給……看','召喚；指示','認識；展示','等待；表示'], ans:0,
+        wrongReasons:{ '召喚；指示':'孔君平是客人，不可能召喚主人。', '認識；展示':'「詣」專指去拜訪。', '等待；表示':'「示兒」是拿給孩子看。' },
+        wordBreakdown:[{w:'詣',g:'拜訪'},{w:'示',g:'給……看'}],
+        trap:'「詣其父」＝去拜訪他的父親。',
+        exp:'詣＝拜訪；示＝給……看。' },
+      { id:'chi_cc_ys_2', subject:'chinese', subcat:'unseen_cc', passageId:'yangshi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「未聞孔雀是夫子家禽」中的「家禽」正確理解是：',
+        options:['您家的鳥（拆開理解為「家＋禽」）','雞鴨等家養禽畜','楊家養的雀鳥','孔雀是家裏的寵物'], ans:0,
+        wrongReasons:{ '雞鴨等家養禽畜':'這是現代漢語意思，屬於古今異義陷阱！', '楊家養的雀鳥':'「夫子」指孔君平，不是楊氏。', '孔雀是家裏的寵物':'語境是反駁姓氏雙關。' },
+        wordBreakdown:[{w:'夫子',g:'先生／您'},{w:'家禽',g:'家的＋鳥',note:'古今異義'}],
+        trap:'古漢語常為單音節詞，「家禽」須拆開理解！',
+        exp:'此處「家禽」是「家」與「禽（鳥）」兩詞，意指您家的鳥。' },
+      { id:'chi_cc_ys_3', subject:'chinese', subcat:'unseen_cc', passageId:'yangshi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'寫出「甚聰惠」中「惠」和「乃呼兒出」中「乃」的意思。',
+        keywordGroups:[['慧','聰明'],['於是','就']], hints:['惠通「慧」。','乃=於是。'],
+        wordBreakdown:[{w:'惠',g:'通「慧」，聰明',note:'通假字'},{w:'乃',g:'於是、就'}],
+        trap:'見到「聰惠」，立即聯想通假字「慧」。',
+        exp:'惠＝通「慧」，聰明；乃＝於是／就。' },
+      { id:'chi_cc_ys_4', subject:'chinese', subcat:'unseen_cc', passageId:'yangshi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「未聞孔雀是夫子家禽。」為白話文。',
+        keywordGroups:[['沒聽說','未曾聽聞'],['孔雀'],['您家','先生家','鳥']], hints:['未聞=沒聽說過；夫子=先生／您。'],
+        wordBreakdown:[{w:'未聞',g:'沒聽說過'},{w:'夫子',g:'先生／您'}],
+        trap:'切勿直譯成現代「家禽（雞鴨）」！',
+        exp:'沒聽說過孔雀是先生您家的鳥。' },
+      { id:'chi_cc_ys_5', subject:'chinese', subcat:'unseen_cc', passageId:'yangshi', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'楊氏之子的回答好在哪裏？反映了他的甚麼特點？',
+        keywordGroups:[['孔雀','楊梅','對應','反駁'],['未聞','委婉','有禮'],['聰明','機智']], hints:['留意他用了「未聞」二字。'],
+        wordBreakdown:[{w:'未聞',g:'委婉反駁、不失禮貌'}],
+        trap:'好處要分兩層：巧妙對應姓氏＋語言委婉有禮。',
+        exp:'用「孔雀」巧妙對應「楊梅」反駁，加上「未聞」二字顯得委婉有禮；反映他聰明機智、反應敏捷。' },
+
+      // === NEW 4: 《刻舟求劍》 (5 Qs) ===
+      { id:'chi_cc_kz_1', subject:'chinese', subcat:'unseen_cc', passageId:'kezhou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「遽契其舟」中「遽」和「是吾劍之所從墜」中「是」解作：',
+        options:['急忙／立刻；這','慢慢；判斷詞「是」','距離；原來是','突然；只有'], ans:0,
+        wrongReasons:{ '慢慢；判斷詞「是」':'劍掉進水裏應是急忙刻記號。', '距離；原來是':'「遽」非距離。', '突然；只有':'「是」在先秦文言多作指示代詞「這」。' },
+        wordBreakdown:[{w:'遽',g:'急忙、立刻'},{w:'是',g:'這（代詞）',note:'古今異義'}],
+        trap:'文言中「是」常解作「這」，例如「是日更定矣」。',
+        exp:'遽＝急忙／立刻；是＝這。' },
+      { id:'chi_cc_kz_2', subject:'chinese', subcat:'unseen_cc', passageId:'kezhou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「求劍若此，不亦惑乎？」中「惑」解作：',
+        options:['糊塗／不明事理','疑惑／不明白','誘惑','害怕'], ans:0,
+        wrongReasons:{ '疑惑／不明白':'此處是反問他太糊塗，非有疑問。', '誘惑':'不符語境。', '害怕':'不符語境。' },
+        wordBreakdown:[{w:'若此',g:'像這樣'},{w:'不亦……乎',g:'不是很……嗎？'}],
+        trap:'記住反問句式「不亦……乎？」表示「不是很……嗎？」。',
+        exp:'這樣找劍，不是很糊塗嗎？' },
+      { id:'chi_cc_kz_3', subject:'chinese', subcat:'unseen_cc', passageId:'kezhou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'指出「是吾劍之所從墜」中「所」的用法及意思，並解釋「涉江」中「涉」的意思。',
+        keywordGroups:[['助詞','地方'],['渡過','過水']], hints:['所＋動詞＝……的地方。'],
+        wordBreakdown:[{w:'所',g:'助詞，表「……的地方」'},{w:'涉',g:'渡過'}],
+        trap:'「所」配合動詞可構成名詞性短語。',
+        exp:'所＝助詞，與動詞配合表示「……的地方」（劍掉下去的地方）；涉＝渡過。' },
+      { id:'chi_cc_kz_4', subject:'chinese', subcat:'unseen_cc', passageId:'kezhou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「舟已行矣，而劍不行。」為白話文。',
+        keywordGroups:[['船','已經','前進'],['可是','但','然而'],['劍沒有動','不動']], hints:['而=可是／卻。'],
+        wordBreakdown:[{w:'行',g:'前進／開動'},{w:'而',g:'可是、但（轉折）'}],
+        trap:'「矣」是句末語氣詞，譯作「了」。',
+        exp:'船已經前進了，可是劍沒有動。' },
+      { id:'chi_cc_kz_5', subject:'chinese', subcat:'unseen_cc', passageId:'kezhou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'這則寓言說明了甚麼道理？（用自己的話作答）',
+        keywordGroups:[['變化','不斷改變'],['死板','墨守成規','變通']], hints:['世界事物是靜止還是變化的？'],
+        wordBreakdown:[{w:'寓意',g:'懂隨機應變'}],
+        trap:'避免只重複故事內容，要抽象出人生道理。',
+        exp:'事物會不斷變化，不能拘泥死板、墨守成規，要懂得隨機應變。' },
+
+      // === NEW 5: 《賣油翁》 (5 Qs) ===
+      { id:'chi_cc_my_1', subject:'chinese', subcat:'unseen_cc', passageId:'maiyou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「陳康肅公善射」及「睨之久而不去」中的「善」和「去」分別解作：',
+        options:['擅長；離開','善良；前往','喜歡；回去','善待；離去'], ans:0,
+        wrongReasons:{ '善良；前往':'「去」在文言是離開，與現代「前往」相反！', '喜歡；回去':'「善射」是指箭術高明。', '善待；離去':'「善」後接動作「射」解作擅長。' },
+        wordBreakdown:[{w:'善',g:'擅長',note:'古今異義'},{w:'去',g:'離開',note:'古今異義'}],
+        trap:'「去」字古今相反：古義＝離開；今義＝前往！',
+        exp:'善＝擅長；去＝離開。' },
+      { id:'chi_cc_my_2', subject:'chinese', subcat:'unseen_cc', passageId:'maiyou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「但微頷之」中「但」字的意思是：',
+        options:['只／只是','但是','不但','但凡'], ans:0,
+        wrongReasons:{ '但是':'文言裏「但」多作副詞解「只／只是」，不是轉折。', '不但':'不符「微頷之」語氣。', '但凡':'不符單字詞性。' },
+        wordBreakdown:[{w:'但',g:'只、只是',note:'古今異義'},{w:'頷',g:'點頭'}],
+        trap:'《賣油翁》另一句「但手熟爾」同樣解作「只是」。',
+        exp:'「但微頷之」＝只是微微點頭。' },
+      { id:'chi_cc_my_3', subject:'chinese', subcat:'unseen_cc', passageId:'maiyou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'寫出「有賣油翁釋擔而立，睨之久而不去」中「釋」和「睨」的意思。',
+        keywordGroups:[['放下'],['斜','看']], hints:['釋=放下；睨=斜着眼看。'],
+        wordBreakdown:[{w:'釋',g:'放下'},{w:'睨',g:'斜着眼看'}],
+        trap:'「釋」非現代「解釋／釋放」。',
+        exp:'釋＝放下；睨＝斜着眼看。' },
+      { id:'chi_cc_my_4', subject:'chinese', subcat:'unseen_cc', passageId:'maiyou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「徐以杓酌油瀝之，自錢孔入，而錢不濕。」為白話文。',
+        keywordGroups:[['慢慢地','徐徐'],['杓子','勺子','舀油'],['錢孔','銅錢','沒有濕']], hints:['徐=慢慢地；自=從。'],
+        wordBreakdown:[{w:'徐',g:'慢慢地'},{w:'酌',g:'舀取'},{w:'瀝',g:'滴入'}],
+        trap:'「自」在文中是介詞「從」，非「自己」。',
+        exp:'（賣油翁）慢慢地用杓子舀油滴入，油從銅錢孔洞流進去，而銅錢沒有濕。' },
+      { id:'chi_cc_my_5', subject:'chinese', subcat:'unseen_cc', passageId:'maiyou', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'比較陳康肅公與賣油翁的態度，並說明這則故事帶出的道理。',
+        keywordGroups:[['驕傲','自矜'],['謙虛','淡然'],['熟能生巧']], hints:['用四字成語概括道理。'],
+        wordBreakdown:[{w:'自矜',g:'自誇驕傲'},{w:'手熟',g:'熟能生巧'}],
+        trap:'記得同時比較二人態度及總結道理。',
+        exp:'陳康肅公驕傲自矜；賣油翁謙虛淡然。道理：熟能生巧，不可驕傲自滿。' },
+
+      // === NEW 6: 《鄭人買履》 (5 Qs) ===
+      { id:'chi_cc_zr_1', subject:'chinese', subcat:'unseen_cc', passageId:'zhengren', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'比較「先自度其足」與「吾忘持度」中兩個「度」的意思與詞性：',
+        options:['前者動詞「量度」；後者名詞「量好的尺碼」','前者名詞「尺碼」；後者動詞「量度」','兩者皆動詞「量度」','兩者皆名詞「態度」'], ans:0,
+        wrongReasons:{ '前者名詞「尺碼」；後者動詞「量度」':'前後詞性完全倒轉！', '兩者皆動詞「量度」':'「持」是動詞，後面的「度」必為名詞。', '兩者皆名詞「態度」':'不符買鞋語境。' },
+        wordBreakdown:[{w:'度(1)',g:'動詞「量度」'},{w:'度(2)',g:'名詞「尺碼」',note:'詞性轉變'}],
+        trap:'留意前後字：「自__其足」是動詞；「持__」是名詞。',
+        exp:'前者動詞「量度」；後者名詞「量好的尺碼」。' },
+      { id:'chi_cc_zr_2', subject:'chinese', subcat:'unseen_cc', passageId:'zhengren', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'mcq',
+        q:'「及反，市罷，遂不得履」解釋全對的一項是：',
+        options:['通「返」返回；結束／散市；於是／終於','相反；罷免；隨即','反覆；疲倦；順便','返回；停止；希望'], ans:0,
+        wrongReasons:{ '相反；罷免；隨即':'全句皆誤解。', '反覆；疲倦；順便':'「罷」在市集語境解散市。', '返回；停止；希望':'「遂」解於是／終於，非希望。' },
+        wordBreakdown:[{w:'反',g:'通「返」，返回'},{w:'罷',g:'結束／散市'},{w:'遂',g:'於是／終於'}],
+        trap:'三字皆為初中高頻實詞，值得一次記牢。',
+        exp:'反＝返回；罷＝結束／散市；遂＝於是／終於。' },
+      { id:'chi_cc_zr_3', subject:'chinese', subcat:'unseen_cc', passageId:'zhengren', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'解釋「寧信度，無自信也」中的「自信」與現代意思有何不同？並寫出「履」的意思。',
+        keywordGroups:[['相信自己','腳'],['自信心'],['鞋']], hints:['古義拆成「自＋信」。'],
+        wordBreakdown:[{w:'自信',g:'相信自己（的腳）',note:'古今異義'},{w:'履',g:'鞋子'}],
+        trap:'文言倒裝：「無自信」即「無信自（不相信自己）」。',
+        exp:'古義「相信自己（的腳）」，今義「有自信心」；履＝鞋子。' },
+      { id:'chi_cc_zr_4', subject:'chinese', subcat:'unseen_cc', passageId:'zhengren', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'譯寫「何不試之以足？曰：『寧信度，無自信也。』」為白話文。',
+        keywordGroups:[['為甚麼不','用腳試'],['寧願','相信尺碼'],['不相信自己']], hints:['何不=為甚麼不；寧=寧願。'],
+        wordBreakdown:[{w:'何不',g:'為甚麼不'},{w:'寧',g:'寧願'}],
+        trap:'「以足」是介賓後置，譯作「用腳」。',
+        exp:'為甚麼不用腳試鞋呢？（鄭人）說：「寧願相信尺碼，也不相信自己的腳。」' },
+      { id:'chi_cc_zr_5', subject:'chinese', subcat:'unseen_cc', passageId:'zhengren', topic:'chi_cc_unseen', topicName:'文言文：6篇課外特訓', type:'short',
+        q:'這則寓言諷刺了哪一類人？',
+        keywordGroups:[['死守','教條','墨守成規'],['不知變通','實際']], hints:['用四字詞形容不懂變通的人。'],
+        wordBreakdown:[{w:'寓意',g:'諷刺死守教條者'}],
+        trap:'可與《刻舟求劍》對比：兩者皆批判不知變通。',
+        exp:'諷刺死守教條、墨守成規、不知變通、盲目依賴工具或舊規矩而不看實際情況的人。' },
+
+      // === NEW 7: 虛詞專訓（所／安／之 — 5 Qs） ===
+      { id:'chi_cc_pt_1', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'mcq',
+        q:'比較《木蘭辭》「問女何所思」與《岳飛之少年時代》「以所愛良弓贈之」中「所」的用法：',
+        options:['前者用於句中補湊音節；後者為助詞，表示「所……的東西」','兩者皆表示地點','兩者皆補湊音節','前者為動詞「所在」；後者為代詞'], ans:0,
+        wrongReasons:{ '兩者皆表示地點':'兩句都與地點無關。', '兩者皆補湊音節':'「所愛良弓」明確指代喜愛的弓（東西）。', '前者為動詞「所在」；後者為代詞':'「何所思」中「所」沒有實在詞義。' },
+        wordBreakdown:[{w:'何所思',g:'補湊音節'},{w:'所愛良弓',g:'助詞：所……的東西'}],
+        trap:'教科書 IMG_6405 重點考法！問句「何所……」多是補湊音節。',
+        exp:'前者用於句中補湊音節；後者為助詞，表示「所……的東西」。' },
+      { id:'chi_cc_pt_2', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'譯寫「此乃楊修之所教也。」（《楊修之死》）為白話文。',
+        keywordGroups:[['這就是','這是'],['楊修'],['所教','指使','教導']], hints:['此乃=這就是。'],
+        wordBreakdown:[{w:'此乃',g:'這就是'},{w:'所教',g:'所教導／指使的'}],
+        trap:'「也」為判斷句語氣詞，不必死譯。',
+        exp:'這就是楊修所教導（指使）的。' },
+      { id:'chi_cc_pt_3', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'譯寫「白雪紛紛何所似？」（《世說新語・言語》）為白話文，並指出「所」的作用。',
+        keywordGroups:[['白雪紛紛','像甚麼'],['補湊音節']], hints:['何似＝像甚麼。'],
+        wordBreakdown:[{w:'何所似',g:'像甚麼（補湊音節）'}],
+        trap:'這題必須同時答「翻譯」和「所的作用」！',
+        exp:'白雪紛紛揚揚像甚麼呢？「所」的作用是補湊音節。' },
+      { id:'chi_cc_pt_4', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'mcq',
+        q:'《木蘭辭》「安能辨我是雄雌？」中「安」的意思與下列哪項相同？',
+        options:['爾安敢輕吾射','國家平安','安居樂業','身心安康'], ans:0,
+        wrongReasons:{ '國家平安':'「平安」解作安穩，非疑問詞。', '安居樂業':'「安」解作安定。', '身心安康':'「安」解作安適。' },
+        wordBreakdown:[{w:'安',g:'疑問詞「怎麼／哪裏」',note:'易錯實虛詞'}],
+        trap:'「安」放在動詞前（如安能、安敢）通常是反問「怎麼」！',
+        exp:'兩句中的「安」皆解作「怎麼／哪裏」。' },
+      { id:'chi_cc_pt_5', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'分別寫出以下句子中「之」字的意思：①「妻止之曰」②「至之市」③「父母之教」',
+        keywordGroups:[['他'],['往','到'],['的']], hints:['分別為代詞、動詞、助詞。'],
+        wordBreakdown:[{w:'止之',g:'代詞：他'},{w:'之市',g:'動詞：往／到'},{w:'父母之教',g:'助詞：的'}],
+        trap:'考試最常一次過問三個「之」，先判斷詞性再作答！',
+        exp:'①代詞「他」（指曾子）；②動詞「往／到」；③助詞「的」。' },
+
+      // === NEW 8: 課內外文言及唐詩補強（5 Qs） ===
+      { id:'chi_cc_poem_1', subject:'chinese', subcat:'texts_poems', topic:'chi_cc_poems', topicName:'文言詩詞：《長歌行》《從軍行》《傷仲永》', type:'mcq',
+        q:'《長歌行》「老大徒傷悲」中「徒」解作：',
+        options:['白白地／空自','徒弟','步行','門徒'], ans:0,
+        wrongReasons:{ '徒弟':'名詞意思不合語境。', '步行':'如「徒步」，但後接「傷悲」是副詞。', '門徒':'不合語境。' },
+        wordBreakdown:[{w:'徒',g:'白白地／空自'}],
+        trap:'「徒勞無功」的「徒」也是解「白白地」！',
+        exp:'年老了才白白地傷心悲哀。' },
+      { id:'chi_cc_poem_2', subject:'chinese', subcat:'texts_poems', topic:'chi_cc_poems', topicName:'文言詩詞：《長歌行》《從軍行》《傷仲永》', type:'short',
+        q:'默寫《長歌行》最後兩句，並寫出「何時復西歸」中「復」的意思及全詩勸勉的道理。',
+        keywordGroups:[['少壯不努力','老大徒傷悲'],['再','又'],['珍惜光陰','努力']], hints:['少壯……，老大……'],
+        wordBreakdown:[{w:'復',g:'再、又'},{w:'道理',g:'珍惜光陰'}],
+        trap:'默寫切忌錯字（錯字扣 0.5 分）！',
+        exp:'少壯不努力，老大徒傷悲；復＝再／又；勸勉人珍惜光陰、趁年輕努力。' },
+      { id:'chi_cc_poem_3', subject:'chinese', subcat:'texts_poems', topic:'chi_cc_poems', topicName:'文言詩詞：《長歌行》《從軍行》《傷仲永》', type:'mcq',
+        q:'《從軍行》（「青海長雲暗雪山……不破樓蘭終不還」）的作者與情感分別是：',
+        options:['王昌齡；將士保家衛國、誓死破敵的決心','李商隱；感嘆夕陽易逝','杜甫；思念故鄉親友','李白；享受隱居樂趣'], ans:0,
+        wrongReasons:{ '李商隱；感嘆夕陽易逝':'這是《登樂遊原》的情感。', '杜甫；思念故鄉親友':'本詩主力表達破敵決心。', '李白；享受隱居樂趣':'邊塞詩非田園隱居。' },
+        wordBreakdown:[{w:'王昌齡',g:'唐代邊塞詩人'},{w:'不破樓蘭終不還',g:'誓死破敵'}],
+        trap:'見到「樓蘭／金甲」＝邊塞詩＝王昌齡《從軍行》。',
+        exp:'作者為王昌齡，表達將士保家衛國、誓死破敵的決心。' },
+      { id:'chi_cc_poem_4', subject:'chinese', subcat:'texts_poems', topic:'chi_cc_poems', topicName:'文言詩詞：《長歌行》《從軍行》《傷仲永》', type:'short',
+        q:'寫出《從軍行》「黃沙百戰穿金甲」中「穿」的意思，並說明此句如何刻畫邊塞戰爭。',
+        keywordGroups:[['磨穿','破爛'],['戰事頻繁','艱苦']], hints:['穿＝磨穿／破爛。'],
+        wordBreakdown:[{w:'穿',g:'磨穿、破爛'},{w:'金甲',g:'金屬鎧甲'}],
+        trap:'說明句意時要點出「時間長／戰事頻繁／環境艱苦」。',
+        exp:'穿＝磨穿／破爛；寫出邊塞戰事頻繁、環境艱苦。' },
+      { id:'chi_cc_poem_5', subject:'chinese', subcat:'texts_poems', topic:'chi_cc_poems', topicName:'文言詩詞：《長歌行》《從軍行》《傷仲永》', type:'short',
+        q:'《傷仲永》中，方仲永的父親「日扳仲永環謁於邑人，不使學」，解釋「扳」和「謁」，並寫出本文主旨。',
+        keywordGroups:[['拉着','牽着'],['拜訪'],['後天學習','荒廢學習','資質']], hints:['扳＝拉着；謁＝拜訪。'],
+        wordBreakdown:[{w:'扳',g:'拉着、牽着'},{w:'謁',g:'拜訪'}],
+        trap:'主旨重點在「後天學習」比「先天資質」更重要。',
+        exp:'扳＝拉着／牽着；謁＝拜訪；主旨：後天學習比先天資質更重要／荒廢學習會泯然眾人。' },
+
+      // === NEW 9: 古今異義快閃辨析（4 Qs） ===
+      { id:'chi_cc_gj_1', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'mcq',
+        q:'下列哪一組文言字詞的「古義」與「今義」配對正確？',
+        options:['湯：古義「熱水」，今義「菜湯／湯水」','走：古義「散步」，今義「奔跑」','妻子：古義「太太」，今義「太太和兒女」','兵：古義「士兵」，今義「兵器」'], ans:0,
+        wrongReasons:{ '走：古義「散步」，今義「奔跑」':'剛好相反！古義是「跑」，今義才是「行走」。', '妻子：古義「太太」，今義「太太和兒女」':'剛好相反！古義是「妻子和兒女」。', '兵：古義「士兵」，今義「兵器」':'剛好相反！古義多指「兵器」。' },
+        wordBreakdown:[{w:'湯',g:'古義：熱水'},{w:'走',g:'古義：跑'},{w:'妻子',g:'古義：妻＋子'}],
+        trap:'「赴湯蹈火」的「湯」就是指滾燙的熱水！',
+        exp:'湯：古義「熱水」，今義「菜湯／湯水」。' },
+      { id:'chi_cc_gj_2', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'分別寫出以下三個常錯古今異義詞在文言中的意思：①「與」（以與飢寒者）②「走」（兔走觸株）③「妻子」（率妻子邑人）',
+        keywordGroups:[['給','給予'],['跑','奔跑'],['妻子和兒女','太太和孩子']], hints:['逐個寫出古義。'],
+        wordBreakdown:[{w:'與',g:'給予'},{w:'走',g:'跑／奔跑'},{w:'妻子',g:'妻子和兒女'}],
+        trap:'這三個都是 S.1 文言最常考的古今異義！',
+        exp:'①給予，②跑／奔跑，③妻子和兒女。' },
+      { id:'chi_cc_gj_3', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'分別寫出以下三個字在文言中的意思：①「去」（睨之久而不去）②「但」（但微頷之）③「善」（陳康肅公善射）',
+        keywordGroups:[['離開'],['只','只是'],['擅長','善於']], hints:['三字皆出自《賣油翁》。'],
+        wordBreakdown:[{w:'去',g:'離開'},{w:'但',g:'只／只是'},{w:'善',g:'擅長／善於'}],
+        trap:'三個字都切忌直接用現代意思作答。',
+        exp:'①離開，②只／只是，③擅長／善於。' },
+      { id:'chi_cc_gj_4', subject:'chinese', subcat:'particles_gj', topic:'chi_cc_particles', topicName:'文言文：虛詞(所/安/之)與古今異義', type:'short',
+        q:'分別寫出以下三個詞在文言中的意思：①「大學」（遂成大學）②「對」（晏子對曰）③「霽」（雨雪三日而不霽）',
+        keywordGroups:[['學問淵博的人'],['回答'],['晴朗','放晴']], hints:['出自《鑿壁偷光》與《齊景公與晏子》。'],
+        wordBreakdown:[{w:'大學',g:'學問淵博的人'},{w:'對',g:'回答'},{w:'霽',g:'天放晴／晴朗'}],
+        trap:'Batch 1 必背實詞，考前必須再溫一次！',
+        exp:'①學問淵博的人，②回答，③天放晴／晴朗。' },
+
+      // === CHINESE HISTORY (STRICTLY P.44–83, ZERO SHANG YANG!) ===
+      { id:'h_m1', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'mcq', q:'下列哪位人物主張「兼愛、非攻、節儉」？', options:['孔子','墨子','老子','韓非'], ans:1, exp:'墨家墨子主張兼愛、非攻、節儉。' },
+      { id:'h_m2', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'mcq', q:'主張「法、術、勢」及以法治國的學派與代表人物是：', options:['儒家・孟子','道家・莊子','法家・韓非','墨家・墨子'], ans:2, exp:'法家韓非主張法、術、勢結合，以法治國。' },
+      { id:'h_m3', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'mcq', q:'秦朝統一中國於公元前哪一年？', options:['公元前 221 年','公元前 209 年','公元前 206 年','公元前 202 年'], ans:0, exp:'公元前 221 年秦滅六國。' },
+      { id:'h_m4', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'mcq', q:'秦始皇下令開鑿哪條運河以連繫長江與珠江流域？', options:['都江堰','鄭國渠','靈渠','大運河'], ans:2, exp:'靈渠連繫湘江與漓江，香港當時屬南海郡番禺縣。' },
+      { id:'h_m5', subject:'chist', topic:'ch_fall', topicName:'中史：秦亡與楚漢相爭 (p.67–75)', type:'mcq', q:'公元前 209 年在漁陽誤期、揭竿起義的人物是：', options:['陳勝、吳廣','項羽、劉邦','趙高、胡亥','衛青、霍去病'], ans:0, exp:'陳勝、吳廣大澤鄉起義。' },
+      { id:'h_m6', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'mcq', q:'漢武帝採納哪位儒學家的建議推行「罷黜百家，獨尊儒術」？', options:['陸賈','張湯','董仲舒','李斯'], ans:2, exp:'董仲舒建議「罷黜百家，獨尊儒術」。' },
+      { id:'h_m7', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'mcq', q:'漢武帝首創以年號紀年，第一個年號是：', options:['開元','貞觀','建元','洪武'], ans:2, exp:'「建元」是中國歷史上第一個年號。' },
+      { id:'h_s1', subject:'chist', topic:'ch_schools', topicName:'中史：百家爭鳴 (p.44–49)', type:'short', q:'簡述「百家爭鳴」出現的政治、社會及經濟原因。', keywordGroups:[['列國求賢','政治'],['平民','教育普及','社會'],['養士','交通','經濟']], hints:['政治、社會、經濟三角度。'], exp:'政治（列國求賢）、社會（教育普及）、經濟（貴族養士、交通發達）。' },
+      { id:'h_s2', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'short', q:'寫出秦朝中央「三公」的名稱及其各自職責。', keywordGroups:[['丞相','行政'],['太尉','軍事'],['御史大夫','監察']], hints:['行政、軍事、監察。'], exp:'丞相（行政）、太尉（軍事）、御史大夫（監察）。' },
+      { id:'h_s3', subject:'chist', topic:'ch_qin', topicName:'中史：秦朝統一與措施 (p.56–66)', type:'short', q:'秦始皇「焚書坑儒」時，特意保留了哪三類書籍？', keywordGroups:[['醫藥'],['卜筮'],['種植']], hints:['實用類書籍。'], exp:'醫藥、卜筮、種植。' },
+      { id:'h_s4', subject:'chist', topic:'ch_fall', topicName:'中史：秦亡與楚漢相爭 (p.67–75)', type:'short', q:'比較劉邦「約法三章」與項羽「火燒阿房宮」如何影響楚漢相爭結局。', keywordGroups:[['約法三章','民心'],['火燒阿房宮','殘暴','失民心']], hints:['得民心者得天下。'], exp:'劉邦約法三章得民心；項羽殘暴失民心，最終劉邦建西漢（前202年）。' },
+      { id:'h_s5', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'short', q:'解釋漢武帝統治為何被稱為「儒表法裏」。', keywordGroups:[['尊君','仁孝','儒家'],['酷吏','法家','張湯','趙禹','集權']], hints:['表面行儒，實際用法。'], exp:'表面推行儒家尊君仁孝，實際重用酷吏張湯、趙禹行法家集權。' },
+      { id:'h_s6', subject:'chist', topic:'ch_han', topicName:'中史：西漢與漢武帝 (p.77–83)', type:'short', q:'寫出漢武帝在河西走廊設置的「河西四郡」名稱。', keywordGroups:[['武威'],['張掖'],['酒泉'],['敦煌']], hints:['武、張、酒、敦。'], exp:'武威、張掖、酒泉、敦煌。' }
     ];
 
     const TOPICS = [
@@ -1006,11 +1435,14 @@
       { key:'m_ch4', subject:'math', label:'Math Ch.4 Sequences & Formulas' },
       { key:'m_ch5', subject:'math', label:'Math Ch.5 Percentages' },
       { key:'m_ch7', subject:'math', label:'Math Ch.7 Area & Volume' },
-      { key:'chi_yanzi', subject:'chinese', label:'中文：齊景公與晏子' },
+      { key:'chi_cc_unseen', subject:'chinese', label:'Classical Chinese: Unseen Passages (6 Passages)' },
+      { key:'chi_cc_particles', subject:'chinese', label:'Classical Chinese: Particles (所/安/之) & 古今異義' },
+      { key:'chi_cc_poems', subject:'chinese', label:'Chinese: Poems (長歌行/從軍行/傷仲永)' },
+      { key:'chi_yanzi', subject:'chinese', label:'中文：齊景公與晏子 (Batch 1)' },
       { key:'chi_mulan', subject:'chinese', label:'中文：《木蘭辭》與虛詞' },
       { key:'chi_sun', subject:'chinese', label:'中文：《平民總統孫中山》' },
       { key:'chi_leyou', subject:'chinese', label:'中文：《登樂遊原》《鑿壁偷光》' },
-      { key:'chi_letter', subject:'chinese', label:'中文：請假信格式' },
+      { key:'chi_letter', subject:'chinese', label:'中文：請假信格式 (#1–#6)' },
       { key:'ch_schools', subject:'chist', label:'中史：百家爭鳴 (p.44–49)' },
       { key:'ch_qin', subject:'chist', label:'中史：秦朝統一與措施 (p.56–66)' },
       { key:'ch_fall', subject:'chist', label:'中史：秦亡與楚漢相爭 (p.67–75)' },
@@ -1020,6 +1452,7 @@
     const BADGES = [
       { id:'first_step', name:'First Step', desc:'Answer your first question', icon:'✨' },
       { id:'weak_slayer', name:'Weak-Spot Slayer', desc:'Master a Mistake Vault item', icon:'💪' },
+      { id:'cc_decoder', name:'CC Decoder', desc:'Use the Classical Chinese Decoder Lab', icon:'📜' },
       { id:'tank_eng', name:'Tank Engineer', desc:'Explore the Prism Tank Lab', icon:'💧' },
       { id:'letter_pro', name:'Format Detective', desc:'Fix errors in Leave Letter Lab', icon:'✉️' },
       { id:'hist_ace', name:'Han Strategist', desc:'Use the C.Hist Exam Lab', icon:'🏛️' },
@@ -1030,7 +1463,7 @@
       { id:'s_math', name:'Mathematics (EMI)', status:'Ready', badge:'b-teal', tag:'ready',
         items:['Ch.1 Fractions, Decimals, HCF, LCM, Divisibility & Powers','Ch.2 Directed Numbers','Ch.3 Algebra & Linear Equations','Ch.4 Sequences & Formulas','Ch.5 Percentages','Ch.7 Area & Volume (incl. Stepped Tank & Recast)'] },
       { id:'s_chi', name:'Chinese Language', status:'Ready', badge:'b-teal', tag:'ready',
-        items:['單元二：《齊景公與晏子》文言字詞與翻譯','《木蘭辭》詳略與虛詞「所」','《平民總統孫中山》、《登樂遊原》、《鑿壁偷光》','實用文：請假信格式 (#1–#6)'] },
+        items:['單元二：《齊景公與晏子》文言字詞與翻譯','《木蘭辭》詳略與虛詞「所／安」','課外文言文特訓：6 篇經典寓言與古今異義','《平民總統孫中山》、《登樂遊原》、《鑿壁偷光》','實用文：請假信格式 (#1–#6)'] },
       { id:'s_chist', name:'Chinese History (P.44–83)', status:'Ready', badge:'b-teal', tag:'ready',
         items:['百家爭鳴與人物研習 (p.44–49)','秦朝統一與統治措施 (p.56–66, p.74)','秦亡與楚漢相爭 (p.67–75)','西漢建立與漢武帝 (p.77–83) — Zero Shang Yang Reform'] },
       { id:'s_eng', name:'English Language', status:'Needs Materials', badge:'b-amber', tag:'need', items:['Upload exam scope / worksheets'] },
@@ -1042,16 +1475,16 @@
     ];
 
     /* ============================================================
-       STATE (kieran_s1_hub_v2_en — SAFE NON-DESTRUCTIVE MERGE)
+       STATE (kieran_s1_hub_v2_en — NON-DESTRUCTIVE MERGE)
     ============================================================ */
     function defaultState() {
       const mastery = {};
       TOPICS.forEach(t => { mastery[t.key] = { correct: 0, total: 0 }; });
-      // Pre-seed Batch 1 weak-spot diagnostics
       mastery.m_ch1 = { correct: 1, total: 4 };
       mastery.m_ch2 = { correct: 1, total: 3 };
       mastery.chi_yanzi = { correct: 0, total: 2 };
-      mastery.chi_letter = { correct: 0, total: 1 };
+      mastery.chi_leyou = { correct: 1, total: 2 };
+      mastery.chi_letter = { correct: 1, total: 2 };
       return {
         xp: 0, streak: 1, lastStudyDate: new Date().toISOString().slice(0, 10),
         badges: [], darkMode: false, shortDone: 0,
@@ -1081,50 +1514,41 @@
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
     /* ============================================================
-       CUSTOM IN-PAGE MODALS & TOAST (ZERO alert / confirm / prompt)
+       CUSTOM MODALS & TOAST (ZERO native alert/confirm/prompt)
     ============================================================ */
     let confirmCallback = null;
     function showConfirmModal(title, message, confirmLabel, onConfirm) {
-      const t = document.getElementById('confirmTitle');
-      const b = document.getElementById('confirmBody');
-      const ok = document.getElementById('btnConfirmOk');
-      if (t) t.textContent = title;
-      if (b) b.textContent = message;
-      if (ok) ok.textContent = confirmLabel || 'Confirm';
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmBody').textContent = message;
+      document.getElementById('btnConfirmOk').textContent = confirmLabel || 'Confirm';
       confirmCallback = onConfirm;
-      const m = document.getElementById('modalConfirm');
-      if (m) m.classList.add('open');
+      document.getElementById('modalConfirm').classList.add('open');
     }
-    document.getElementById('btnConfirmCancel').addEventListener('click', () => {
-      confirmCallback = null;
-      document.getElementById('modalConfirm').classList.remove('open');
-    });
+    document.getElementById('btnConfirmCancel').addEventListener('click', () => { confirmCallback = null; document.getElementById('modalConfirm').classList.remove('open'); });
     document.getElementById('btnConfirmOk').addEventListener('click', () => {
       const fn = confirmCallback; confirmCallback = null;
       document.getElementById('modalConfirm').classList.remove('open');
       if (typeof fn === 'function') fn();
     });
-    document.getElementById('modalConfirm').addEventListener('click', (e) => {
-      if (e.target.id === 'modalConfirm') { confirmCallback = null; e.target.classList.remove('open'); }
-    });
+    document.getElementById('modalConfirm').addEventListener('click', e => { if (e.target.id === 'modalConfirm') { confirmCallback = null; e.target.classList.remove('open'); } });
     function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add('open'); }
     function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
     function showToast(msg) {
       const el = document.getElementById('toast'); if (!el) return;
       el.textContent = msg; el.classList.add('show');
       clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      window._tTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function getLevel(xp) { return xp>=500?'Exam Ace':xp>=250?'Tactician':xp>=90?'Sharpshooter':'Warm-Up'; }
     function updateChrome() {
       document.body.classList.toggle('dark', !!state.darkMode);
-      const bt = document.getElementById('btnTheme'); if (bt) bt.textContent = state.darkMode ? '☀️' : '🌙';
-      const xpVal = document.getElementById('xpVal'); if (xpVal) xpVal.textContent = `${state.xp} XP`;
-      const lv = document.getElementById('levelLabel'); if (lv) lv.textContent = getLevel(state.xp);
-      const xf = document.getElementById('xpFill'); if (xf) xf.style.width = Math.min(100, (state.xp % 160) / 1.6) + '%';
-      const st = document.getElementById('streakVal'); if (st) st.textContent = state.streak;
-      const bc = document.getElementById('bankCountBadge'); if (bc) bc.textContent = `${QUESTIONS.length} Verified Questions`;
+      document.getElementById('btnTheme').textContent = state.darkMode ? '☀️' : '🌙';
+      document.getElementById('xpVal').textContent = `${state.xp} XP`;
+      document.getElementById('levelLabel').textContent = getLevel(state.xp);
+      document.getElementById('xpFill').style.width = Math.min(100, (state.xp % 160) / 1.6) + '%';
+      document.getElementById('streakVal').textContent = state.streak;
+      document.getElementById('bankCountBadge').textContent = `${QUESTIONS.length} Verified Questions`;
     }
     function unlockBadge(id) {
       if (!state.badges.includes(id)) {
@@ -1136,103 +1560,69 @@
     }
 
     /* ============================================================
-       SINGLE GLOBAL TIMER — ROCK-SOLID STOP / PAUSE / END
+       SINGLE GLOBAL TIMER — BULLETPROOF STOP / PAUSE / END
     ============================================================ */
-    let timerId = null;
-    let isPaused = false;
-    let sessionActive = false;
-    let session = null;
-
-    function stopTimer() {
-      if (timerId !== null) {
-        clearInterval(timerId);
-        timerId = null;
-      }
-    }
-
+    let timerId = null, isPaused = false, sessionActive = false, session = null;
+    function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
     function startTimerInterval() {
       stopTimer();
       timerId = setInterval(() => {
         if (!sessionActive || !session || isPaused) return;
-        session.secsLeft--;
-        session.secsSpent++;
-        if (session.secsLeft <= 0) {
-          session.secsLeft = 0;
-          updateSessionBar();
-          endSessionNow(true);
-        } else {
-          updateSessionBar();
-        }
+        session.secsLeft--; session.secsSpent++;
+        if (session.secsLeft <= 0) { session.secsLeft = 0; updateSessionBar(); endSessionNow(true); }
+        else updateSessionBar();
       }, 1000);
     }
-
     function updateSessionBar() {
       if (!session) return;
       const m = Math.floor(session.secsLeft / 60), s = session.secsLeft % 60;
-      const tm = document.getElementById('sessionTimer');
-      if (tm) tm.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-      const pt = document.getElementById('sessionProgressText');
-      if (pt) pt.textContent = `Question ${Math.min(currentIndex + 1, session.total)} / ${session.total}`;
-      const pf = document.getElementById('sessionProgFill');
-      if (pf) pf.style.width = `${(currentIndex / Math.max(1, session.total)) * 100}%`;
-      const pb = document.getElementById('btnPauseSession');
-      if (pb) pb.textContent = isPaused ? 'Resume' : 'Pause';
+      document.getElementById('sessionTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      document.getElementById('sessionProgressText').textContent = `Question ${Math.min(currentIndex + 1, session.total)} / ${session.total}`;
+      document.getElementById('sessionProgFill').style.width = `${(currentIndex / Math.max(1, session.total)) * 100}%`;
+      document.getElementById('btnPauseSession').textContent = isPaused ? 'Resume' : 'Pause';
       const tcp = document.getElementById('topComboPill');
-      const tcv = document.getElementById('topComboVal');
-      if (tcp && tcv) { tcp.style.display = combo >= 2 ? 'inline-flex' : 'none'; tcv.textContent = combo; }
+      tcp.style.display = combo >= 2 ? 'inline-flex' : 'none';
+      document.getElementById('topComboVal').textContent = combo;
     }
-
     function endSessionNow(completed) {
-      stopTimer();
-      isPaused = false;
-      sessionActive = false;
-      const s = session ? { ...session } : { total: 0, answered: 0, correct: 0, partial: 0, skipped: 0, secsSpent: 0, xpEarned: 0, topicStats: {}, title: 'Session' };
+      stopTimer(); isPaused = false; sessionActive = false;
+      const s = session ? { ...session } : { total:0, answered:0, correct:0, partial:0, skipped:0, secsSpent:0, xpEarned:0, topicStats:{}, title:'Session' };
       session = null;
-      const sb = document.getElementById('sessionBar'); if (sb) sb.style.display = 'none';
-      const fc = document.getElementById('freeFilterCard'); if (fc) fc.style.display = 'block';
-      const tcp = document.getElementById('topComboPill'); if (tcp) tcp.style.display = 'none';
-
+      document.getElementById('sessionBar').style.display = 'none';
+      document.getElementById('freeFilterCard').style.display = 'block';
+      document.getElementById('topComboPill').style.display = 'none';
       let weakest = 'None yet', minAcc = 2;
       Object.entries(s.topicStats).forEach(([tk, st]) => {
-        if (st.total > 0) {
-          const acc = st.correct / st.total;
-          if (acc < minAcc) { minAcc = acc; const found = TOPICS.find(t => t.key === tk); weakest = found ? found.label : tk; }
+        if (st.total > 0 && st.correct / st.total < minAcc) {
+          minAcc = st.correct / st.total;
+          const found = TOPICS.find(t => t.key === tk); weakest = found ? found.label : tk;
         }
       });
       const accPct = s.answered > 0 ? Math.round((s.correct / s.answered) * 100) : 0;
       const mm = Math.floor(s.secsSpent / 60), ss = s.secsSpent % 60;
-      const area = document.getElementById('practiceArea');
-      if (area) {
-        area.innerHTML = `
-          <div style="text-align:center; padding:18px 8px;">
-            <div style="font-size:42px;">${completed ? '🎉' : '✅'}</div>
-            <h2 style="margin:6px 0;">${completed ? 'Session Complete!' : 'Session Ended & Saved'}</h2>
-            <p style="color:var(--text-muted); margin:0 0 14px;">${s.title} • Time Spent: ${mm}m ${String(ss).padStart(2,'0')}s</p>
-            <div class="grid-4" style="margin-bottom:14px;">
-              <div class="stat-tile"><div class="stat-val">${s.answered}/${s.total}</div><div class="stat-lbl">Answered</div></div>
-              <div class="stat-tile"><div class="stat-val" style="color:var(--emerald);">${s.correct}</div><div class="stat-lbl">Correct</div></div>
-              <div class="stat-tile"><div class="stat-val" style="color:var(--amber);">${s.partial} / ${s.skipped}</div><div class="stat-lbl">Partial / Skipped</div></div>
-              <div class="stat-tile"><div class="stat-val" style="color:var(--primary);">${accPct}%</div><div class="stat-lbl">Accuracy (+${s.xpEarned} XP)</div></div>
-            </div>
-            <div class="feedback-box warn" style="text-align:left; margin-bottom:16px;">
-              <strong>Weakest Topic:</strong> ${weakest}
-            </div>
-            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="switchTab('hub')">Back to Hub</button>
-              <button type="button" class="btn btn-solid-danger" onclick="retryAllMissed()">Review Mistakes</button>
-              <button type="button" class="btn btn-teal" onclick="switchTab('hub')">Start New Session</button>
-            </div>
-          </div>`;
-      }
+      document.getElementById('practiceArea').innerHTML = `<div style="text-align:center; padding:18px 8px;">
+        <div style="font-size:42px;">${completed ? '🎉' : '✅'}</div>
+        <h2 style="margin:6px 0;">${completed ? 'Session Complete!' : 'Session Ended & Saved'}</h2>
+        <p style="color:var(--text-muted); margin:0 0 14px;">${s.title} • Time Spent: ${mm}m ${String(ss).padStart(2,'0')}s</p>
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-tile"><div class="stat-val">${s.answered}/${s.total}</div><div class="stat-lbl">Answered</div></div>
+          <div class="stat-tile"><div class="stat-val" style="color:var(--emerald);">${s.correct}</div><div class="stat-lbl">Correct</div></div>
+          <div class="stat-tile"><div class="stat-val" style="color:var(--amber);">${s.partial} / ${s.skipped}</div><div class="stat-lbl">Partial / Skipped</div></div>
+          <div class="stat-tile"><div class="stat-val" style="color:var(--primary);">${accPct}%</div><div class="stat-lbl">Accuracy (+${s.xpEarned} XP)</div></div>
+        </div>
+        <div class="feedback-box warn" style="text-align:left; margin-bottom:16px;"><strong>Weakest Topic:</strong> ${weakest}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="switchTab('hub')">Back to Hub</button>
+          <button type="button" class="btn btn-solid-danger" onclick="retryAllMissed()">Review Mistakes</button>
+          <button type="button" class="btn btn-teal" onclick="switchTab('hub')">Start New Session</button>
+        </div></div>`;
       renderHub();
     }
 
     function switchTab(tab) {
-      stopTimer();
-      sessionActive = false;
-      isPaused = false;
-      const sb = document.getElementById('sessionBar'); if (sb) sb.style.display = 'none';
-      const fc = document.getElementById('freeFilterCard'); if (fc) fc.style.display = 'block';
+      stopTimer(); sessionActive = false; isPaused = false;
+      document.getElementById('sessionBar').style.display = 'none';
+      document.getElementById('freeFilterCard').style.display = 'block';
       document.querySelectorAll('.dnav-btn, .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
       if (tab === 'hub') renderHub();
@@ -1257,36 +1647,21 @@
       }).join('');
       openModal('modalBadges');
     });
-    document.getElementById('btnSettings').addEventListener('click', () => {
-      document.getElementById('settingsMsg').style.display = 'none';
-      openModal('modalSettings');
-    });
+    document.getElementById('btnSettings').addEventListener('click', () => { document.getElementById('settingsMsg').style.display='none'; openModal('modalSettings'); });
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'kieran_s1_hub_backup.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'kieran_s1_hub_backup.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('Backup exported!');
     });
-    document.getElementById('inputImportJson').addEventListener('change', (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { restoreJsonString(r.result); };
-      r.readAsText(file);
+    document.getElementById('inputImportJson').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => restoreJsonString(r.result); r.readAsText(f);
     });
-    document.getElementById('btnImportPasted').addEventListener('click', () => {
-      restoreJsonString(document.getElementById('pasteJsonInput').value.trim());
-    });
+    document.getElementById('btnImportPasted').addEventListener('click', () => restoreJsonString(document.getElementById('pasteJsonInput').value.trim()));
     function restoreJsonString(str) {
       const msg = document.getElementById('settingsMsg');
-      try {
-        const parsed = JSON.parse(str);
-        state = { ...defaultState(), ...parsed };
-        saveState(); updateChrome(); renderHub();
-        msg.className = 'feedback-box ok'; msg.textContent = 'Backup restored!'; msg.style.display = 'block';
-      } catch (e) {
-        msg.className = 'feedback-box err'; msg.textContent = 'Invalid JSON backup.'; msg.style.display = 'block';
-      }
+      try { state = { ...defaultState(), ...JSON.parse(str) }; saveState(); updateChrome(); renderHub(); msg.className='feedback-box ok'; msg.textContent='Backup restored!'; msg.style.display='block'; }
+      catch (e) { msg.className='feedback-box err'; msg.textContent='Invalid JSON backup.'; msg.style.display='block'; }
     }
     document.getElementById('btnResetProgress').addEventListener('click', () => {
       closeModal('modalSettings');
@@ -1297,7 +1672,7 @@
     });
 
     /* ============================================================
-       HUB LAUNCHER
+       HUB LAUNCHER & CLASSICAL CHINESE QUICK-LAUNCH
     ============================================================ */
     let selMins = 10, selMix = 'exam_mix', selSubj = 'all';
     const MIX_SPECS = {
@@ -1308,36 +1683,28 @@
     };
     function updateLaunchPreview() {
       const [mcq, sq] = MIX_SPECS[selMix][selMins] || [1,4];
-      const parts = [];
-      if (mcq > 0) parts.push(`${mcq} MCQ`);
-      if (sq > 0) parts.push(`${sq} Short Q`);
+      const parts = []; if (mcq>0) parts.push(`${mcq} MCQ`); if (sq>0) parts.push(`${sq} Short Q`);
       document.getElementById('launchPreview').textContent = `Plan: ${parts.join(' + ')} (${selMins} min)`;
     }
     document.querySelectorAll('#durPills .pill[data-mins]').forEach(p => p.addEventListener('click', () => {
-      document.querySelectorAll('#durPills .pill').forEach(x => x.classList.remove('dur-active'));
-      p.classList.add('dur-active'); selMins = Number(p.dataset.mins); updateLaunchPreview();
+      document.querySelectorAll('#durPills .pill').forEach(x => x.classList.remove('dur-active')); p.classList.add('dur-active'); selMins = Number(p.dataset.mins); updateLaunchPreview();
     }));
     document.querySelectorAll('#mixPills .pill').forEach(p => p.addEventListener('click', () => {
-      document.querySelectorAll('#mixPills .pill').forEach(x => x.classList.remove('mode-active'));
-      p.classList.add('mode-active'); selMix = p.dataset.mix; updateLaunchPreview();
+      document.querySelectorAll('#mixPills .pill').forEach(x => x.classList.remove('mode-active')); p.classList.add('mode-active'); selMix = p.dataset.mix; updateLaunchPreview();
     }));
     document.querySelectorAll('#hubSubjPills .pill').forEach(p => p.addEventListener('click', () => {
-      document.querySelectorAll('#hubSubjPills .pill').forEach(x => x.classList.remove('active'));
-      p.classList.add('active'); selSubj = p.dataset.subj;
+      document.querySelectorAll('#hubSubjPills .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); selSubj = p.dataset.subj;
     }));
 
-    function startSessionWithConfig(mins, mix, subj, titleOverride) {
-      stopTimer();
-      isPaused = false;
+    function startSessionWithConfig(mins, mix, subj, titleOverride, customPoolOverride) {
+      stopTimer(); isPaused = false;
       const [wantMcq, wantSq] = (MIX_SPECS[mix] && MIX_SPECS[mix][mins]) || [1,4];
-      const pool = QUESTIONS.filter(q => {
+      const pool = customPoolOverride || QUESTIONS.filter(q => {
         if (subj === 'weak') return q.weak || state.mistakes.includes(q.id);
         return subj === 'all' || q.subject === subj;
       });
       const shuf = arr => [...arr].sort(() => Math.random() - 0.5);
-      const mcqs = shuf(pool.filter(q => q.type === 'mcq')).slice(0, wantMcq);
-      const sqs  = shuf(pool.filter(q => q.type === 'short')).slice(0, wantSq);
-      currentPool = [...sqs, ...mcqs];
+      currentPool = [...shuf(pool.filter(q => q.type === 'short')).slice(0, wantSq), ...shuf(pool.filter(q => q.type === 'mcq')).slice(0, wantMcq)];
       if (!currentPool.length) { showToast('No matching questions found.'); return; }
       currentIndex = 0; hintLevel = 0; combo = 0; activeOptionOrderMap = {};
       sessionActive = true;
@@ -1351,35 +1718,28 @@
       document.getElementById('sessionTitle').textContent = session.title;
       document.getElementById('sessionBar').style.display = 'flex';
       document.getElementById('freeFilterCard').style.display = 'none';
-      updateSessionBar();
-      renderPracticeQuestion();
-      startTimerInterval();
+      updateSessionBar(); renderPracticeQuestion(); startTimerInterval();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.launchClassicalDrill = mins => {
+      const ccPool = QUESTIONS.filter(q => q.subcat === 'unseen_cc' || q.subcat === 'particles_gj');
+      startSessionWithConfig(mins, 'exam_mix', 'chinese', `${mins}m Unseen 文言文 Drill`, ccPool);
+    };
     document.getElementById('btnStartSession').addEventListener('click', () => startSessionWithConfig(selMins, selMix, selSubj));
     document.getElementById('btnMockCHist').addEventListener('click', () => startSessionWithConfig(45, 'exam_mix', 'chist', '45m C.Hist Mock'));
     document.getElementById('btnDrillFocus').addEventListener('click', () => startSessionWithConfig(10, 'exam_mix', 'weak', '10m Weak-Spot Drill'));
-
     document.getElementById('btnPauseSession').addEventListener('click', () => {
-      if (!sessionActive || !session) return;
-      isPaused = !isPaused;
+      if (!sessionActive || !session) return; isPaused = !isPaused;
       if (isPaused) stopTimer(); else startTimerInterval();
-      updateSessionBar();
-      showToast(isPaused ? 'Timer Paused' : 'Timer Resumed');
+      updateSessionBar(); showToast(isPaused ? 'Timer Paused' : 'Timer Resumed');
     });
     document.getElementById('btnEndSession').addEventListener('click', () => {
       if (!sessionActive && !session) return;
-      showConfirmModal(
-        'End this revision session?',
-        'Your answered questions are already saved.',
-        'End Session',
-        () => endSessionNow(false)
-      );
+      showConfirmModal('End this session now?', 'Progress on answered questions is saved.', 'End Session', () => endSessionNow(false));
     });
 
     function renderHub() {
-      let tot = 0, cor = 0;
-      Object.values(state.mastery).forEach(s => { tot += s.total || 0; cor += s.correct || 0; });
+      let tot = 0, cor = 0; Object.values(state.mastery).forEach(s => { tot += s.total || 0; cor += s.correct || 0; });
       document.getElementById('hubXpStat').textContent = state.xp;
       document.getElementById('hubLevelStat').textContent = getLevel(state.xp);
       document.getElementById('hubStreakStat').textContent = `${state.streak}d`;
@@ -1389,16 +1749,18 @@
     }
 
     /* ============================================================
-       PRACTICE ENGINE (SAFE SHUFFLE, SCRATCHPAD, SMART GRADER)
+       PRACTICE ENGINE + PASSAGE CARD + 「錯題拆解」 BREAKDOWN UX
     ============================================================ */
-    let currentPool = [...QUESTIONS], currentIndex = 0, hintLevel = 0, combo = 0, activeOptionOrderMap = {};
+    let currentPool = [...QUESTIONS], currentIndex = 0, hintLevel = 0, combo = 0, activeOptionOrderMap = {}, chiSubFilter = 'all';
     function applyFreeFilters() {
       const subj = document.getElementById('pfSubject').value;
       const mix = document.getElementById('pfMix').value;
       const st = document.getElementById('pfStatus').value;
+      document.getElementById('chiSubFilterRow').style.display = subj === 'chinese' ? 'flex' : 'none';
       currentPool = QUESTIONS.filter(q => {
         if (subj === 'weak' && !q.weak && !state.mistakes.includes(q.id)) return false;
         if (subj !== 'all' && subj !== 'weak' && q.subject !== subj) return false;
+        if (subj === 'chinese' && chiSubFilter !== 'all' && q.subcat !== chiSubFilter) return false;
         if (mix === 'short_only' && q.type !== 'short') return false;
         if (mix === 'mcq_warmup' && q.type !== 'mcq') return false;
         if (st === 'unseen' && state.history[q.id]) return false;
@@ -1410,34 +1772,29 @@
       document.getElementById('poolInfo').textContent = `Showing ${currentPool.length} question(s)`;
     }
     ['pfSubject','pfMix','pfStatus'].forEach(id => document.getElementById(id).addEventListener('change', () => { applyFreeFilters(); renderPracticeQuestion(); }));
+    document.querySelectorAll('#chiSubFilterRow .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#chiSubFilterRow .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); chiSubFilter = p.dataset.csf; applyFreeFilters(); renderPracticeQuestion();
+    }));
 
     function getShuffledOptionOrder(q) {
       if (activeOptionOrderMap[q.id]) return activeOptionOrderMap[q.id];
       const opts = q.options || [], order = opts.map((_, i) => i);
       const pinLastRe = /(All of the above|None of the above|以上皆是|以上皆非)/i;
-      const crossRefRe = /\b([ABCD])\s*(and|or|&)\s*([ABCD])\b|option\s*[ABCD]|只有\s*[ABCD]|only/i;
-      if (q.pinOrder || opts.some(o => crossRefRe.test(o))) { activeOptionOrderMap[q.id] = order; return order; }
+      if (q.pinOrder) { activeOptionOrderMap[q.id] = order; return order; }
       const end = (opts.length > 1 && pinLastRe.test(opts[opts.length - 1])) ? order.length - 1 : order.length;
-      for (let i = end - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
-      }
+      for (let i = end - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
       activeOptionOrderMap[q.id] = order; return order;
     }
 
     function normalizeMath(s) {
-      let str = String(s || '').toLowerCase()
-        .replace(/\$|cm³|cm\^3|cm²|cm\^2|cm|%/g,'')
-        .replace(/\band\b/g,',').replace(/−/g,'-').trim();
+      let str = String(s || '').toLowerCase().replace(/\$|cm³|cm\^3|cm²|cm\^2|cm|%/g,'').replace(/\band\b/g,',').replace(/−/g,'-').trim();
       const mixed = str.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
-      if (mixed) {
-        const whole = Number(mixed[1]), num = Number(mixed[2]), den = Number(mixed[3]);
-        return String(whole < 0 ? whole - num/den : whole + num/den);
-      }
+      if (mixed) { const w = Number(mixed[1]), n = Number(mixed[2]), d = Number(mixed[3]); return String(w < 0 ? w - n/d : w + n/d); }
       const frac = str.match(/^(-?\d+)\/(\d+)$/);
       if (frac && Number(frac[2]) !== 0) return String(Number(frac[1]) / Number(frac[2]));
-      const numVal = Number(str.replace(/,/g,'').replace(/\s+/g,''));
-      if (!Number.isNaN(numVal) && str !== '') return String(numVal);
+      const nv = Number(str.replace(/,/g,'').replace(/\s+/g,''));
+      if (!Number.isNaN(nv) && str !== '') return String(nv);
       return str.replace(/\s+/g,'');
     }
     function checkMath(userVal, q) {
@@ -1450,6 +1807,21 @@
       return list.some(a => normalizeMath(a) === nu);
     }
 
+    function buildBreakdownHtml(q, chosenText, isWrong, extraHeaderHtml) {
+      let h = extraHeaderHtml || '';
+      if (isWrong && chosenText && q.wrongReasons && q.wrongReasons[chosenText]) {
+        h += `<div style="margin:6px 0; padding:8px 10px; border-radius:9px; background:rgba(220,38,38,0.12); font-size:13px;">
+          <strong>You picked 「${chosenText}」</strong> → ${q.wrongReasons[chosenText]}</div>`;
+      }
+      if (q.exp) h += `<div style="margin-top:6px;"><strong>詳細解釋：</strong>${q.exp}</div>`;
+      if (Array.isArray(q.wordBreakdown) && q.wordBreakdown.length) {
+        h += `<div style="font-size:12px; font-weight:800; margin-top:9px; color:var(--text-muted);">逐字譯解：</div><div class="wb-wrap">` +
+          q.wordBreakdown.map(wb => `<div class="wb-chip"><strong>${wb.w}</strong><span>${wb.g}</span>${wb.note?`<small>${wb.note}</small>`:''}</div>`).join('') + `</div>`;
+      }
+      if (q.trap) h += `<div class="trap-bar">⚠️ ${q.trap}</div>`;
+      return h;
+    }
+
     function recordResult(q, status) {
       if (!state.mastery[q.topic]) state.mastery[q.topic] = { correct: 0, total: 0 };
       state.mastery[q.topic].total += 1;
@@ -1457,26 +1829,19 @@
       const wasMistake = state.mistakes.includes(q.id);
       let gained = 0;
       if (status === 'full') {
-        state.mastery[q.topic].correct += 1;
-        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        state.mastery[q.topic].correct += 1; state.mistakes = state.mistakes.filter(id => id !== q.id);
         combo++; gained = q.type === 'short' ? 20 : 12; state.xp += gained;
         unlockBadge('first_step'); if (wasMistake) unlockBadge('weak_slayer');
-      } else if (status === 'partial') {
-        state.mastery[q.topic].correct += 0.5; gained = 8; state.xp += gained;
-      } else {
-        combo = 0; if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
-      }
+      } else if (status === 'partial') { state.mastery[q.topic].correct += 0.5; gained = 8; state.xp += gained; }
+      else { combo = 0; if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id); }
       if (session) {
-        session.answered += 1;
-        if (status === 'full') session.correct += 1;
-        if (status === 'partial') session.partial += 1;
+        session.answered++; if (status==='full') session.correct++; if (status==='partial') session.partial++;
         session.xpEarned += gained;
-        if (!session.topicStats[q.topic]) session.topicStats[q.topic] = { correct: 0, total: 0 };
-        session.topicStats[q.topic].total += 1;
-        if (status === 'full') session.topicStats[q.topic].correct += 1;
+        if (!session.topicStats[q.topic]) session.topicStats[q.topic] = { correct:0, total:0 };
+        session.topicStats[q.topic].total++; if (status==='full') session.topicStats[q.topic].correct++;
         updateSessionBar();
       }
-      state.history[q.id] = { correct: status === 'full', ts: Date.now() };
+      state.history[q.id] = { correct: status==='full', ts: Date.now() };
       saveState(); updateChrome();
     }
 
@@ -1502,9 +1867,7 @@
 
     function renderPracticeQuestion() {
       const area = document.getElementById('practiceArea'); if (!area) return;
-      if (!currentPool.length) {
-        area.innerHTML = `<div style="text-align:center;padding:24px;"><h3>No questions match this filter</h3></div>`; return;
-      }
+      if (!currentPool.length) { area.innerHTML = `<div style="text-align:center;padding:24px;"><h3>No questions match this filter</h3></div>`; return; }
       const q = currentPool[currentIndex];
       const badgeMap = { math:'b-primary', chinese:'b-danger', chist:'b-amber' };
       const lblMap = { math:'Mathematics', chinese:'Chinese Language', chist:'Chinese History' };
@@ -1513,7 +1876,22 @@
         <span class="badge b-gray">${q.type==='mcq'?'MCQ':'Short Q'}</span>
         <span class="badge b-teal">${q.topicName}</span>
         ${q.weak ? '<span class="badge b-danger">Weak Spot</span>' : ''}
-      </div><div class="q-text">${q.q}</div>`;
+      </div>`;
+
+      // Passage Context Card
+      if (q.passageId && PASSAGES[q.passageId]) {
+        const ps = PASSAGES[q.passageId];
+        html += `<div class="passage-card">
+          <div class="passage-head">
+            <div><span class="passage-title">📖 ${ps.title}</span> <span class="passage-src">(${ps.source})</span></div>
+            <button type="button" class="btn btn-sm" id="btnToggleVocabHints" style="min-height:36px; font-size:12px;">Show Vocab Hints (點詞錦囊)</button>
+          </div>
+          <p class="passage-body">${ps.text}</p>
+          <div id="vocabHintsBox" class="vocab-hints-box" style="display:none;"><strong>點詞錦囊：</strong>${ps.vocabHints.join('　|　')}</div>
+        </div>`;
+      }
+
+      html += `<div class="q-text">${q.q}</div>`;
       if (q.svg) html += `<div class="svg-box">${q.svg}</div>`;
       if (q.subject === 'math' && q.type === 'short') {
         html += `<div style="margin-bottom:10px;"><button type="button" class="btn btn-sm" id="btnTogglePad">✏️ Scratchpad (Apple Pencil / Touch)</button></div>
@@ -1554,6 +1932,14 @@
       </div>`;
       area.innerHTML = html;
 
+      if (document.getElementById('btnToggleVocabHints')) {
+        document.getElementById('btnToggleVocabHints').addEventListener('click', () => {
+          const vb = document.getElementById('vocabHintsBox');
+          const show = vb.style.display === 'none';
+          vb.style.display = show ? 'block' : 'none';
+          document.getElementById('btnToggleVocabHints').textContent = show ? 'Hide Vocab Hints (點詞錦囊)' : 'Show Vocab Hints (點詞錦囊)';
+        });
+      }
       if (document.getElementById('btnTogglePad')) {
         document.getElementById('btnTogglePad').addEventListener('click', () => {
           const w = document.getElementById('padWrap'); const show = w.style.display === 'none';
@@ -1563,15 +1949,14 @@
       if (q.type === 'mcq') {
         const letters = ['A','B','C','D'], order = getShuffledOptionOrder(q), correctDisp = order.indexOf(q.ans);
         area.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => {
-          const pick = Number(btn.dataset.orig), ok = pick === q.ans;
+          const pick = Number(btn.dataset.orig), ok = pick === q.ans, chosenText = q.options[pick];
           area.querySelectorAll('.opt-btn').forEach(b => {
             b.disabled = true; const bo = Number(b.dataset.orig);
             if (bo === q.ans) b.classList.add('correct'); else if (bo === pick && !ok) b.classList.add('wrong');
           });
           recordResult(q, ok ? 'full' : 'miss');
-          document.getElementById('qFeedback').innerHTML = `<div class="feedback-box ${ok?'ok':'err'}">
-            <strong>${ok ? '✅ Correct! +12 XP' : '❌ Saved to Mistake Vault'}</strong><br/>
-            <strong>Correct Answer: [${letters[correctDisp]}] ${q.options[q.ans]}</strong><br/>${q.exp || ''}</div>`;
+          const header = `<strong>${ok ? '✅ Correct! +12 XP — 鞏固解釋' : '❌ 錯題拆解 (Why & Word-by-Word Breakdown) — Saved to Vault'}</strong><br/><strong>Correct Answer: [${letters[correctDisp]}] ${q.options[q.ans]}</strong>`;
+          document.getElementById('qFeedback').innerHTML = `<div class="feedback-box ${ok?'ok':'err'}">${buildBreakdownHtml(q, chosenText, !ok, header)}</div>`;
         }));
       } else {
         document.getElementById('btnHint').addEventListener('click', () => {
@@ -1595,15 +1980,15 @@
             const pct = hit.length / q.keywordGroups.length;
             const status = pct >= 0.7 ? 'full' : pct >= 0.35 ? 'partial' : 'miss';
             recordResult(q, status);
-            fb.innerHTML = `<div class="feedback-box ${status==='full'?'ok':status==='partial'?'warn':'err'}">
-              <strong>${status==='full'?'✅ Strong Answer! +20 XP':status==='partial'?'🟡 Partial Credit! +8 XP':'❌ Needs Review'}</strong>
-              <div style="margin:6px 0;">${hit.map(k=>`<span class="kw-chip kw-hit">✓ ${k}</span>`).join('')}${miss.map(k=>`<span class="kw-chip kw-miss">! ${k}</span>`).join('')}</div>
-              ${q.exp || ''}<br/><small>Reminder: 錯字扣 0.5 分</small></div>`;
+            const hdr = `<strong>${status==='full'?'✅ Strong Answer! +20 XP':status==='partial'?'🟡 Partial Credit! +8 XP — 錯題拆解':'❌ Needs Review — 錯題拆解'}</strong>
+              <div style="margin:6px 0;">${hit.map(k=>`<span class="kw-chip kw-hit">✓ ${k}</span>`).join('')}${miss.map(k=>`<span class="kw-chip kw-miss">! ${k}</span>`).join('')}</div>`;
+            fb.innerHTML = `<div class="feedback-box ${status==='full'?'ok':status==='partial'?'warn':'err'}">${buildBreakdownHtml(q, null, status!=='full', hdr)}<small>Reminder: 錯字扣 0.5 分</small></div>`;
           }
         });
         document.getElementById('btnReveal').addEventListener('click', () => {
           document.getElementById('rubricArea').innerHTML = `<div class="feedback-box" style="background:var(--bg-soft);">
-            <strong>Marking Scheme:</strong> ${q.exp || (q.answer && q.answer[0]) || ''}<br/><small>Reminder: 錯字扣 0.5 分</small>
+            ${buildBreakdownHtml(q, null, false, '<strong>Marking Scheme &amp; 逐字譯解：</strong>')}
+            <small>Reminder: 錯字扣 0.5 分</small>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" class="btn btn-emerald btn-sm" onclick="selfGrade('${q.id}','full')">Full Marks</button>
               <button type="button" class="btn btn-amber btn-sm" onclick="selfGrade('${q.id}','partial')">Partial Credit</button>
@@ -1624,12 +2009,12 @@
     }
 
     /* ============================================================
-       HEATMAP & MISTAKE VAULT
+       HEATMAP & MISTAKE VAULT (WITH INLINE BREAKDOWN TOGGLE)
     ============================================================ */
     function renderHeatmap() {
       const subjs = [
         { id:'math', name:'Mathematics (EMI)' },
-        { id:'chinese', name:'Chinese Language' },
+        { id:'chinese', name:'Chinese Language (incl. Unseen 文言文)' },
         { id:'chist', name:'Chinese History (P.44–83)' }
       ];
       document.getElementById('heatmapContainer').innerHTML = subjs.map(sg =>
@@ -1652,13 +2037,20 @@
       const items = state.mistakes.map(id => QUESTIONS.find(q => q.id === id)).filter(q => q && (f==='all' || q.subject===f));
       const el = document.getElementById('vaultList');
       if (!items.length) { el.innerHTML = `<div class="feedback-box ok">✨ Mistake Vault is clear!</div>`; return; }
-      el.innerHTML = items.map(q => `<div class="seq-row">
-        <div style="flex:1;min-width:200px;"><span class="badge b-gray">${q.type==='mcq'?'MCQ':'Short Q'}</span> <span class="badge b-primary">${q.topicName}</span><div style="font-size:13px;font-weight:700;margin-top:4px;">${q.q.slice(0,95)}</div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="drillSingle('${q.id}')">Drill This Mistake</button>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="markMastered('${q.id}')">Mark Mastered</button>
-        </div></div>`).join('');
+      el.innerHTML = items.map(q => `<div class="seq-row" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="flex:1; min-width:200px;"><span class="badge b-gray">${q.type==='mcq'?'MCQ':'Short Q'}</span> <span class="badge b-primary">${q.topicName}</span>
+            <div style="font-size:13px; font-weight:700; margin-top:4px;">${q.q.slice(0,110)}</div></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="toggleVaultBd('${q.id}')">Show Breakdown</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="drillSingle('${q.id}')">Drill</button>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="markMastered('${q.id}')">Mastered</button>
+          </div>
+        </div>
+        <div id="vbd_${q.id}" class="feedback-box" style="display:none; margin-top:6px;">${buildBreakdownHtml(q, null, false, '<strong>錯題拆解：</strong>')}</div>
+      </div>`).join('');
     }
+    window.toggleVaultBd = id => { const el = document.getElementById('vbd_' + id); if (el) el.style.display = el.style.display==='none'?'block':'none'; };
     document.getElementById('vaultSubjFilter').addEventListener('change', renderVault);
     window.drillSingle = id => { const q = QUESTIONS.find(x => x.id === id); if (!q) return; stopTimer(); sessionActive = false; currentPool = [q]; currentIndex = 0; hintLevel = 0; delete activeOptionOrderMap[id]; switchTab('practice'); };
     window.markMastered = id => { state.mistakes = state.mistakes.filter(x => x !== id); saveState(); renderVault(); renderHub(); showToast('Marked as mastered!'); };
@@ -1675,14 +2067,15 @@
     });
 
     /* ============================================================
-       4 INTERACTIVE LABS
+       5 INTERACTIVE LABS
     ============================================================ */
     document.querySelectorAll('#labTabs .pill').forEach(p => p.addEventListener('click', () => {
       document.querySelectorAll('#labTabs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
       document.querySelectorAll('.lab-panel').forEach(panel => panel.style.display = panel.id === 'lab-' + p.dataset.lab ? 'block' : 'none');
+      if (p.dataset.lab === 'ccdecoder') unlockBadge('cc_decoder');
     }));
 
-    // Lab 1: Prism Tank & Overflow Lab
+    // Lab 1: Prism Tank & Overflow
     document.querySelectorAll('#tankModePills .pill').forEach(p => p.addEventListener('click', () => {
       document.querySelectorAll('#tankModePills .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
       document.getElementById('tankSteppedWrap').style.display = p.dataset.tmode==='stepped'?'block':'none';
@@ -1692,8 +2085,8 @@
     function updateSteppedTank() {
       const v = Number(document.getElementById('stepSlider').value);
       let h = 0, wet = 0;
-      if (v <= 6000) { h = v / 600; wet = 600 + 2 * (30 + 20) * h; }
-      else { h = 10 + (v - 6000) / 1000; wet = 600 + 2*(30+20)*10 + 400 + 2*(50+20)*(h-10); }
+      if (v <= 6000) { h = v / 600; wet = 600 + 2*(30+20)*h; }
+      else { h = 10 + (v - 6000)/1000; wet = 600 + 2*(30+20)*10 + 400 + 2*(50+20)*(h-10); }
       document.getElementById('stepVolLbl').textContent = v.toLocaleString();
       document.getElementById('stepDepthLbl').textContent = h.toFixed(1);
       const yLow = 120 - Math.min(h,10)*4, yTop = 80 - Math.max(0,h-10)*4;
@@ -1702,46 +2095,40 @@
         <rect x="40" y="80" width="120" height="40" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
         <rect x="40" y="${yLow}" width="120" height="${120-yLow}" fill="#60A5FA" opacity="0.75"/>
         ${h>10?`<rect x="40" y="${yTop}" width="200" height="${80-yTop}" fill="#38BDF8" opacity="0.75"/>`:''}
-        <text x="140" y="135" font-size="11" font-weight="700" text-anchor="middle">Stepped Tank • Depth ${h.toFixed(1)} cm</text>
-      </svg>`;
+        <text x="140" y="135" font-size="11" font-weight="700" text-anchor="middle">Stepped Tank • Depth ${h.toFixed(1)} cm</text></svg>`;
       document.getElementById('stepStats').innerHTML = `
         <div class="stat-tile"><div class="stat-val">${v.toLocaleString()}</div><div class="stat-lbl">Volume (cm³)</div></div>
         <div class="stat-tile"><div class="stat-val" style="color:var(--teal);">${h.toFixed(1)} cm</div><div class="stat-lbl">Water Depth</div></div>
-        <div class="stat-tile"><div class="stat-val" style="color:var(--primary);">${Math.round(wet).toLocaleString()}</div><div class="stat-lbl">Wet Surface Area (cm²)</div></div>`;
-      unlockBadge('tank_eng');
-      return { v, h, wet: Math.round(wet) };
+        <div class="stat-tile"><div class="stat-val" style="color:var(--primary);">${Math.round(wet).toLocaleString()}</div><div class="stat-lbl">Wet Area (cm²)</div></div>`;
+      unlockBadge('tank_eng'); return { v, h, wet: Math.round(wet) };
     }
     window.setStepVol = val => { document.getElementById('stepSlider').value = val; updateSteppedTank(); };
     document.getElementById('stepSlider').addEventListener('input', updateSteppedTank);
     document.getElementById('btnSnapA').addEventListener('click', () => {
-      snapA = updateSteppedTank();
-      const sb = document.getElementById('snapBox'); sb.style.display = 'block';
-      sb.innerHTML = `<strong>Snapshot A saved:</strong> V = ${snapA.v.toLocaleString()} cm³, Depth = ${snapA.h.toFixed(1)} cm, Wet Area = ${snapA.wet.toLocaleString()} cm²`;
+      snapA = updateSteppedTank(); const sb = document.getElementById('snapBox'); sb.style.display='block';
+      sb.innerHTML = `<strong>Snapshot A:</strong> V = ${snapA.v.toLocaleString()} cm³, Depth = ${snapA.h.toFixed(1)} cm, Wet Area = ${snapA.wet.toLocaleString()} cm²`;
     });
     updateSteppedTank();
-
     document.getElementById('q7Slider').addEventListener('input', () => {
-      const n = Number(document.getElementById('q7Slider').value);
-      const tot = 5775 + n * 140;
-      document.getElementById('q7CountLbl').textContent = n;
-      document.getElementById('q7TotLbl').textContent = tot;
+      const n = Number(document.getElementById('q7Slider').value), tot = 5775 + n*140;
+      document.getElementById('q7CountLbl').textContent = n; document.getElementById('q7TotLbl').textContent = tot;
       const box = document.getElementById('q7Status');
-      box.className = tot > 8400 ? 'feedback-box err' : 'feedback-box ok';
-      box.textContent = tot > 8400 ? `⚠️ OVERFLOW by ${tot - 8400} cm³!` : `✅ No overflow! Remaining capacity: ${8400 - tot} cm³.`;
+      box.className = tot>8400?'feedback-box err':'feedback-box ok';
+      box.textContent = tot>8400?`⚠️ OVERFLOW by ${tot-8400} cm³!`:`✅ No overflow! Remaining: ${8400-tot} cm³.`;
     });
 
-    // Lab 2: Melt & Recast Lab
+    // Lab 2: Melt & Recast
     function renderRecast(k) {
-      document.getElementById('recastOut').innerHTML = k === 'q5'
-        ? `<div class="grid-2"><div class="stat-tile"><strong>Triangular Prism</strong><div class="stat-lbl">Base 15, h 9, length 4</div><div class="stat-val" style="color:var(--primary);">V = 270 cm³</div></div><div class="stat-tile"><strong>Cuboid</strong><div class="stat-lbl">9 × 5 × h = 270</div><div class="stat-val" style="color:var(--teal);">h = 6 cm</div></div></div>`
-        : `<div class="grid-2"><div class="stat-tile"><strong>Two Cubes (10 &amp; 12)</strong><div class="stat-lbl">V = 1000 + 1728 = 2,728 cm³</div><div class="stat-val">TSA = 1,464 cm²</div></div><div class="stat-tile"><strong>Tall Cuboid (8×11×31)</strong><div class="stat-lbl">V = 2,728 cm³ (Conserved!)</div><div class="stat-val" style="color:var(--danger);">TSA = 1,354 cm²</div></div></div>`;
+      document.getElementById('recastOut').innerHTML = k==='q5'
+        ? `<div class="grid-2"><div class="stat-tile"><strong>Triangular Prism</strong><div class="stat-lbl">Base 15, h 9, length 4</div><div class="stat-val" style="color:var(--primary);">V = 270 cm³</div></div><div class="stat-tile"><strong>Cuboid</strong><div class="stat-lbl">9×5×h = 270</div><div class="stat-val" style="color:var(--teal);">h = 6 cm</div></div></div>`
+        : `<div class="grid-2"><div class="stat-tile"><strong>Two Cubes (10 &amp; 12)</strong><div class="stat-lbl">V = 2,728 cm³</div><div class="stat-val">TSA = 1,464 cm²</div></div><div class="stat-tile"><strong>Tall Cuboid (8×11×31)</strong><div class="stat-lbl">V = 2,728 cm³</div><div class="stat-val" style="color:var(--danger);">TSA = 1,354 cm²</div></div></div>`;
     }
     document.querySelectorAll('#recastPills .pill').forEach(p => p.addEventListener('click', () => {
       document.querySelectorAll('#recastPills .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); renderRecast(p.dataset.rc);
     }));
     renderRecast('q5');
 
-    // Lab 3: Leave Letter Format Detective
+    // Lab 3: Leave Letter
     const LETTER_ERRS = [
       { id:1, bad:'陳老師 （欠冒號）', good:'陳老師：', msg:'#1 上款頂格並須加冒號！' },
       { id:2, bad:'敬祝 台安', good:'此致 敬禮', msg:'#2 學生致老師祝頌語宜得體！' },
@@ -1752,23 +2139,15 @@
     ];
     let fixedLetter = new Set();
     function renderLetter() {
-      const chip = i => {
-        const e = LETTER_ERRS[i], ok = fixedLetter.has(e.id);
-        return `<span class="err-tag ${ok?'fixed':''}" onclick="fixLetter(${i})">${ok?e.good:e.bad}</span>`;
-      };
-      document.getElementById('letterPaper').innerHTML = `
-        <div>${chip(0)}</div>
-        <div style="text-indent:2em;">本人昨日因發燒未能回校上課，特函請假一天，祈予批准。</div>
-        <div style="margin-top:6px;">${chip(1)}</div>
-        <div style="text-align:right;margin-top:8px;">${chip(2)} ${chip(3)}</div>
-        <div style="margin-top:6px;">${chip(4)} ${chip(5)}</div>`;
+      const chip = i => { const e = LETTER_ERRS[i], ok = fixedLetter.has(e.id); return `<span class="err-tag ${ok?'fixed':''}" onclick="fixLetter(${i})">${ok?e.good:e.bad}</span>`; };
+      document.getElementById('letterPaper').innerHTML = `<div>${chip(0)}</div><div style="text-indent:2em;">本人昨日因發燒未能回校上課，特函請假一天，祈予批准。</div><div style="margin-top:6px;">${chip(1)}</div><div style="text-align:right;margin-top:8px;">${chip(2)} ${chip(3)}</div><div style="margin-top:6px;">${chip(4)} ${chip(5)}</div>`;
       document.getElementById('letterScore').textContent = `Fixed: ${fixedLetter.size} / 6 rubric errors.`;
     }
     window.fixLetter = i => { fixedLetter.add(LETTER_ERRS[i].id); showToast(LETTER_ERRS[i].msg); unlockBadge('letter_pro'); renderLetter(); };
     document.getElementById('btnResetLetter').addEventListener('click', () => { fixedLetter.clear(); renderLetter(); });
     renderLetter();
 
-    // Lab 4: C.Hist Exam Lab
+    // Lab 4: C.Hist
     document.querySelectorAll('#chistLabSub .pill').forEach(p => p.addEventListener('click', () => {
       document.querySelectorAll('#chistLabSub .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
       ['chrono','schools','lq'].forEach(k => document.getElementById('csub-'+k).style.display = k===p.dataset.csub?'block':'none');
@@ -1783,10 +2162,7 @@
     ];
     let chronoOrder = [CHRONO_TRUE[2],CHRONO_TRUE[0],CHRONO_TRUE[4],CHRONO_TRUE[1],CHRONO_TRUE[3]];
     function renderChrono() {
-      document.getElementById('chronoList').innerHTML = chronoOrder.map((c,i) =>
-        `<div class="seq-row"><div style="flex:1;"><span class="badge b-primary">#${i+1}</span> ${c.text}</div>
-        <div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="mvC(${i},-1)">↑</button><button type="button" class="btn btn-sm" onclick="mvC(${i},1)">↓</button></div></div>`
-      ).join('');
+      document.getElementById('chronoList').innerHTML = chronoOrder.map((c,i) => `<div class="seq-row"><div style="flex:1;"><span class="badge b-primary">#${i+1}</span> ${c.text}</div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="mvC(${i},-1)">↑</button><button type="button" class="btn btn-sm" onclick="mvC(${i},1)">↓</button></div></div>`).join('');
     }
     window.mvC = (i, d) => { const j = i+d; if (j>=0 && j<5) { [chronoOrder[i],chronoOrder[j]]=[chronoOrder[j],chronoOrder[i]]; renderChrono(); } };
     document.getElementById('btnCheckChrono').addEventListener('click', () => {
@@ -1797,7 +2173,6 @@
     });
     document.getElementById('btnShuffleChrono').addEventListener('click', () => { chronoOrder.sort(()=>Math.random()-0.5); renderChrono(); });
     renderChrono();
-
     document.getElementById('schoolsGrid').innerHTML = [
       { s:'儒家', p:'孔子、孟子、荀子', d:'仁、德治、有教無類；性善論/民貴君輕；性惡論/禮法' },
       { s:'墨家', p:'墨子', d:'兼愛、非攻、節儉' },
@@ -1805,6 +2180,90 @@
       { s:'法家', p:'韓非', d:'法、術、勢，以法治國' }
     ].map(x => `<div class="stat-tile"><strong style="color:var(--primary);font-size:15px;">${x.s}（${x.p}）</strong><span style="font-size:13px;color:var(--text-muted);">${x.d}</span></div>`).join('');
     document.getElementById('btnRevealLQ').addEventListener('click', () => { document.getElementById('lqModel').style.display='block'; unlockBadge('hist_ace'); });
+
+    // NEW Lab 5: Classical Chinese Decoder
+    document.querySelectorAll('#ccLabSub .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#ccLabSub .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      ['tappable','flash','sort'].forEach(k => document.getElementById('ccsub-'+k).style.display = k===p.dataset.ccsub?'block':'none');
+      unlockBadge('cc_decoder');
+    }));
+    let activeCcPid = 'guanning';
+    function renderCcPassagePills() {
+      document.getElementById('ccPassagePills').innerHTML = Object.entries(PASSAGES).map(([pid, ps]) =>
+        `<button type="button" class="pill ${pid===activeCcPid?'active':''}" onclick="selectCcPassage('${pid}')">${ps.title}</button>`
+      ).join('');
+    }
+    window.selectCcPassage = pid => {
+      activeCcPid = pid; renderCcPassagePills();
+      const ps = PASSAGES[pid];
+      let textHtml = ps.text;
+      ps.tappable.forEach((tw, idx) => {
+        textHtml = textHtml.replace(tw.w, `<button type="button" class="tap-word" onclick="showCcWord('${pid}',${idx})">${tw.w}</button>`);
+      });
+      document.getElementById('ccPassageArea').innerHTML = `<div class="passage-card"><div class="passage-head"><span class="passage-title">${ps.title}</span><span class="passage-src">${ps.source}</span></div><p class="passage-body">${textHtml}</p></div>`;
+      document.getElementById('ccWordDetail').style.display = 'none';
+    };
+    window.showCcWord = (pid, idx) => {
+      const tw = PASSAGES[pid].tappable[idx];
+      const box = document.getElementById('ccWordDetail'); box.style.display = 'block';
+      box.innerHTML = `<strong style="font-size:16px; color:var(--primary);">「${tw.w}」</strong><br/><strong>古義：</strong>${tw.g}<br/><strong>易錯陷阱：</strong>${tw.trap}<br/><strong>原句翻譯：</strong>${tw.trans}`;
+    };
+    renderCcPassagePills(); selectCcPassage('guanning');
+
+    // 5B: 14 古今異義 Flashcards
+    const FLASHCARDS = [
+      { w:'走', old:'跑、奔跑', now:'步行、行走', ex:'兔走觸株' },
+      { w:'湯', old:'熱水', now:'菜湯、湯水', ex:'赴湯蹈火' },
+      { w:'妻子', old:'妻子和兒女', now:'太太', ex:'率妻子邑人' },
+      { w:'去', old:'離開', now:'前往', ex:'睨之久而不去' },
+      { w:'但', old:'只、只是', now:'但是（轉折）', ex:'但微頷之' },
+      { w:'善', old:'擅長、善於', now:'善良', ex:'陳康肅公善射' },
+      { w:'與', old:'給予、賞賜', now:'和、陪伴', ex:'與飢寒者' },
+      { w:'對', old:'回答', now:'反對、面對', ex:'晏子對曰' },
+      { w:'子', old:'你（尊稱）', now:'兒子', ex:'子非吾友也' },
+      { w:'嘗', old:'曾經', now:'品嚐、嘗試', ex:'又嘗同席讀書' },
+      { w:'特', old:'只是、不過', now:'特別、特地', ex:'特與嬰兒戲耳' },
+      { w:'自信', old:'相信自己', now:'自信心', ex:'無自信也' },
+      { w:'家禽', old:'您家的鳥', now:'雞鴨等家畜', ex:'未聞孔雀是夫子家禽' },
+      { w:'大學', old:'學問淵博的人', now:'高等學府', ex:'遂成大學' }
+    ];
+    let fcIdx = 0, fcFlipped = false, fcGot = 0, fcRev = 0;
+    function renderFlashcard() {
+      const fc = FLASHCARDS[fcIdx];
+      document.getElementById('fcCounter').textContent = `Card ${fcIdx+1} / ${FLASHCARDS.length}`;
+      document.getElementById('fcScore').textContent = `Got it: ${fcGot} • Review: ${fcRev}`;
+      document.getElementById('fcCard').innerHTML = !fcFlipped
+        ? `<div style="font-size:12px; color:var(--text-muted); font-weight:700;">TAP TO FLIP</div><div style="font-size:40px; font-weight:800; color:var(--primary);">${fc.w}</div><div style="font-size:13px; color:var(--text-muted);">例句：${fc.ex}</div>`
+        : `<div style="font-size:22px; font-weight:800; color:var(--emerald);">古義：${fc.old}</div><div style="font-size:14px; color:var(--danger); font-weight:700;">今義：${fc.now}</div><div style="font-size:13px; color:var(--text-muted); margin-top:4px;">例句：${fc.ex}</div>`;
+    }
+    window.flipFlashcard = () => { fcFlipped = !fcFlipped; renderFlashcard(); };
+    window.markFlash = kind => { if (kind==='got') fcGot++; else fcRev++; fcFlipped = false; fcIdx = (fcIdx+1)%FLASHCARDS.length; renderFlashcard(); };
+    renderFlashcard();
+
+    // 5C: Quick-Sort 「所」 & 「安」 (8 items)
+    const SORT_ITEMS = [
+      { s:'問女何「所」思', opts:['補湊音節','所……的東西/地方'], ans:0, exp:'疑問句「何所……」補湊音節。' },
+      { s:'以「所」愛良弓贈之', opts:['補湊音節','所……的東西/地方'], ans:1, exp:'指代「所喜愛的東西（良弓）」。' },
+      { s:'是吾劍之「所」從墜', opts:['補湊音節','所……的東西/地方'], ans:1, exp:'指代「劍掉下去的地方」。' },
+      { s:'白雪紛紛何「所」似？', opts:['補湊音節','所……的東西/地方'], ans:0, exp:'疑問句「何所似」補湊音節。' },
+      { s:'「安」能辨我是雄雌？', opts:['疑問「怎麼」','安穩／安定'], ans:0, exp:'反問句「怎麼能辨別」。' },
+      { s:'爾「安」敢輕吾射？', opts:['疑問「怎麼」','安穩／安定'], ans:0, exp:'「你怎麼敢輕視我的射箭」。' },
+      { s:'國家「安」寧', opts:['疑問「怎麼」','安穩／安定'], ans:1, exp:'形容詞「安定」。' },
+      { s:'「安」居樂業', opts:['疑問「怎麼」','安穩／安定'], ans:1, exp:'形容詞「安穩」。' }
+    ];
+    document.getElementById('ccSortArea').innerHTML = SORT_ITEMS.map((it, i) => `<div class="seq-row" style="flex-direction:column; align-items:flex-start;">
+      <div style="font-weight:700; font-size:15px;">#${i+1} ${it.s}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="checkSort(${i},0)">${it.opts[0]}</button>
+        <button type="button" class="btn btn-sm" onclick="checkSort(${i},1)">${it.opts[1]}</button>
+      </div>
+      <div id="sortFb_${i}" style="font-size:12.5px; font-weight:700; display:none;"></div>
+    </div>`).join('');
+    window.checkSort = (i, pick) => {
+      const it = SORT_ITEMS[i], ok = pick === it.ans, el = document.getElementById('sortFb_' + i);
+      el.style.display = 'block'; el.style.color = ok ? 'var(--emerald)' : 'var(--danger)';
+      el.textContent = (ok ? '✅ 正確！' : '❌ 再諗諗！') + it.exp;
+    };
 
     /* ============================================================
        SCOPE CHECKLIST (9 SUBJECTS)
@@ -1814,25 +2273,19 @@
       const q = (document.getElementById('scopeSearch').value || '').toLowerCase();
       let tot = 0, ck = 0;
       SCOPE_DATA.forEach(s => s.items.forEach((_, i) => { tot++; if (state.scopeDone[`${s.id}_${i}`]) ck++; }));
-      const pct = tot ? Math.round((ck / tot) * 100) : 0;
+      const pct = tot ? Math.round((ck/tot)*100) : 0;
       document.getElementById('scopePctText').textContent = `${pct}% (${ck}/${tot})`;
       document.getElementById('scopeProgBar').style.width = `${pct}%`;
       document.getElementById('scopeList').innerHTML = SCOPE_DATA.filter(s => {
         if (q && !s.name.toLowerCase().includes(q) && !s.items.some(i => i.toLowerCase().includes(q))) return false;
-        if (scopeFilter === 'ready' && s.tag !== 'ready') return false;
-        if (scopeFilter === 'need' && s.tag !== 'need') return false;
+        if (scopeFilter==='ready' && s.tag!=='ready') return false;
+        if (scopeFilter==='need' && s.tag!=='need') return false;
         return true;
-      }).map(s => `<div class="scope-item">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <strong style="font-size:15px;">${s.name}</strong><span class="badge ${s.badge}">${s.status}</span>
-        </div>
-        ${s.items.map((it, i) => {
+      }).map(s => `<div class="scope-item"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><strong style="font-size:15px;">${s.name}</strong><span class="badge ${s.badge}">${s.status}</span></div>` +
+        s.items.map((it, i) => {
           const cid = `${s.id}_${i}`, checked = !!state.scopeDone[cid];
-          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:4px 0;cursor:pointer;font-size:13px;">
-            <input type="checkbox" ${checked?'checked':''} onchange="state.scopeDone['${cid}']=this.checked;saveState();renderScope();" style="width:20px;height:20px;flex-shrink:0;" />
-            <span style="${checked?'text-decoration:line-through;opacity:0.6;':''}">${it}</span></label>`;
-        }).join('')}
-      </div>`).join('');
+          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:4px 0;cursor:pointer;font-size:13px;"><input type="checkbox" ${checked?'checked':''} onchange="state.scopeDone['${cid}']=this.checked;saveState();renderScope();" style="width:20px;height:20px;flex-shrink:0;" /><span style="${checked?'text-decoration:line-through;opacity:0.6;':''}">${it}</span></label>`;
+        }).join('') + `</div>`).join('');
     }
     document.getElementById('scopeSearch').addEventListener('input', renderScope);
     document.querySelectorAll('#scopeFilters .pill').forEach(p => p.addEventListener('click', () => {
