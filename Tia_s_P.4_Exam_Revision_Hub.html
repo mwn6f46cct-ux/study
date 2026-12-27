@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tia's P.4 Exam Revision Hub</title>
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EEF6F6;
+      --bg-muted: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --indigo: #4F46E5;
+      --indigo-soft: #E0E7FF;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --coral: #E11D48;
+      --coral-soft: #FFE4E6;
+      --emerald: #059669;
+      --emerald-soft: #D1FAE5;
+      --violet: #7C3AED;
+      --violet-soft: #EDE9FE;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body.dark {
+      --bg: #0F172A;
+      --bg-card: #1E293B;
+      --bg-soft: #1B2E35;
+      --bg-muted: #162032;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --indigo: #818CF8;
+      --indigo-soft: rgba(129, 140, 248, 0.18);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --coral: #FB7185;
+      --coral-soft: rgba(251, 113, 133, 0.16);
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh; overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .top-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .xp-wrap {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;
+    }
+    .xp-bar { width: 58px; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--indigo)); width: 0%; transition: width 0.35s ease; }
+    .pill-stat {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700;
+    }
+    .icon-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); display: grid; place-items: center;
+      cursor: pointer; font-size: 18px; flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Navigation */
+    .desktop-nav {
+      display: none; gap: 6px; align-items: center;
+      background: var(--bg-muted); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .dnav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      cursor: pointer; min-height: 40px;
+    }
+    .dnav-btn.active { background: var(--bg-card); color: var(--teal); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px;
+    }
+    .bnav-btn {
+      flex: 1; border: none; background: transparent; color: var(--text-muted);
+      border-radius: 12px; padding: 8px 4px; min-height: 48px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .bnav-btn.active { background: var(--teal-soft); color: var(--teal); }
+
+    @media (min-width: 920px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .app-main { padding-bottom: 48px !important; }
+    }
+
+    .app-main { max-width: 1120px; margin: 0 auto; padding: 16px 16px 96px; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .section-title { font-size: 18px; font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .section-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      padding: 9px 14px; border-radius: 999px; min-height: 44px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .pill.mode-active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .pill.dur-active { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text);
+      font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-indigo { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .btn-amber { background: var(--amber-soft); border-color: rgba(217,119,6,0.4); color: var(--amber); }
+    .btn-coral { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .btn-danger { background: var(--danger-soft); border-color: rgba(220,38,38,0.4); color: var(--danger); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; min-height: 44px; border-radius: 10px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .b-teal { background: var(--teal-soft); color: var(--teal); }
+    .b-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-coral { background: var(--coral-soft); color: var(--coral); }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+    .b-gray { background: var(--bg-muted); color: var(--text-muted); }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.09), rgba(217,119,6,0.08));
+      border: 1px solid rgba(13,148,136,0.22);
+    }
+    .countdown-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 14px; font-weight: 800; font-size: 14px;
+    }
+    .stat-tile {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-val { font-size: 24px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    /* Sticky Active Session Bar */
+    .session-bar {
+      position: sticky; top: 66px; z-index: 45;
+      background: linear-gradient(135deg, #0F766E, #4338CA);
+      color: #fff; border-radius: 16px; padding: 12px 16px;
+      margin-bottom: 14px; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .session-bar .s-btn {
+      min-height: 44px; padding: 8px 14px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18); color: #fff;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .session-bar .s-btn.end { background: #DC2626; border-color: #FCA5A5; }
+    .session-prog { width: 100%; height: 6px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+    .session-prog > div { height: 100%; background: #FDE047; transition: width 0.3s ease; }
+
+    /* Question Card */
+    .q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+    .q-text { font-size: 17px; line-height: 1.6; font-weight: 700; margin: 0 0 14px; white-space: pre-line; }
+    .svg-box {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 14px; display: flex; justify-content: center; overflow-x: auto;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+
+    .mcq-options { display: grid; gap: 10px; margin-bottom: 14px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 14px 16px; min-height: 52px;
+      border-radius: 14px; border: 2px solid var(--border);
+      background: var(--bg-card); color: var(--text);
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--bg-soft); }
+    .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-key {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--bg-muted);
+      display: grid; place-items: center; font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%; padding: 12px 14px; border-radius: 12px; min-height: 44px;
+      border: 1px solid var(--border); background: var(--bg-muted);
+      color: var(--text); font-family: var(--font); font-size: 15px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    /* Scratchpad */
+    .scratch-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 14px; background: var(--bg-muted); }
+    .scratch-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+    .color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+    .color-dot.active { outline: 2px solid var(--teal); outline-offset: 2px; }
+    #scratchCanvas { display: block; width: 100%; height: 220px; background: #FFFDF8; cursor: crosshair; touch-action: none; }
+
+    .feedback-box {
+      border-radius: 14px; padding: 14px; margin-top: 12px;
+      border: 1px solid var(--border); background: var(--bg-muted);
+      font-size: 14px; line-height: 1.55;
+    }
+    .feedback-box.ok { border-color: var(--emerald); background: var(--emerald-soft); }
+    .feedback-box.err { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback-box.warn { border-color: var(--amber); background: var(--amber-soft); }
+    .hint-item { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 9px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; }
+    .kw-chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px; }
+    .kw-hit { background: var(--emerald-soft); color: var(--emerald); }
+    .kw-miss { background: var(--amber-soft); color: var(--amber); }
+
+    /* Heatmap */
+    .hm-tile { border-radius: 14px; padding: 14px; border: 1px solid var(--border); background: var(--bg-card); display: flex; flex-direction: column; gap: 6px; }
+    .hm-red { border-left: 5px solid var(--danger); background: linear-gradient(90deg, var(--danger-soft), var(--bg-card) 35%); }
+    .hm-amber { border-left: 5px solid var(--amber); background: linear-gradient(90deg, var(--amber-soft), var(--bg-card) 35%); }
+    .hm-green { border-left: 5px solid var(--emerald); background: linear-gradient(90deg, var(--emerald-soft), var(--bg-card) 35%); }
+    .hm-neutral { border-left: 5px solid #94A3B8; }
+
+    /* Number Lab & Prime Sieve */
+    .num-chip {
+      display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px;
+      border-radius: 10px; background: var(--bg-muted); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; margin: 3px;
+    }
+    .num-chip.common { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo); }
+    .num-chip.best { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .sieve-grid {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;
+      max-width: 540px; margin: 12px auto;
+    }
+    .sieve-cell {
+      aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text); font-size: 12px; font-weight: 800;
+      display: grid; place-items: center; cursor: pointer; padding: 0;
+    }
+    .sieve-cell.prime { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .sieve-cell.trap { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .sieve-cell.one { background: var(--bg-muted); color: var(--text-muted); border-style: dashed; }
+    .sieve-cell.selected { outline: 3px solid var(--indigo); outline-offset: 1px; }
+
+    /* Flip Cards, Note Lab, Sequencer, Warhol */
+    .flip-card {
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      background: var(--bg-card); cursor: pointer; min-height: 110px;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .flip-card.flipped { background: var(--bg-soft); border-color: var(--teal); }
+
+    .note-paper {
+      background: #FFFDF7; color: #1E293B; border: 2px dashed #CBD5E1;
+      border-radius: 14px; padding: 18px; font-size: 15px; line-height: 2;
+    }
+    .note-tag { display: inline-block; padding: 2px 8px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; font-weight: 600; }
+    .note-tag.good { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+    .note-tag.bad { background: #FEE2E2; color: #991B1B; border-color: #EF4444; }
+    .seq-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-muted); margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .hl-trans { background: #FEF08A; color: #854D0E; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .warhol-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 400px; margin: 0 auto 14px; }
+    .warhol-panel { aspect-ratio: 1 / 1; border-radius: 14px; border: 3px solid #111827; display: grid; place-items: center; cursor: pointer; padding: 12px; }
+    .warhol-panel.selected { outline: 4px solid var(--teal); outline-offset: 2px; }
+    .warhol-panel svg { width: 82%; height: 82%; }
+
+    .scope-item { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; background: var(--bg-card); }
+    .prog-track { width: 100%; height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-bar { height: 100%; background: linear-gradient(90deg, var(--teal), var(--indigo)); transition: width 0.3s; }
+
+    /* Custom Modals & Toast */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 20px; max-width: 500px; width: 100%; max-height: 86vh; overflow-y: auto;
+      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+    }
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      z-index: 140; background: #0F172A; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; font-weight: 700; display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25); white-space: nowrap;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .confetti-piece {
+      position: fixed; top: -12px; width: 10px; height: 10px; border-radius: 2px;
+      z-index: 150; pointer-events: none; animation: fall 1.8s linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandInitial">T</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="heroAppTitle">Tia's P.4 Exam Revision Hub</div>
+        <div class="brand-sub">Class 4L • ELCHK Lutheran School</div>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <button class="dnav-btn active" data-tab="hub">Hub</button>
+      <button class="dnav-btn" data-tab="practice">Practice</button>
+      <button class="dnav-btn" data-tab="heatmap">Heatmap</button>
+      <button class="dnav-btn" data-tab="labs">Labs</button>
+      <button class="dnav-btn" data-tab="scope">Scope</button>
+    </nav>
+
+    <div class="top-stats">
+      <div class="xp-wrap" title="XP & Level">
+        <span id="levelLabel">Starter</span>
+        <div class="xp-bar"><div id="xpFill" class="xp-fill"></div></div>
+        <span id="xpVal">0 XP</span>
+      </div>
+      <div class="pill-stat" title="Daily Streak">🔥 <span id="streakVal">1</span>d</div>
+      <button class="icon-btn" id="btnBadges" title="Badges" aria-label="Badges">🏆</button>
+      <button class="icon-btn" id="btnTheme" title="Toggle Theme" aria-label="Toggle Light or Dark Mode">🌙</button>
+      <button class="icon-btn" id="btnSettings" title="Settings & Backup" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: HUB -->
+    <section id="view-hub" class="view active">
+      <div class="card hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h1 class="section-title" style="font-size:22px;" id="hubGreeting">Welcome back, Tia! ✨</h1>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <span class="badge b-teal">✅ 4A Ch.6–10 &amp; 4B Ch.12–16, 18 Updated!</span>
+              <span style="font-size:13px; color:var(--text-muted); font-weight:600;">1st Term Exam: 7–12 Jan 2027</span>
+            </div>
+          </div>
+          <div class="countdown-pill" id="examCountdown">⏳ Counting down...</div>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-tile"><div class="stat-val" id="hubXpStat" style="color:var(--teal);">0</div><div class="stat-lbl">Total XP (<span id="hubLevelStat">Starter</span>)</div></div>
+          <div class="stat-tile"><div class="stat-val" id="hubStreakStat" style="color:var(--amber);">1d</div><div class="stat-lbl">Daily Streak</div></div>
+          <div class="stat-tile"><div class="stat-val" id="hubAnsweredStat">0</div><div class="stat-lbl">Questions Answered</div></div>
+          <div class="stat-tile"><div class="stat-val" id="hubMasteryStat" style="color:var(--emerald);">0%</div><div class="stat-lbl">Overall Mastery</div></div>
+        </div>
+      </div>
+
+      <!-- Quick Launch Cards -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card" style="margin:0; border-left:5px solid var(--teal); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <span class="badge b-teal" id="focusBadge">Recommended Starter</span>
+            <h2 class="section-title" style="margin-top:6px; font-size:16px;" id="focusTopicTitle">4A Ch.6 Divisibility</h2>
+            <p class="section-sub" style="margin:0;" id="focusTopicSub">Master divisibility by 2, 3, 5 &amp; 10.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnDrillFocus">Drill →</button>
+        </div>
+        <div class="card" style="margin:0; border-left:5px solid var(--coral); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <span class="badge b-coral">Mistake Vault</span>
+            <h2 class="section-title" style="margin-top:6px; font-size:16px;"><span id="hubVaultCount">0</span> Item(s) to Review</h2>
+            <p class="section-sub" style="margin:0;">Clear missed items to boost your Heatmap!</p>
+          </div>
+          <button class="btn btn-coral btn-sm" onclick="retryAllMissed()">Retry Vault →</button>
+        </div>
+      </div>
+
+      <!-- Timed Session Launcher -->
+      <div class="card">
+        <h2 class="section-title">⏱️ Timed Session Launcher</h2>
+        <p class="section-sub">Default is <strong>Exam Mix (Short-Q Heavy)</strong> — 97 verified questions ready offline.</p>
+
+        <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">1. DURATION</div>
+        <div class="pill-row" id="durPills">
+          <button class="pill dur-active" data-mins="10">10 min</button>
+          <button class="pill" data-mins="20">20 min</button>
+          <button class="pill" data-mins="30">30 min</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">2. MODE</div>
+        <div class="pill-row" id="mixPills">
+          <button class="pill mode-active" data-mix="exam_mix">Exam Mix (Short-Q Heavy)</button>
+          <button class="pill" data-mix="short_only">Short Q Only</button>
+          <button class="pill" data-mix="balanced">Balanced</button>
+          <button class="pill" data-mix="mcq_warmup">MCQ Warm-Up</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">3. SUBJECT</div>
+        <div class="pill-row" id="hubSubjPills">
+          <button class="pill active" data-subj="all">All Ready (97)</button>
+          <button class="pill" data-subj="math">數學 Maths (49)</button>
+          <button class="pill" data-subj="chinese">中文 Chinese (16)</button>
+          <button class="pill" data-subj="english">英文 English (14)</button>
+          <button class="pill" data-subj="music">音樂 Music (10)</button>
+          <button class="pill" data-subj="va">視藝 VA (8)</button>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:8px; padding-top:12px; border-top:1px solid var(--border);">
+          <div style="font-size:13px; font-weight:700; color:var(--text-muted);" id="launchPreview">Plan: 1 MCQ + 4 Short Q (10 min)</div>
+          <button class="btn btn-primary" id="btnStartSession" style="min-width:190px; font-size:15px;">Start Session 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE -->
+    <section id="view-practice" class="view">
+      <div id="sessionBar" class="session-bar" style="display:none;">
+        <div>
+          <div style="font-size:13px; font-weight:800;" id="sessionTitle">Exam Mix</div>
+          <div style="font-size:12px; opacity:0.92;" id="sessionProgressText">Question 1 / 5</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" id="sessionComboPill" style="background:rgba(254,240,138,0.22); color:#FEF08A; font-size:12px; display:none;">⚡ 0x</span>
+          <span style="font-size:18px; font-weight:800; font-variant-numeric:tabular-nums;" id="sessionTimer">10:00</span>
+          <button type="button" class="s-btn" id="btnPauseSession">Pause</button>
+          <button type="button" class="s-btn end" id="btnEndSession">End</button>
+        </div>
+        <div class="session-prog"><div id="sessionProgFill" style="width:0%;"></div></div>
+      </div>
+
+      <div class="card" id="freeFilterCard">
+        <div class="grid-3">
+          <div>
+            <label style="font-size:11px; font-weight:800; color:var(--text-muted);">SUBJECT</label>
+            <select id="pfSubject">
+              <option value="all">All Ready Subjects (97)</option>
+              <option value="math">數學 Maths (49)</option>
+              <option value="chinese">中文 Chinese (16)</option>
+              <option value="english">英文 English (14)</option>
+              <option value="music">音樂 Music (10)</option>
+              <option value="va">視藝 Visual Arts (8)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:800; color:var(--text-muted);">MIX</label>
+            <select id="pfMix">
+              <option value="exam_mix">Exam Mix (Short-Q Heavy)</option>
+              <option value="short_only">Short Q Only</option>
+              <option value="balanced">Balanced</option>
+              <option value="mcq_warmup">MCQ Warm-Up</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:800; color:var(--text-muted);">STATUS</label>
+            <select id="pfStatus">
+              <option value="all">All Questions</option>
+              <option value="unseen">Unseen Only</option>
+              <option value="missed">Missed / Needs Review Only</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:700; margin-top:8px;" id="poolInfo">Showing 97 questions</div>
+      </div>
+
+      <div id="practiceArea" class="card"></div>
+    </section>
+
+    <!-- TAB 3: HEATMAP & MISTAKE VAULT -->
+    <section id="view-heatmap" class="view">
+      <div class="card">
+        <h2 class="section-title">Mastery Heatmap</h2>
+        <p class="section-sub" id="heatmapPrompt">Red (&lt;60%) • Yellow (60–84%) • Green (≥85%) • Gray (Unattempted)</p>
+        <div id="heatmapContainer"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">Mistake Vault</h2>
+            <p class="section-sub" style="margin:0;">Every missed or "Needs Review" item is logged automatically.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="vaultSubjFilter" style="width:auto; min-width:140px;">
+              <option value="all">All Subjects</option>
+              <option value="math">數學 Maths</option>
+              <option value="chinese">中文 Chinese</option>
+              <option value="english">英文 English</option>
+              <option value="music">音樂 Music</option>
+              <option value="va">視藝 VA</option>
+            </select>
+            <button class="btn btn-coral btn-sm" id="btnRetryAllMissed">Retry Weak Items</button>
+          </div>
+        </div>
+        <div id="vaultList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LABS (5 INTERACTIVE MINI-LABS) -->
+    <section id="view-labs" class="view">
+      <div class="pill-row" id="labTabs">
+        <button class="pill active" data-lab="number">1. Number Lab</button>
+        <button class="pill" data-lab="quad">2. Quad &amp; Shape Studio</button>
+        <button class="pill" data-lab="music">3. Music Sound Lab</button>
+        <button class="pill" data-lab="chi">4. 便條 &amp; 步移法</button>
+        <button class="pill" data-lab="warhol">5. Warhol Pop Art</button>
+      </div>
+
+      <!-- Lab 1: Number Lab (3 sub-tabs) -->
+      <div id="lab-number" class="lab-panel card">
+        <h2 class="section-title">🧮 Number Lab (Ch.6, 12–16)</h2>
+        <div class="pill-row" id="numLabSubtabs">
+          <button class="pill active" data-nsub="div">Divisibility Tester (2,3,5,10)</button>
+          <button class="pill" data-nsub="sieve">1–100 Prime Sieve</button>
+          <button class="pill" data-nsub="hcf">H.C.F. &amp; L.C.M. Factor Lab</button>
+        </div>
+
+        <!-- Sub-tab A: Divisibility Tester -->
+        <div id="nsub-div">
+          <p class="section-sub">Type any whole number to see an instant rule breakdown using <strong>last digit</strong> and <strong>digit sum</strong>.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:end;">
+            <div style="flex:1; min-width:180px;">
+              <label style="font-size:12px; font-weight:700;">Integer</label>
+              <input type="number" id="divInput" value="450" />
+            </div>
+            <button class="btn btn-primary" id="btnTestDiv">Check Rules</button>
+          </div>
+          <div id="divOutput"></div>
+        </div>
+
+        <!-- Sub-tab B: 1–100 Prime Sieve -->
+        <div id="nsub-sieve" style="display:none;">
+          <p class="section-sub">Tap any cell to see its factor pairs! Watch out for trap composites: <strong>51, 57, 87, 91, 93</strong>.</p>
+          <div class="pill-row">
+            <button class="btn btn-primary btn-sm" id="btnSievePrimes">Highlight 25 Primes</button>
+            <button class="btn btn-coral btn-sm" id="btnSieveTraps">Show Trap Composites</button>
+            <button class="btn btn-sm" id="btnSieveClear">Clear</button>
+          </div>
+          <div class="sieve-grid" id="sieveGrid"></div>
+          <div id="sieveInfo" class="feedback-box">Tap any number from 1 to 100 to inspect its factors.</div>
+        </div>
+
+        <!-- Sub-tab C: H.C.F. & L.C.M. Factor Lab -->
+        <div id="nsub-hcf" style="display:none;">
+          <p class="section-sub">Enter two numbers (2–99) to display all factors, common factors, H.C.F., L.C.M., and coprime check.</p>
+          <div class="pill-row" id="factorPresets">
+            <button class="pill active" data-a="12" data-b="25">(12, 25)</button>
+            <button class="pill" data-a="16" data-b="24">(16, 24)</button>
+            <button class="pill" data-a="20" data-b="28">(20, 28)</button>
+            <button class="pill" data-a="12" data-b="36">(12, 36)</button>
+            <button class="pill" data-a="18" data-b="24">(18, 24)</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:14px; align-items:end;">
+            <div><label style="font-size:12px; font-weight:700;">Number A</label><input type="number" id="facA" min="2" max="99" value="12" /></div>
+            <div><label style="font-size:12px; font-weight:700;">Number B</label><input type="number" id="facB" min="2" max="99" value="25" /></div>
+            <button class="btn btn-primary" id="btnRunFactor">Calculate</button>
+          </div>
+          <div id="factorOutput"></div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Quadrilateral & Shape Studio -->
+      <div id="lab-quad" class="lab-panel card" style="display:none;">
+        <h2 class="section-title">📐 Quadrilateral &amp; Shape Studio (Ch.7–10)</h2>
+        <p class="section-sub">Tap a quadrilateral to inspect its exact properties, or try the interactive <strong>Forming Shapes</strong> switcher below.</p>
+        <div class="pill-row" id="quadButtons">
+          <button class="pill active" data-q="para">Parallelogram</button>
+          <button class="pill" data-q="rect">Rectangle</button>
+          <button class="pill" data-q="rho">Rhombus</button>
+          <button class="pill" data-q="sq">Square</button>
+        </div>
+        <div id="quadInfo" class="grid-2" style="margin-bottom:16px;"></div>
+
+        <h3 class="section-title" style="font-size:16px; margin-top:12px;">🧩 Forming Shapes Switcher (4A Ch.10)</h3>
+        <div class="pill-row" id="formButtons">
+          <button class="pill active" data-f="rect">2 Right △ → Rectangle</button>
+          <button class="pill" data-f="para">2 Right △ → Parallelogram</button>
+          <button class="pill" data-f="iso">2 Right △ → Isosceles △</button>
+          <button class="pill" data-f="rho">2 Equilateral △ → Rhombus</button>
+        </div>
+        <div class="svg-box" id="formSvgBox"></div>
+        <div class="feedback-box" id="formExplain" style="margin-top:0;"></div>
+      </div>
+
+      <!-- Lab 3: Music Sound Lab -->
+      <div id="lab-music" class="lab-panel card" style="display:none;">
+        <h2 class="section-title">🎵 Music Sound Lab (Web Audio API)</h2>
+        <p class="section-sub">Works offline straight from your browser — gentle chimes for iPad Safari.</p>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card" style="margin:0; background:var(--bg-muted);">
+            <h4 style="margin:0 0 8px;">Major vs Minor (P.3)</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btnPlayMajor">▶ Major Chord (Bright)</button>
+              <button class="btn btn-amber btn-sm" id="btnPlayMinor">▶ Minor Chord (Gentle)</button>
+            </div>
+          </div>
+          <div class="card" style="margin:0; background:var(--bg-muted);">
+            <h4 style="margin:0 0 8px;">Slur/Legato vs Staccato (P.9, 33)</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-indigo btn-sm" id="btnPlayLegato">▶ Legato / Slur (Smooth)</button>
+              <button class="btn btn-coral btn-sm" id="btnPlayStaccato">▶ Staccato (Short)</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" id="musicFlipGrid"></div>
+      </div>
+
+      <!-- Lab 4: Chinese 便條 & 步移法 Studio -->
+      <div id="lab-chi" class="lab-panel card" style="display:none;">
+        <h2 class="section-title">📝 Chinese 便條 &amp; 步移法 Studio</h2>
+        <div class="pill-row" id="chiLabSubtabs">
+          <button class="pill active" data-sub="note">便條 Format Detective</button>
+          <button class="pill" data-sub="walk">步移法 Sequencer</button>
+        </div>
+        <div id="chi-sub-note">
+          <p class="section-sub">點按便條每一部分，檢查「上款、正文、署名、日期」，並找出多餘的正式書信祝頌語！</p>
+          <div class="note-paper" id="notePaper"></div>
+          <div id="noteCheckSummary" class="feedback-box" style="margin-top:12px;">點按便條內的文字進行檢查。</div>
+          <button class="btn btn-sm" id="btnResetNoteLab" style="margin-top:10px;">Reset Detective</button>
+        </div>
+        <div id="chi-sub-walk" style="display:none;">
+          <p class="section-sub">用 ↑ / ↓ 按鈕排好「校門口 → 小花園 → 操場 → 圖書館」的觀察次序。</p>
+          <div id="walkList"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-primary" id="btnCheckWalk">Check Order</button>
+            <button class="btn" id="btnHighlightTrans">Highlight Transition Words</button>
+            <button class="btn" id="btnShuffleWalk">Shuffle</button>
+          </div>
+          <div id="walkFeedback" class="feedback-box" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Lab 5: Warhol Pop Art Studio -->
+      <div id="lab-warhol" class="lab-panel card" style="display:none;">
+        <h2 class="section-title">🎨 Warhol Pop Art Studio (VA)</h2>
+        <p class="section-sub">Tap a panel in the 2×2 screen-print grid, pick a motif, and apply bold Pop Art colour palettes.</p>
+        <div class="pill-row" id="warholMotifs">
+          <button class="pill active" data-motif="soup">🥫 Soup Can</button>
+          <button class="pill" data-motif="star">⭐ Star</button>
+          <button class="pill" data-motif="ball">🏀 Basketball</button>
+          <button class="pill" data-motif="cupcake">🧁 Cupcake</button>
+        </div>
+        <div class="warhol-grid" id="warholGrid"></div>
+        <div class="pill-row" style="justify-content:center;" id="warholPalettes"></div>
+        <div style="text-align:center;">
+          <button class="btn btn-coral btn-sm" id="btnRandomPop">🎲 Randomize Pop!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SCOPE -->
+    <section id="view-scope" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">📋 ELCHK Lutheran School P.4 Exam Scope</h2>
+            <p class="section-sub" style="margin:0;">1st Term Exam Week: <strong>7–12 Jan 2027</strong> (7 Subjects)</p>
+          </div>
+          <input type="text" id="scopeSearch" placeholder="Search subject or chapter..." style="max-width:240px;" />
+        </div>
+
+        <div class="pill-row" id="scopeFilters">
+          <button class="pill active" data-sf="all">All</button>
+          <button class="pill" data-sf="ready">Ready to Practice</button>
+          <button class="pill" data-sf="need">Need Notes/WS</button>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span>Checklist Progress</span><span id="scopePctText">0%</span>
+          </div>
+          <div class="prog-track"><div id="scopeProgBar" class="prog-bar" style="width:0%;"></div></div>
+        </div>
+
+        <div class="feedback-box warn" style="margin-top:0; margin-bottom:14px;">
+          <strong>Remark:</strong> All written assessment subjects will test students' existing knowledge.
+        </div>
+
+        <div id="scopeList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav (Mobile / Portrait) -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="bnav-btn active" data-tab="hub"><span style="font-size:20px;">🏠</span><span>Hub</span></button>
+    <button class="bnav-btn" data-tab="practice"><span style="font-size:20px;">✍️</span><span>Practice</span></button>
+    <button class="bnav-btn" data-tab="heatmap"><span style="font-size:20px;">📊</span><span>Heatmap</span></button>
+    <button class="bnav-btn" data-tab="labs"><span style="font-size:20px;">🧪</span><span>Labs</span></button>
+    <button class="bnav-btn" data-tab="scope"><span style="font-size:20px;">📋</span><span>Scope</span></button>
+  </nav>
+
+  <!-- Custom Confirm Modal (ZERO window.confirm) -->
+  <div id="modalConfirm" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="confirmTitle" style="margin:0 0 8px; font-size:18px;">Are you sure?</h3>
+      <p id="confirmBody" style="margin:0 0 18px; font-size:14px; color:var(--text-muted); line-height:1.55;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-coral" id="btnConfirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges Modal -->
+  <div id="modalBadges" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">🏆 Achievement Badges</h3>
+        <button class="icon-btn" onclick="closeModal('modalBadges')" aria-label="Close">✕</button>
+      </div>
+      <div id="badgesGrid" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modalSettings" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">⚙️ Settings &amp; Backup</h3>
+        <button class="icon-btn" onclick="closeModal('modalSettings')" aria-label="Close">✕</button>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:12px; font-weight:800; color:var(--text-muted);">STUDENT DISPLAY NAME</label>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input type="text" id="inputDisplayName" placeholder="Tia" />
+          <button class="btn btn-primary" id="btnSaveName">Save</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <button class="btn" id="btnModalTheme">Toggle Light / Dark</button>
+        <button class="btn" id="btnToggleSound">Sound FX: ON</button>
+      </div>
+      <div style="display:grid; gap:10px;">
+        <button class="btn btn-primary" id="btnExportJson">Export Backup (JSON)</button>
+        <label class="btn" style="cursor:pointer;">
+          Import Backup (JSON)
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger" id="btnResetProgress">Reset All Progress</button>
+      </div>
+      <div id="settingsMsg" class="feedback-box" style="display:none; margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tia_p4_hub_v1';
+
+    /* ============================================================
+       INLINE SVGs FOR SHAPES, DISSECTION, FORMING & BAR CHARTS
+    ============================================================ */
+    const SVGS = {
+      rhoTick: `<svg width="240" height="145" viewBox="0 0 240 145">
+        <polygon points="80,22 200,22 160,122 40,122" fill="#CCFBF1" stroke="#0D9488" stroke-width="3"/>
+        <line x1="140" y1="15" x2="140" y2="29" stroke="#0F766E" stroke-width="3"/>
+        <line x1="100" y1="115" x2="100" y2="129" stroke="#0F766E" stroke-width="3"/>
+        <line x1="53" y1="69" x2="67" y2="75" stroke="#0F766E" stroke-width="3"/>
+        <line x1="173" y1="69" x2="187" y2="75" stroke="#0F766E" stroke-width="3"/>
+      </svg>`,
+      rho60: `<svg width="250" height="150" viewBox="0 0 250 150">
+        <polygon points="85,25 195,25 155,125 45,125" fill="#E0E7FF" stroke="#4F46E5" stroke-width="3"/>
+        <text x="140" y="18" font-size="12" font-weight="800" fill="#4338CA" text-anchor="middle">5 cm</text>
+        <text x="100" y="142" font-size="12" font-weight="800" fill="#4338CA" text-anchor="middle">5 cm</text>
+        <text x="38" y="80" font-size="12" font-weight="800" fill="#4338CA">5 cm</text>
+        <text x="182" y="80" font-size="12" font-weight="800" fill="#4338CA">5 cm</text>
+        <text x="64" y="116" font-size="11" font-weight="800" fill="#E11D48">60°</text>
+        <text x="160" y="42" font-size="11" font-weight="800" fill="#E11D48">60°</text>
+        <text x="90" y="42" font-size="11" font-weight="800" fill="#0F766E">120°</text>
+        <text x="132" y="116" font-size="11" font-weight="800" fill="#0F766E">120°</text>
+      </svg>`,
+      lCut: `<svg width="240" height="150" viewBox="0 0 240 150">
+        <path d="M55,20 L125,20 L125,80 L195,80 L195,130 L55,130 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+        <line x1="55" y1="80" x2="125" y2="80" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </svg>`,
+      rectDiag: `<svg width="240" height="135" viewBox="0 0 240 135">
+        <rect x="40" y="20" width="160" height="92" fill="#E0E7FF" stroke="#4F46E5" stroke-width="3"/>
+        <line x1="40" y1="20" x2="200" y2="112" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </svg>`,
+      hexCut: `<svg width="240" height="145" viewBox="0 0 240 145">
+        <polygon points="80,22 160,22 200,72 160,122 80,122 40,72" fill="#D1FAE5" stroke="#059669" stroke-width="3"/>
+        <line x1="40" y1="72" x2="200" y2="72" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </svg>`,
+      twoEq: `<svg width="250" height="140" viewBox="0 0 250 140">
+        <polygon points="55,115 115,25 175,115" fill="#CCFBF1" stroke="#0D9488" stroke-width="3"/>
+        <polygon points="115,25 235,25 175,115" fill="#E0E7FF" stroke="#4F46E5" stroke-width="3"/>
+      </svg>`,
+      twoRightRect: `<svg width="240" height="140" viewBox="0 0 240 140">
+        <polygon points="55,28 185,28 55,112" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="185,28 185,112 55,112" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/>
+        <line x1="55" y1="112" x2="185" y2="28" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="115" y="130" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">Joined along hypotenuse</text>
+      </svg>`,
+      chartBooks: `<svg width="420" height="240" viewBox="0 0 420 240">
+        <text x="220" y="20" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">Books Borrowed by P.4 Classes</text>
+        <g stroke="#E2E8F0" stroke-width="1">
+          <line x1="55" y1="200" x2="395" y2="200" stroke="#0F172A" stroke-width="1.5"/>
+          <line x1="55" y1="190" x2="395" y2="190"/><line x1="55" y1="180" x2="395" y2="180"/><line x1="55" y1="170" x2="395" y2="170"/><line x1="55" y1="160" x2="395" y2="160"/>
+          <line x1="55" y1="150" x2="395" y2="150" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="140" x2="395" y2="140"/><line x1="55" y1="130" x2="395" y2="130"/><line x1="55" y1="120" x2="395" y2="120"/><line x1="55" y1="110" x2="395" y2="110"/>
+          <line x1="55" y1="100" x2="395" y2="100" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="90" x2="395" y2="90"/><line x1="55" y1="80" x2="395" y2="80"/><line x1="55" y1="70" x2="395" y2="70"/><line x1="55" y1="60" x2="395" y2="60"/>
+          <line x1="55" y1="50" x2="395" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="40" x2="395" y2="40"/>
+        </g>
+        <line x1="55" y1="40" x2="55" y2="200" stroke="#0F172A" stroke-width="1.5"/>
+        <text x="48" y="204" font-size="11" font-weight="700" text-anchor="end">0</text>
+        <text x="48" y="154" font-size="11" font-weight="700" text-anchor="end">50</text>
+        <text x="48" y="104" font-size="11" font-weight="700" text-anchor="end">100</text>
+        <text x="48" y="54" font-size="11" font-weight="700" text-anchor="end">150</text>
+        <rect x="80" y="80" width="38" height="120" rx="4" fill="#0D9488"/>
+        <rect x="145" y="110" width="38" height="90" rx="4" fill="#4F46E5"/>
+        <rect x="210" y="50" width="38" height="150" rx="4" fill="#D97706"/>
+        <rect x="275" y="120" width="38" height="80" rx="4" fill="#E11D48"/>
+        <rect x="340" y="90" width="38" height="110" rx="4" fill="#059669"/>
+        <text x="99" y="218" font-size="12" font-weight="700" text-anchor="middle">4A</text>
+        <text x="164" y="218" font-size="12" font-weight="700" text-anchor="middle">4B</text>
+        <text x="229" y="218" font-size="12" font-weight="700" text-anchor="middle">4C</text>
+        <text x="294" y="218" font-size="12" font-weight="700" text-anchor="middle">4D</text>
+        <text x="359" y="218" font-size="12" font-weight="700" text-anchor="middle">4E</text>
+      </svg>`,
+      chartTickets: `<svg width="420" height="240" viewBox="0 0 420 240">
+        <text x="220" y="20" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">School Fair Tickets Sold</text>
+        <g stroke="#E2E8F0" stroke-width="1">
+          <line x1="55" y1="200" x2="395" y2="200" stroke="#0F172A" stroke-width="1.5"/>
+          <line x1="55" y1="192.4" x2="395" y2="192.4"/><line x1="55" y1="184.8" x2="395" y2="184.8"/><line x1="55" y1="177.1" x2="395" y2="177.1"/><line x1="55" y1="169.5" x2="395" y2="169.5"/>
+          <line x1="55" y1="161.9" x2="395" y2="161.9" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="154.3" x2="395" y2="154.3"/><line x1="55" y1="146.7" x2="395" y2="146.7"/><line x1="55" y1="139.0" x2="395" y2="139.0"/><line x1="55" y1="131.4" x2="395" y2="131.4"/>
+          <line x1="55" y1="123.8" x2="395" y2="123.8" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="116.2" x2="395" y2="116.2"/><line x1="55" y1="108.6" x2="395" y2="108.6"/><line x1="55" y1="101.0" x2="395" y2="101.0"/><line x1="55" y1="93.3" x2="395" y2="93.3"/>
+          <line x1="55" y1="85.7" x2="395" y2="85.7" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="78.1" x2="395" y2="78.1"/><line x1="55" y1="70.5" x2="395" y2="70.5"/><line x1="55" y1="62.9" x2="395" y2="62.9"/><line x1="55" y1="55.2" x2="395" y2="55.2"/>
+          <line x1="55" y1="47.6" x2="395" y2="47.6" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="55" y1="40" x2="395" y2="40"/>
+        </g>
+        <line x1="55" y1="40" x2="55" y2="200" stroke="#0F172A" stroke-width="1.5"/>
+        <text x="48" y="204" font-size="11" font-weight="700" text-anchor="end">0</text>
+        <text x="48" y="166" font-size="11" font-weight="700" text-anchor="end">100</text>
+        <text x="48" y="128" font-size="11" font-weight="700" text-anchor="end">200</text>
+        <text x="48" y="90" font-size="11" font-weight="700" text-anchor="end">300</text>
+        <text x="48" y="52" font-size="11" font-weight="700" text-anchor="end">400</text>
+        <rect x="80" y="108.6" width="38" height="91.4" rx="4" fill="#4F46E5"/>
+        <rect x="145" y="131.4" width="38" height="68.6" rx="4" fill="#E11D48"/>
+        <rect x="210" y="78.1" width="38" height="121.9" rx="4" fill="#0D9488"/>
+        <rect x="275" y="101.0" width="38" height="99.0" rx="4" fill="#D97706"/>
+        <rect x="340" y="47.6" width="38" height="152.4" rx="4" fill="#059669"/>
+        <text x="99" y="218" font-size="12" font-weight="700" text-anchor="middle">Mon</text>
+        <text x="164" y="218" font-size="12" font-weight="700" text-anchor="middle">Tue</text>
+        <text x="229" y="218" font-size="12" font-weight="700" text-anchor="middle">Wed</text>
+        <text x="294" y="218" font-size="12" font-weight="700" text-anchor="middle">Thu</text>
+        <text x="359" y="218" font-size="12" font-weight="700" text-anchor="middle">Fri</text>
+      </svg>`
+    };
+
+    /* ============================================================
+       97 VERIFIED QUESTIONS (49 Math + 16 Chi + 14 Eng + 10 Mus + 8 VA)
+    ============================================================ */
+    const QUESTIONS = [
+      // === 4A Ch.6 Divisibility (6 Qs) ===
+      { id:'m_div_1', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'mcq',
+        q:'Which of the following numbers is divisible by BOTH 2 and 3?',
+        options:['507','318','745','235'], ans:1,
+        exp:'318 is even (divisible by 2) and digit sum 3+1+8=12 (divisible by 3).' },
+      { id:'m_div_2', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'mcq',
+        q:'Which number below is divisible by 2, 3, 5, and 10 all at the same time?',
+        options:['318','612','450','891'], ans:2,
+        exp:'Ends in 0 (divisible by 2, 5, 10) and digit sum 4+5+0=9 (divisible by 3).' },
+      { id:'m_div_3', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'short',
+        q:'4★2 is a 3-digit number divisible by 3. List all possible values of ★ (separate with commas).',
+        answer:['0,3,6,9'], listAnswer:true,
+        hints:['Sum the digits: 4 + ★ + 2.','6 + ★ must be divisible by 3.','Try ★ from 0 to 9: 0, 3, 6, 9.'],
+        exp:'Digit sum 6 + ★ is divisible by 3 when ★ = 0, 3, 6, or 9.' },
+      { id:'m_div_4', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'short',
+        q:'73★ is a 3-digit number divisible by BOTH 2 and 3. List all possible values of ★ (separate with commas).',
+        answer:['2,8'], listAnswer:true,
+        hints:['Even digits are 0, 2, 4, 6, 8.','Digit sum is 10 + ★.','Check which even digits make 10 + ★ divisible by 3.'],
+        exp:'Even digits giving digit sum divisible by 3: 2 (sum 12) and 8 (sum 18).' },
+      { id:'m_div_5', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'short',
+        q:'52★ is a 3-digit number divisible by BOTH 3 and 5. Find the value of ★.',
+        answer:['5'],
+        hints:['Divisible by 5 means ★ is 0 or 5.','For 0: 5+2+0 = 7 (not divisible by 3).','For 5: 5+2+5 = 12 (yes!).'],
+        exp:'Ends in 0 or 5; only 5 gives a digit sum (12) divisible by 3.' },
+      { id:'m_div_6', subject:'math', topic:'m_ch6', topicName:'4A Ch.6 Divisibility', type:'short',
+        q:'How many whole numbers from 1 to 50 (inclusive) are divisible by BOTH 2 and 5?',
+        answer:['5'],
+        hints:['Divisible by both 2 and 5 means divisible by 10.','List them: 10, 20, 30, 40, 50.','Count how many!'],
+        exp:'10, 20, 30, 40, 50 — 5 numbers.' },
+
+      // === 4A Ch.7 Rhombuses (3 Qs) ===
+      { id:'m_rho_1', subject:'math', topic:'m_ch7', topicName:'4A Ch.7 Rhombuses', type:'mcq', svg:SVGS.rhoTick,
+        q:'Which statement is TRUE for ALL rhombuses?',
+        options:['All 4 sides are equal in length.','All 4 angles are right angles.','Only 1 pair of opposite sides is parallel.','Adjacent sides have different lengths.'], ans:0,
+        exp:'Every rhombus has 4 equal sides and 2 pairs of parallel opposite sides.' },
+      { id:'m_rho_2', subject:'math', topic:'m_ch7', topicName:'4A Ch.7 Rhombuses', type:'mcq', svg:SVGS.rho60,
+        q:'Look at the quadrilateral shown (4 equal sides, opposite angles 60° and 120°, NO right angles). What is the best name for it?',
+        options:['Square','Rectangle','Trapezium','Rhombus'], ans:3,
+        exp:'4 equal sides without right angles is a Rhombus.' },
+      { id:'m_rho_3', subject:'math', topic:'m_ch7', topicName:'4A Ch.7 Rhombuses', type:'short',
+        q:'A rhombus has one side of length 7 cm. What is the total length of all 4 sides (in cm)?',
+        answer:['28','28 cm'],
+        hints:['A rhombus has 4 equal sides.','Multiply 7 by 4.','7 × 4 = 28.'],
+        exp:'All 4 sides of a rhombus are equal: 7 × 4 = 28 cm.' },
+
+      // === 4A Ch.8 Relations among Quadrilaterals (4 Qs) ===
+      { id:'m_quad_1', subject:'math', topic:'m_ch8', topicName:'4A Ch.8 Relations among Quadrilaterals', type:'mcq',
+        q:'Which of the following statements is TRUE?',
+        options:['All rhombuses are squares.','All squares are rectangles.','All parallelograms are rectangles.','All rectangles are squares.'], ans:1,
+        exp:'A square has 4 right angles (rectangle), 4 equal sides (rhombus), and 2 pairs of parallel sides (parallelogram).' },
+      { id:'m_quad_2', subject:'math', topic:'m_ch8', topicName:'4A Ch.8 Relations among Quadrilaterals', type:'mcq',
+        q:'A quadrilateral has 4 right angles AND 4 equal sides. Which of these names does NOT describe it?',
+        options:['Square','Rectangle','Trapezium','Rhombus'], ans:2,
+        exp:'A square IS a rectangle, rhombus, and parallelogram — NOT a trapezium (only 1 pair of parallel sides).' },
+      { id:'m_quad_3', subject:'math', topic:'m_ch8', topicName:'4A Ch.8 Relations among Quadrilaterals', type:'short',
+        q:'True or False: Every rectangle is a parallelogram. Type True or False.',
+        answer:['true','yes','t'],
+        hints:['How many pairs of parallel sides does a parallelogram have?','Does a rectangle have 2 pairs of parallel opposite sides?','Yes → True.'],
+        exp:'True — rectangles have 2 pairs of parallel opposite sides.' },
+      { id:'m_quad_4', subject:'math', topic:'m_ch8', topicName:'4A Ch.8 Relations among Quadrilaterals', type:'short',
+        q:'Explain in one sentence why a rhombus is NOT always a square.',
+        keywordGroups:[['right angle','90','equal angle','not all']],
+        hints:['Both have 4 equal sides.','What is different about their angles?','A square MUST have 4 right angles (90°).'],
+        exp:'A rhombus does not always have 4 right angles (its angles do not have to be 90°), whereas a square must have 4 right angles.' },
+
+      // === 4A Ch.9 Dissecting Shapes (3 Qs) ===
+      { id:'m_dis_1', subject:'math', topic:'m_ch9', topicName:'4A Ch.9 Dissecting Shapes', type:'mcq', svg:SVGS.lCut,
+        q:'The L-shape is dissected along the dashed line. What two shapes are formed?',
+        options:['Two triangles','Two rectangles','A rhombus and a triangle','A pentagon and a square'], ans:1,
+        exp:'The horizontal cut splits the L-shape into a top rectangle and a bottom rectangle.' },
+      { id:'m_dis_2', subject:'math', topic:'m_ch9', topicName:'4A Ch.9 Dissecting Shapes', type:'mcq', svg:SVGS.rectDiag,
+        q:'Cutting a rectangle straight from one corner to the opposite corner forms two identical ______.',
+        options:['rhombuses','squares','trapeziums','right-angled triangles'], ans:3,
+        exp:'Each half keeps one 90° corner of the rectangle, forming two identical right-angled triangles.' },
+      { id:'m_dis_3', subject:'math', topic:'m_ch9', topicName:'4A Ch.9 Dissecting Shapes', type:'short', svg:SVGS.hexCut,
+        q:'Dissecting this regular hexagon straight along the dashed line through the middle creates two identical shapes. Name that 4-sided shape (singular).',
+        answer:['trapezium','trapezoid'],
+        hints:['Count the sides of the top half: 4 sides.','It has 1 pair of parallel sides (top edge & dashed cut).','It is a trapezium.'],
+        exp:'Each half has 1 pair of parallel sides and 2 slanted sides — a trapezium.' },
+
+      // === 4A Ch.10 Forming Shapes (2 Qs) ===
+      { id:'m_frm_1', subject:'math', topic:'m_ch10', topicName:'4A Ch.10 Forming Shapes', type:'mcq', svg:SVGS.twoEq,
+        q:'Joining two identical equilateral triangles along one side forms a ______.',
+        options:['rhombus','rectangle','square','pentagon'], ans:0,
+        exp:'All 4 outer sides are equal in length, and the angles are 60° and 120° — a rhombus!' },
+      { id:'m_frm_2', subject:'math', topic:'m_ch10', topicName:'4A Ch.10 Forming Shapes', type:'short', svg:SVGS.twoRightRect,
+        q:'When joining two identical right-angled triangles along their slanted side (hypotenuse) without flipping, what 4-sided shape with 4 right angles is formed?',
+        answer:['rectangle'],
+        hints:['It has 4 right angles (90°).','Opposite sides are equal in length.','It is a rectangle.'],
+        exp:'Rectangle (all 4 corners are 90° and opposite sides match).' },
+
+      // === 4B Ch.12 Multiples (2 Qs) ===
+      { id:'m_mul_1', subject:'math', topic:'m_ch12', topicName:'4B Ch.12 Multiples', type:'short',
+        q:'List the first 4 multiples of 14 (separate with commas).',
+        answer:['14,28,42,56'], listAnswer:true,
+        hints:['14×1 = 14, 14×2 = 28.','14×3 = 42.','14×4 = 56.'], exp:'14, 28, 42, 56.' },
+      { id:'m_mul_2', subject:'math', topic:'m_ch12', topicName:'4B Ch.12 Multiples', type:'short',
+        q:'List all multiples of 8 between 20 and 50 (separate with commas).',
+        answer:['24,32,40,48'], listAnswer:true,
+        hints:['8×3 = 24.','Keep adding 8!','24, 32, 40, 48.'], exp:'24, 32, 40, 48.' },
+
+      // === 4B Ch.13 Factors (4 Qs) ===
+      { id:'m_fac_1', subject:'math', topic:'m_ch13', topicName:'4B Ch.13 Factors', type:'short',
+        q:'List ALL factors of 36 in any order (separate with commas).',
+        answer:['1,2,3,4,6,9,12,18,36'], listAnswer:true,
+        hints:['1×36, 2×18, 3×12.','4×9, 6×6.','9 factors total.'], exp:'1, 2, 3, 4, 6, 9, 12, 18, 36.' },
+      { id:'m_fac_2', subject:'math', topic:'m_ch13', topicName:'4B Ch.13 Factors', type:'short',
+        q:'List ALL factors of 42 (separate with commas).',
+        answer:['1,2,3,6,7,14,21,42'], listAnswer:true,
+        hints:['1×42, 2×21.','3×14, 6×7.','8 factors total.'], exp:'1, 2, 3, 6, 7, 14, 21, 42.' },
+      { id:'m_fac_3', subject:'math', topic:'m_ch13', topicName:'4B Ch.13 Factors', type:'mcq',
+        q:'Which of the following numbers has the MOST factors?',
+        options:['16','19','24','20'], ans:2,
+        exp:'16 has 5 factors, 19 has 2, 20 has 6, 24 has 8 factors (1,2,3,4,6,8,12,24).' },
+      { id:'m_fac_4', subject:'math', topic:'m_ch13', topicName:'4B Ch.13 Factors', type:'mcq',
+        q:'Since 91 = 7 × 13, which statement is TRUE?',
+        options:['91 is a multiple of 7 and 13 is a factor of 91.','7 is a multiple of 91.','91 is a factor of 13.','13 is a multiple of 7.'], ans:0,
+        exp:'7 and 13 are factors of 91; 91 is a multiple of both 7 and 13.' },
+
+      // === 4B Ch.14 Prime & Composite Numbers (6 Qs) ===
+      { id:'m_prm_1', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'mcq',
+        q:'Which of the following numbers is a PRIME number? (Watch out for traps!)',
+        options:['51','97','57','91'], ans:1,
+        exp:'51=3×17, 57=3×19, 91=7×13 (all composite!). 97 is prime.' },
+      { id:'m_prm_2', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'mcq',
+        q:'Which statement about prime and composite numbers is TRUE?',
+        options:['1 is the smallest prime number.','All odd numbers are prime.','All even numbers are composite.','2 is the only even prime number.'], ans:3,
+        exp:'1 is neither prime nor composite; 9 is odd & composite; 2 is the only even prime.' },
+      { id:'m_prm_3', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'short',
+        q:'List all prime numbers between 20 and 40 (separate with commas).',
+        answer:['23,29,31,37'], listAnswer:true,
+        hints:['Skip even numbers and multiples of 3 or 5.','Check 27 (3×9), 33 (3×11), 39 (3×13).','23, 29, 31, 37.'], exp:'23, 29, 31, 37.' },
+      { id:'m_prm_4', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'short',
+        q:'List all prime numbers between 50 and 70 (separate with commas).',
+        answer:['53,59,61,67'], listAnswer:true,
+        hints:['Watch out: 51, 57, 63, 69 are divisible by 3!','Check 55, 65 (divisible by 5).','53, 59, 61, 67.'], exp:'53, 59, 61, 67.' },
+      { id:'m_prm_5', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'short',
+        q:'Is 87 a prime number or a composite number? Type Prime or Composite.',
+        answer:['composite'],
+        hints:['Add the digits: 8 + 7 = 15.','15 is divisible by 3!','87 = 3 × 29.'], exp:'Composite (87 = 3 × 29).' },
+      { id:'m_prm_6', subject:'math', topic:'m_ch14', topicName:'4B Ch.14 Prime & Composite', type:'short',
+        q:'Arranging Objects: Tia wants to arrange 24 chairs in equal rows. How many DIFFERENT rectangle shapes can she make (treat 3×8 and 8×3 as the same)?',
+        answer:['4'],
+        hints:['List the factor pairs of 24.','(1×24), (2×12), (3×8), (4×6).','4 distinct rectangles.'], exp:'4 factor pairs: 1×24, 2×12, 3×8, 4×6.' },
+
+      // === 4B Ch.15 Common Factors & H.C.F. (4 Qs) ===
+      { id:'m_hcf_1', subject:'math', topic:'m_ch15', topicName:'4B Ch.15 H.C.F.', type:'short',
+        q:'List ALL common factors of 16 and 24 (separate with commas).',
+        answer:['1,2,4,8'], listAnswer:true,
+        hints:['H.C.F.(16, 24) = 8.','Factors of 8 are 1, 2, 4, 8.'], exp:'1, 2, 4, 8.' },
+      { id:'m_hcf_2', subject:'math', topic:'m_ch15', topicName:'4B Ch.15 H.C.F.', type:'short',
+        q:'Find the H.C.F. of 18 and 24 (use short division).',
+        answer:['6'],
+        hints:['Divide both by 2 → 9, 12.','Divide both by 3 → 3, 4.','2 × 3 = 6.'], exp:'H.C.F.(18, 24) = 6.' },
+      { id:'m_hcf_3', subject:'math', topic:'m_ch15', topicName:'4B Ch.15 H.C.F.', type:'short',
+        q:'Find the H.C.F. of 14, 21, and 35.',
+        answer:['7'],
+        hints:['All three are multiples of 7.','14=2×7, 21=3×7, 35=5×7.'], exp:'H.C.F.(14, 21, 35) = 7.' },
+      { id:'m_hcf_4', subject:'math', topic:'m_ch15', topicName:'4B Ch.15 H.C.F.', type:'short',
+        q:'24 apples and 36 oranges are packed equally into gift bags with NO fruit left over. What is the MAXIMUM number of gift bags that can be made?',
+        answer:['12'],
+        hints:['Maximum identical bags = H.C.F.','Find H.C.F.(24, 36).'], exp:'H.C.F.(24, 36) = 12 bags.' },
+
+      // === 4B Ch.16 Common Multiples & L.C.M. (5 Qs) ===
+      { id:'m_lcm_1', subject:'math', topic:'m_ch16', topicName:'4B Ch.16 L.C.M.', type:'mcq',
+        q:'[From P.4 Workbook Q5] For which pair of numbers is their L.C.M. equal to the PRODUCT of the two numbers?',
+        options:['16 and 24','20 and 28','12 and 25','12 and 36'], ans:2,
+        exp:'H.C.F.(12, 25) = 1 (coprime), so L.C.M.(12, 25) = 12 × 25 = 300!' },
+      { id:'m_lcm_2', subject:'math', topic:'m_ch16', topicName:'4B Ch.16 L.C.M.', type:'mcq',
+        q:'What is the 4th common multiple of 4 and 6?',
+        options:['36','48','24','60'], ans:1,
+        exp:'L.C.M.(4, 6) = 12. Common multiples: 12, 24, 36, 48... so the 4th is 48.' },
+      { id:'m_lcm_3', subject:'math', topic:'m_ch16', topicName:'4B Ch.16 L.C.M.', type:'short',
+        q:'Find the L.C.M. of 6, 8, and 12 (use short division).',
+        answer:['24'],
+        hints:['Multiples of 12: 12, 24...','24 is divisible by 6, 8, and 12.'], exp:'L.C.M.(6, 8, 12) = 24.' },
+      { id:'m_lcm_4', subject:'math', topic:'m_ch16', topicName:'4B Ch.16 L.C.M.', type:'short',
+        q:'Bus A departs every 12 minutes and Bus B departs every 18 minutes. Both leave at 08:00. After how many minutes will they next depart together?',
+        answer:['36'],
+        hints:['Find L.C.M.(12, 18).','12×3 = 36, 18×2 = 36.'], exp:'L.C.M.(12, 18) = 36 minutes (next time together: 08:36).' },
+      { id:'m_lcm_5', subject:'math', topic:'m_ch16', topicName:'4B Ch.16 L.C.M.', type:'short',
+        q:'The H.C.F. of two numbers is 6 and their L.C.M. is 72. If one number is 18, find the other number.',
+        answer:['24'],
+        hints:['Product = H.C.F. × L.C.M. = 6 × 72 = 432.','Other number = 432 ÷ 18.'], exp:'432 ÷ 18 = 24.' },
+
+      // === 4B Ch.18 Bar Charts (6 Qs) ===
+      { id:'m_bar_1', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'short', svg:SVGS.chartBooks,
+        q:'Each small grid line represents 10 books. How many books did Class 4A borrow?',
+        answer:['120'], hints:['Find the 100 line.','4A is 2 small grid lines above 100.','100 + 20 = 120.'], exp:'120 books.' },
+      { id:'m_bar_2', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'short', svg:SVGS.chartBooks,
+        q:'What is the difference between the class that borrowed the MOST books and the class that borrowed the FEWEST books?',
+        answer:['70'], hints:['Most: 4C = 150.','Fewest: 4D = 80.','150 − 80 = 70.'], exp:'150 − 80 = 70 books.' },
+      { id:'m_bar_3', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'short', svg:SVGS.chartBooks,
+        q:'Find the TOTAL number of books borrowed by all five P.4 classes.',
+        answer:['550'], hints:['4A=120, 4B=90, 4C=150, 4D=80, 4E=110.','Add them together carefully!'], exp:'120 + 90 + 150 + 80 + 110 = 550 books.' },
+      { id:'m_bar_4', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'short', svg:SVGS.chartTickets,
+        q:'Each small interval represents 20 tickets. How many tickets were sold on Wednesday?',
+        answer:['320'], hints:['Find the 300 line.','Wed is 1 small grid line above 300.','300 + 20 = 320.'], exp:'320 tickets.' },
+      { id:'m_bar_5', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'mcq', svg:SVGS.chartTickets,
+        q:'How many MORE tickets were sold on Friday than on Tuesday?',
+        options:['220','180','240','140'], ans:0,
+        exp:'Fri (400) − Tue (180) = 220 tickets.' },
+      { id:'m_bar_6', subject:'math', topic:'m_ch18', topicName:'4B Ch.18 Bar Charts', type:'short', svg:SVGS.chartTickets,
+        q:"Each ticket costs $5. How much money (in $) was collected from Wednesday's ticket sales?",
+        answer:['1600','1,600','$1600'], hints:['Wednesday = 320 tickets.','Multiply 320 × 5.'], exp:'320 × $5 = $1,600.' },
+
+      // === Prior Knowledge: 4A Ch.1–5 Mul & Div (4 Qs) ===
+      { id:'m_pk_1', subject:'math', topic:'m_pk', topicName:'Existing Knowledge: 4A Ch.1–5', type:'short',
+        q:'[Existing Knowledge] Calculate 348 × 25.', answer:['8700','8,700'],
+        hints:['348 ÷ 4 = 87.','87 × 100 = 8700.'], exp:'8,700.' },
+      { id:'m_pk_2', subject:'math', topic:'m_pk', topicName:'Existing Knowledge: 4A Ch.1–5', type:'short',
+        q:'[Existing Knowledge] Calculate 405 × 18.', answer:['7290','7,290'],
+        hints:['405 × 20 = 8100.','8100 − 810 = 7290.'], exp:'7,290.' },
+      { id:'m_pk_3', subject:'math', topic:'m_pk', topicName:'Existing Knowledge: 4A Ch.1–5', type:'short',
+        q:'[Existing Knowledge] Calculate 756 ÷ 12.', answer:['63'],
+        hints:['12 × 60 = 720.','36 ÷ 12 = 3.'], exp:'63.' },
+      { id:'m_pk_4', subject:'math', topic:'m_pk', topicName:'Existing Knowledge: 4A Ch.1–5', type:'short',
+        q:'[Existing Knowledge] 28 boxes each hold 15 muffins. All muffins are repacked into bags of 6. How many bags are filled?',
+        answer:['70'], hints:['Total muffins = 28 × 15 = 420.','420 ÷ 6 = 70.'], exp:'420 ÷ 6 = 70 bags.' },
+
+      // === SUBJECT 2: CHINESE (16 Qs) ===
+      { id:'ch_m1', subject:'chinese', topic:'chi_note', topicName:'中文：便條格式與語氣', type:'mcq',
+        q:'便條與一般正式書信最大的分別是甚麼？',
+        options:['一定要寫長篇大論','必須寫上「敬祝 身體健康」','不需要祝頌語與繁複格式，內容簡明扼要','不能寫上日期'], ans:2,
+        exp:'便條講求簡明直接，寫清要事、時間及地點即可，不需繁複祝頌語。' },
+      { id:'ch_m2', subject:'chinese', topic:'chi_walk', topicName:'中文：步移法記敘文', type:'mcq',
+        q:'「我們走進校門，穿過小花園，來到操場。」這句運用了哪種寫作手法？',
+        options:['步移法','定點描寫','倒敘法','插敘法'], ans:0,
+        exp:'隨着觀察位置移動（校門→小花園→操場）逐一描寫，是典型的「步移法」。' },
+      { id:'ch_m3', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'mcq',
+        q:'以下哪句的成語運用最恰當？',
+        options:['他每次考試都名列前茅，真是掩耳盜鈴。','妹妹做錯事後立刻改正，老師稱讚她懂得亡羊補牢。','天氣突然轉熱，爸爸雪中送炭買了一部冷氣機。','小明每天努力練習，真是守株待兔。'], ans:1,
+        exp:'「亡羊補牢」比喻犯錯後及時補救，運用最恰當。' },
+      { id:'ch_m4', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'mcq',
+        q:'「＿＿＿＿他剛開始學游泳，＿＿＿＿游得非常有姿勢。」應填入哪組關聯詞？',
+        options:['因為……所以……','如果……就……','不但……而且……','雖然……但是……'], ans:3,
+        exp:'前後句構成轉折關係，應用「雖然……但是……」。' },
+      { id:'ch_s1', subject:'chinese', topic:'chi_note', topicName:'中文：便條格式與語氣', type:'short',
+        q:'寫一則請妹妹晚上協助餵貓的簡短便條，必須包含哪 4 項資料？',
+        keywordGroups:[['稱謂','上款'],['內容','時間','事項','餵貓'],['署名','下款'],['日期']],
+        hints:['開頭要稱呼對方。','中間講清楚要做的事和時間。','結尾寫自己名字與日期。'], exp:'稱謂（上款）、事件內容與時間（正文）、署名（下款）、日期。' },
+      { id:'ch_s2', subject:'chinese', topic:'chi_note', topicName:'中文：便條格式與語氣', type:'short',
+        q:'改寫錯例：同學在寫給朋友的便條最後寫了「敬祝 身體健康」，應如何修改？',
+        keywordGroups:[['刪去','刪除','不用','不需要'],['祝頌語','敬祝'],['簡明','直接','親切']],
+        hints:['便條需要祝頌語嗎？','把多餘的字刪去。','語氣應保持簡明親切。'], exp:'應刪去正式祝頌語「敬祝 身體健康」，保持便條簡明親切。' },
+      { id:'ch_s3', subject:'chinese', topic:'chi_walk', topicName:'中文：步移法記敘文', type:'short',
+        q:'運用「步移法」寫作時，寫出兩個可以連接不同景點的過渡詞。',
+        keywordGroups:[['穿過','沿著','沿着','來到','走進','轉入','登上','往右','往左']],
+        hints:['想想你走路時會用的動詞。','例如：走進、穿過。','來到、沿著都可以。'], exp:'例如：走進、穿過、沿著、來到、轉入。' },
+      { id:'ch_s4', subject:'chinese', topic:'chi_walk', topicName:'中文：步移法記敘文', type:'short',
+        q:'簡短解釋「定點描寫」與「步移法」的分別。',
+        keywordGroups:[['位置固定','站着','不動','同一地點'],['位置移動','走動','邊走邊看','轉換']],
+        hints:['「定點」＝站着不動。','「步移」＝邊走邊看。','寫出位置是否移動。'], exp:'定點描寫是觀察位置固定不變；步移法則是隨着觀察者的位置移動描寫不同景物。' },
+      { id:'ch_s5', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'填入適當成語：「他剛贏了一場比賽就以為天下無敵，真是＿＿＿＿。」',
+        keywordGroups:[['井底之蛙','驕傲自大','夜郎自大']],
+        hints:['形容見識短淺。','動物：蛙。','四字成語。'], exp:'井底之蛙。' },
+      { id:'ch_s6', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'填入適當成語：「溫習要持之以恆，千萬不要＿＿＿＿。」',
+        keywordGroups:[['半途而廢']], hints:['做到一半就放棄。','半＿而＿。','四字成語。'], exp:'半途而廢。' },
+      { id:'ch_s7', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'填入適當成語：「那幅畫已經非常漂亮，再多加幾筆反而＿＿＿＿了。」',
+        keywordGroups:[['畫蛇添足']], hints:['多此一舉。','動物：蛇。','四字成語。'], exp:'畫蛇添足。' },
+      { id:'ch_s8', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'填入適當成語：「做事要靠真功夫，不可像＿＿＿＿般呆等好運。」',
+        keywordGroups:[['守株待兔']], hints:['守在樹樁旁等兔子。','守＿待＿。','四字成語。'], exp:'守株待兔。' },
+      { id:'ch_s9', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'用關聯詞「既……又……」造一句完整通順的句子。',
+        keywordGroups:[['既'],['又']], hints:['形容事物同時有兩個特點。','例：這本書既有趣又有教育意義。'], exp:'例如：這個公園既寬敞又清潔。' },
+      { id:'ch_s10', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'把兩句合併：「今天下大雨。」「我們取消了郊遊。」（用「因為……所以……」）。',
+        keywordGroups:[['因為','今天下大雨'],['所以','取消了郊遊']], hints:['原因放「因為」後，結果放「所以」後。'], exp:'因為今天下大雨，所以我們取消了郊遊。' },
+      { id:'ch_s11', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'指出錯別字並改正：「這次比賽落敗了，我們要再接再勵。」',
+        keywordGroups:[['厲'],['再接再厲']], hints:['最後一個字寫錯了。','正確是「嚴厲」的厲。'], exp:'「勵」應改為「厲」（再接再厲）。' },
+      { id:'ch_s12', subject:'chinese', topic:'chi_idiom', topicName:'中文：成語與語基', type:'short',
+        q:'指出錯別字並改正：「只要我們勇敢刻服困難，一定能成功。」',
+        keywordGroups:[['克'],['克服']], hints:['不是雕刻的刻。','正確是「克服」。'], exp:'「刻」應改為「克」（克服困難）。' },
+
+      // === SUBJECT 3: ENGLISH (14 Qs) ===
+      { id:'en_m1', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'mcq',
+        q:'Look! The puppies ______ in the garden right now.', options:['plays','played','are playing','play'], ans:2,
+        exp:'"Look!" and "right now" signal present continuous ⇒ are playing.' },
+      { id:'en_m2', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'mcq',
+        q:'This red bike is ______ than the blue one.', options:['more expensive','expensive','expensivest','most expensive'], ans:0,
+        exp:'With "than" use comparative form ⇒ more expensive.' },
+      { id:'en_m3', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'mcq',
+        q:'Our school sports day is ______ 15th January.', options:['in','at','to','on'], ans:3,
+        exp:'Use "on" for specific dates.' },
+      { id:'en_m4', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'mcq',
+        q:'There is only ______ orange juice left in the bottle.', options:['a few','a little','many','several'], ans:1,
+        exp:'"Orange juice" is uncountable ⇒ a little.' },
+      { id:'en_s1', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Fill in (comma separated): Yesterday, Mia ______ (go) to the library and ______ (borrow) two books.',
+        answer:['went, borrowed','went,borrowed'], hints:['"Yesterday" = past tense.','go → went.','borrow → borrowed.'], exp:'went, borrowed.' },
+      { id:'en_s2', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Fill in: Look! The children ______ (play) basketball in the playground.',
+        answer:['are playing'], hints:['Happening now = present continuous.','"children" is plural.'], exp:'are playing.' },
+      { id:'en_s3', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Write the comparative AND superlative forms of "expensive" (comma separated).',
+        answer:['more expensive, the most expensive','more expensive, most expensive'], hints:['Use more / most.'], exp:'more expensive, the most expensive.' },
+      { id:'en_s4', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Proofread and write the CORRECT word: "He don’t like carrots."',
+        answer:["doesn't",'does not'], hints:['He takes does not / doesn’t.'], exp:"doesn't (does not)." },
+      { id:'en_s5', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Proofread and write the CORRECT word: "She buyed a new pencil case yesterday."',
+        answer:['bought'], hints:['Irregular past tense of "buy".'], exp:'bought.' },
+      { id:'en_s6', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Join using "because": "Tom stayed at home. He had a fever."',
+        keywordGroups:[['because'],['stayed at home'],['fever']], hints:['Result + because + reason.'], exp:'Tom stayed at home because he had a fever.' },
+      { id:'en_s7', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Join using "so": "It started to rain. We opened our umbrellas."',
+        keywordGroups:[['so'],['rain'],['opened'],['umbrella']], hints:['Reason + , so + result.'], exp:'It started to rain, so we opened our umbrellas.' },
+      { id:'en_s8', subject:'english', topic:'eng_gram', topicName:'English: Grammar 4A (U4–6)', type:'short',
+        q:'Fill in "in / on / at": My swimming class starts ______ 4:30 p.m.', answer:['at'],
+        hints:['Clock time uses "at".'], exp:'at.' },
+      { id:'en_s9', subject:'english', topic:'eng_read', topicName:'English: Reading Comprehension', type:'short',
+        q:'Read: "Last Friday was our school sports day. It was sunny in the morning, but very windy in the afternoon. Lily won a silver medal. Her parents bought her an ice cream."\n\nQ1: What was the weather like in the afternoon?',
+        keywordGroups:[['windy']], hints:['Check the afternoon weather.'], exp:'It was very windy in the afternoon.' },
+      { id:'en_s10', subject:'english', topic:'eng_read', topicName:'English: Reading Comprehension', type:'short',
+        q:'Q2: What did Lily’s parents buy for her after the race?',
+        keywordGroups:[['ice cream']], hints:['Look at the last sentence.'], exp:'They bought her an ice cream.' },
+
+      // === SUBJECT 4: MUSIC (10 Qs) ===
+      { id:'mu_m1', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'mcq',
+        q:'How does a Major chord usually sound compared to a Minor one? (P.3)',
+        options:['Bright and happy','Always very loud','Silent and slow','Only played on drums'], ans:0, exp:'Major sounds bright/happy; Minor sounds gentle/sad.' },
+      { id:'mu_m2', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'mcq',
+        q:'What is a Slur in music notation? (P.9)',
+        options:['A loud accent mark','A curved line connecting notes of different pitches played smoothly','A pause at the end','A bar line'], ans:1, exp:'A slur connects different pitches smoothly (legato).' },
+      { id:'mu_m3', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'mcq',
+        q:'What is a Ballet? (P.26)',
+        options:['A solo drum competition','A loud marching band','A theatrical stage dance telling a story with music and costumes','A type of recorder'], ans:2, exp:'Ballet tells a story through dance, music, and costumes.' },
+      { id:'mu_m4', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'mcq',
+        q:'When is an Overture usually played? (P.27)',
+        options:['At the very end','During the intermission','Only when tuning','As the opening orchestral piece before an opera, ballet, or musical'], ans:3, exp:'Opening instrumental introduction before a stage work.' },
+      { id:'mu_s1', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'Explain the difference between Staccato and Legato. (P.33)',
+        keywordGroups:[['short','detached','bouncy'],['smooth','connected']], hints:['Staccato has dots.','Legato is smooth.'], exp:'Staccato = short and detached; Legato = smooth and connected.' },
+      { id:'mu_s2', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'What curved line over different notes tells you to play smoothly?',
+        keywordGroups:[['slur']], hints:['Starts with S.'], exp:'Slur (P.9).' },
+      { id:'mu_s3', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'What is the main difference between a Slur and a Tie?',
+        keywordGroups:[['different','pitches'],['same','pitch','add']], hints:['Slur = different pitches.','Tie = same pitch.'], exp:'Slur connects different pitches; tie connects the same pitch.' },
+      { id:'mu_s4', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'Name the opening instrumental piece performed before a ballet or opera.',
+        keywordGroups:[['overture']], hints:['Starts with O.'], exp:'Overture (P.27).' },
+      { id:'mu_s5', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'How does a Major chord usually sound compared to a Minor chord? (P.3)',
+        keywordGroups:[['bright','happy'],['sad','gentle','dark','serious']], hints:['Compare the two moods.'], exp:'Major = bright/happy; Minor = gentle/sad.' },
+      { id:'mu_s6', subject:'music', topic:'music_core', topicName:'Music: Written Terms (P.3–33)', type:'short',
+        q:'Which Italian term describes notes with dots played short and detached?',
+        keywordGroups:[['staccato']], hints:['Sta-ca-to.'], exp:'Staccato (P.33).' },
+
+      // === SUBJECT 5: VISUAL ARTS (8 Qs) ===
+      { id:'va_m1', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'mcq',
+        q:'Which art movement is Andy Warhol most famous for?', options:['Pop Art','Impressionism','Realism','Sculpture'], ans:0, exp:'Andy Warhol led American Pop Art.' },
+      { id:'va_m2', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'mcq',
+        q:'Which everyday item appeared in Andy Warhol’s famous 1962 painting series?', options:['Old castles','Waterfalls','Campbell’s Soup Cans','Wild horses'], ans:2, exp:'32 Campbell’s Soup Cans (1962).' },
+      { id:'va_m3', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'mcq',
+        q:'Which printing technique did Warhol commonly use to repeat the same image quickly?', options:['Watercolour wash','Screen printing (Silkscreen)','Charcoal rubbing','Clay carving'], ans:1, exp:'Silkscreen printing.' },
+      { id:'va_s1', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'short',
+        q:'Name TWO key visual features of Pop Art.',
+        keywordGroups:[['bright','bold','vivid','color','colour'],['repeat','repetition','everyday','outline','contrast']], hints:['Think about colours & repetition.'], exp:'Bright/bold colours, repetition, everyday objects.' },
+      { id:'va_s2', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'short',
+        q:'Why did Andy Warhol paint everyday items like soup cans and soda bottles?',
+        keywordGroups:[['everyday','popular','consumer','mass production','culture']], hints:['Think about popular culture.'], exp:'To celebrate everyday consumer items and mass production.' },
+      { id:'va_s3', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'short',
+        q:'Name one famous printmaking method Warhol used.',
+        keywordGroups:[['silkscreen','screen printing','screenprint']], hints:['Mesh screen + ink.'], exp:'Silkscreen / Screen printing.' },
+      { id:'va_s4', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'short',
+        q:'Describe how changing colours across 4 repeating panels changes the mood of a Pop Art piece.',
+        keywordGroups:[['contrast','bright','energy','mood','warm','cool']], hints:['Compare warm vs cool colours.'], exp:'Contrast between warm, cool, and neon palettes creates energetic variety.' },
+      { id:'va_s5', subject:'va', topic:'va_pop', topicName:'VA: Andy Warhol & Pop Art', type:'short',
+        q:'In which decade did Pop Art become hugely popular in the United States?',
+        keywordGroups:[['1960','60s']], hints:['Same decade as 1962.'], exp:'The 1960s.' }
+    ];
+
+    const TOPICS = [
+      { key:'m_ch6', subject:'math', label:'4A Ch.6 Divisibility' },
+      { key:'m_ch7', subject:'math', label:'4A Ch.7 Rhombuses' },
+      { key:'m_ch8', subject:'math', label:'4A Ch.8 Quadrilaterals' },
+      { key:'m_ch9', subject:'math', label:'4A Ch.9 Dissecting Shapes' },
+      { key:'m_ch10', subject:'math', label:'4A Ch.10 Forming Shapes' },
+      { key:'m_ch12', subject:'math', label:'4B Ch.12 Multiples' },
+      { key:'m_ch13', subject:'math', label:'4B Ch.13 Factors' },
+      { key:'m_ch14', subject:'math', label:'4B Ch.14 Prime & Composite' },
+      { key:'m_ch15', subject:'math', label:'4B Ch.15 H.C.F.' },
+      { key:'m_ch16', subject:'math', label:'4B Ch.16 L.C.M.' },
+      { key:'m_ch18', subject:'math', label:'4B Ch.18 Bar Charts' },
+      { key:'m_pk', subject:'math', label:'Prior: 4A Ch.1–5 Mul & Div' },
+      { key:'chi_note', subject:'chinese', label:'中文：便條格式與語氣' },
+      { key:'chi_walk', subject:'chinese', label:'中文：步移法記敘文' },
+      { key:'chi_idiom', subject:'chinese', label:'中文：成語與語基' },
+      { key:'eng_gram', subject:'english', label:'English: Grammar 4A (U4–6)' },
+      { key:'eng_read', subject:'english', label:'English: Reading Comp' },
+      { key:'music_core', subject:'music', label:'Music: Written (P.3–33)' },
+      { key:'va_pop', subject:'va', label:'VA: Warhol & Pop Art' }
+    ];
+
+    const BADGES = [
+      { id:'first_spark', name:'First Spark', desc:'Answer your first question', icon:'✨' },
+      { id:'factor_pro', name:'Number Lab Pro', desc:'Explore the Number Lab', icon:'🧮' },
+      { id:'music_ear', name:'Music Ear', desc:'Play a sound in Music Lab', icon:'🎵' },
+      { id:'pop_artist', name:'Pop Artist', desc:'Style a panel in Warhol Studio', icon:'🎨' },
+      { id:'mistake_crusher', name:'Mistake Crusher', desc:'Solve a missed item', icon:'💪' },
+      { id:'short_star', name:'Short-Q Star', desc:'Complete 10 Short Qs', icon:'⭐' }
+    ];
+
+    const SCOPE_DATA = [
+      { id:'sc_math', name:'數學 Mathematics (Modern Primary Math 2019 2nd Ed.)', status:'Ready to Practice', badge:'b-teal', tag:'ready',
+        meta:'Updated to exact textbook contents • 49 verified questions',
+        items:[
+          '4A Ch.6 Divisibility (2, 5, 10, 3) [Ready]',
+          '4A Ch.7 Rhombuses [Ready]',
+          '4A Ch.8 Relations among Quadrilaterals [Ready]',
+          '4A Ch.9 Dissecting Shapes [Ready]',
+          '4A Ch.10 Forming Shapes [Ready]',
+          '4B Ch.12 Multiples [Ready]',
+          '4B Ch.13 Factors [Ready]',
+          '4B Ch.14 Prime Numbers and Composite Numbers (up to 100) [Ready]',
+          '4B Ch.15 Common Factors and the H.C.F. [Ready]',
+          '4B Ch.16 Common Multiples and the L.C.M. [Ready]',
+          '4B Ch.18 Bar Charts of Greater Frequency Counts [Ready]',
+          'Existing Knowledge: 4A Ch.1–5 Multiplication & Division [Ready]'
+        ],
+        excluded:'Excluded (NOT tested this term): 4A Ch.11 Eulerian Paths, 4B Ch.17 The Eight Directions, 4B Ch.19 Making Bar Charts, 4B Ch.20 Sorting Diagrams.' },
+      { id:'sc_chi', name:'中文 Chinese Language', status:'Ready to Practice', badge:'b-teal', tag:'ready',
+        meta:'活學中國語文四上二 • 16 verified questions',
+        items:['活學中國語文四上二：單元五、六','成語書：法寶3、法寶4','寫作：步移法記敘文、便條'] },
+      { id:'sc_eng', name:'英文 English Language', status:'Ready to Practice', badge:'b-teal', tag:'ready',
+        meta:'Living Oxford English 4A • 14 verified questions',
+        items:['Living Oxford English 4A Unit 4–6','Grammar 4A, WB 4A, L&S 4A','Reading WS & Writing 4–6'] },
+      { id:'sc_hum', name:'人文 Humanities', status:'Need Notes/WS', badge:'b-coral', tag:'need',
+        meta:'Upload textbook / worksheet photos to add questions',
+        items:['Humanities Today 4A Ch.3, 7–9'] },
+      { id:'sc_sci', name:'科學 Science', status:'Need Notes/WS', badge:'b-coral', tag:'need',
+        meta:'Upload TB / WB / IAB photos to add questions',
+        items:['UPEP 4A TB / WB / IAB Ch.4–7'] },
+      { id:'sc_va', name:'視藝 Visual Arts', status:'Ready to Practice', badge:'b-teal', tag:'ready',
+        meta:'Pop Art Studio included • 8 verified questions',
+        items:['Artist Study: Andy Warhol','Painting: Pop Art'] },
+      { id:'sc_mus', name:'音樂 Music', status:'Ready to Practice', badge:'b-teal', tag:'ready',
+        meta:'Sound Lab included • 10 verified questions',
+        items:['Singing choice: Singing Kites (P.4) OR Hey, Ho, Nobody Home (P.8)','Recorder: Song for the New Student','First Step To Music 4: P.3, 9, 26, 27, 33'] }
+    ];
+
+    /* ============================================================
+       STATE & NON-DESTRUCTIVE MERGE (tia_p4_hub_v1)
+    ============================================================ */
+    function defaultState() {
+      const ts = {};
+      TOPICS.forEach(t => { ts[t.key] = { correct: 0, total: 0 }; });
+      return {
+        displayName: 'Tia', xp: 0, streak: 1, darkMode: false, soundOn: true,
+        badges: [], shortDone: 0, answered: {}, mistakeVault: [],
+        topicStats: ts, scopeChecked: {}
+      };
+    }
+    function loadState() {
+      const def = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(def)); return def; }
+        const s = JSON.parse(raw);
+        return {
+          ...def, ...s,
+          badges: Array.isArray(s.badges) ? s.badges : [],
+          answered: s.answered && typeof s.answered === 'object' ? s.answered : {},
+          mistakeVault: Array.isArray(s.mistakeVault) ? s.mistakeVault : [],
+          scopeChecked: s.scopeChecked && typeof s.scopeChecked === 'object' ? s.scopeChecked : {},
+          topicStats: { ...def.topicStats, ...(s.topicStats || {}) }
+        };
+      } catch (e) { return def; }
+    }
+    let state = loadState();
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    /* ============================================================
+       WEB AUDIO & CUSTOM UI DIALOGS (NO alert/confirm/prompt)
+    ============================================================ */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, startOffset, duration, vol = 0.16) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + startOffset);
+        osc.stop(ctx.currentTime + startOffset + duration + 0.03);
+      } catch (e) {}
+    }
+    function playChime(ok) {
+      if (ok) { playTone(523.25, 0, 0.18, 0.1); playTone(659.25, 0.09, 0.22, 0.1); }
+      else playTone(260, 0, 0.2, 0.09);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, body, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmBody').textContent = body;
+      confirmCallback = onConfirm;
+      document.getElementById('modalConfirm').classList.add('open');
+    }
+    document.getElementById('btnConfirmCancel').addEventListener('click', () => {
+      confirmCallback = null;
+      document.getElementById('modalConfirm').classList.remove('open');
+    });
+    document.getElementById('btnConfirmOk').addEventListener('click', () => {
+      const fn = confirmCallback; confirmCallback = null;
+      document.getElementById('modalConfirm').classList.remove('open');
+      if (typeof fn === 'function') fn();
+    });
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function popConfetti() {
+      const colors = ['#0D9488','#4F46E5','#D97706','#E11D48','#059669'];
+      for (let i = 0; i < 28; i++) {
+        const d = document.createElement('div');
+        d.className = 'confetti-piece';
+        d.style.left = Math.random()*100+'vw';
+        d.style.background = colors[i % colors.length];
+        d.style.animationDelay = (Math.random()*0.4)+'s';
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2200);
+      }
+    }
+
+    function getLevel(xp) { return xp>=450?'Exam Champ':xp>=220?'Star Learner':xp>=80?'Explorer':'Starter'; }
+    function updateChrome() {
+      document.body.classList.toggle('dark', !!state.darkMode);
+      document.getElementById('btnTheme').textContent = state.darkMode ? '☀️' : '🌙';
+      const name = (state.displayName || 'Tia').trim();
+      document.getElementById('heroAppTitle').textContent = `${name}'s P.4 Exam Revision Hub`;
+      document.getElementById('brandInitial').textContent = name.charAt(0).toUpperCase();
+      document.getElementById('hubGreeting').textContent = `Welcome back, ${name}! ✨`;
+      document.getElementById('xpVal').textContent = `${state.xp} XP`;
+      document.getElementById('levelLabel').textContent = getLevel(state.xp);
+      document.getElementById('xpFill').style.width = Math.min(100, (state.xp % 150) / 1.5) + '%';
+      document.getElementById('streakVal').textContent = state.streak;
+      document.getElementById('btnToggleSound').textContent = `Sound FX: ${state.soundOn ? 'ON' : 'OFF'}`;
+    }
+    function unlockBadge(id) {
+      if (!state.badges.includes(id)) {
+        state.badges.push(id);
+        const b = BADGES.find(x => x.id === id);
+        if (b) showToast(`Badge Unlocked: ${b.icon} ${b.name}!`);
+        saveState();
+      }
+    }
+    function updateCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const start = new Date(2027, 0, 7), end = new Date(2027, 0, 12);
+      const el = document.getElementById('examCountdown');
+      if (today < start) {
+        const days = Math.ceil((start - today) / 86400000);
+        el.textContent = `⏳ ${days} day${days===1?'':'s'} to Exam Week`;
+      } else if (today <= end) el.textContent = '🔥 Exam Week Active!';
+      else el.textContent = '🎉 Term 1 Exam Completed';
+    }
+
+    /* ============================================================
+       NAVIGATION & SETTINGS
+    ============================================================ */
+    function switchTab(tab) {
+      document.querySelectorAll('.dnav-btn, .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+      if (tab === 'hub') { stopTimerOnly(); renderHub(); }
+      if (tab === 'practice') renderPracticeQuestion();
+      if (tab === 'heatmap') { renderHeatmap(); renderVault(); }
+      if (tab === 'scope') renderScope();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.dnav-btn, .bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('btnTheme').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); updateChrome(); });
+    document.getElementById('btnModalTheme').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); updateChrome(); });
+    document.getElementById('btnToggleSound').addEventListener('click', () => { state.soundOn = !state.soundOn; saveState(); updateChrome(); });
+    document.getElementById('btnBadges').addEventListener('click', () => {
+      document.getElementById('badgesGrid').innerHTML = BADGES.map(b => {
+        const ok = state.badges.includes(b.id);
+        return `<div class="stat-tile" style="opacity:${ok?1:0.45}; border-color:${ok?'var(--teal)':'var(--border)'}">
+          <div style="font-size:26px;">${b.icon}</div><div style="font-weight:800; font-size:14px;">${b.name}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${b.desc}</div></div>`;
+      }).join('');
+      openModal('modalBadges');
+    });
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      document.getElementById('inputDisplayName').value = state.displayName || 'Tia';
+      document.getElementById('settingsMsg').style.display = 'none';
+      openModal('modalSettings');
+    });
+    document.getElementById('btnSaveName').addEventListener('click', () => {
+      state.displayName = document.getElementById('inputDisplayName').value.trim() || 'Tia';
+      saveState(); updateChrome(); showToast(`Name updated to ${state.displayName}!`);
+    });
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'tia_p4_hub_backup.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('Backup exported!');
+    });
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const msg = document.getElementById('settingsMsg');
+        try {
+          state = { ...defaultState(), ...JSON.parse(r.result) };
+          saveState(); updateChrome(); renderHub();
+          msg.className = 'feedback-box ok'; msg.textContent = 'Backup imported successfully!'; msg.style.display = 'block';
+        } catch {
+          msg.className = 'feedback-box err'; msg.textContent = 'Invalid JSON backup file.'; msg.style.display = 'block';
+        }
+      };
+      r.readAsText(file);
+    });
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      closeModal('modalSettings');
+      openConfirmModal('Reset All Progress?', 'This clears XP, badges, Mistake Vault, and checklist ticks for Tia.', () => {
+        stopTimerOnly(); state = defaultState(); saveState(); updateChrome(); renderHub(); showToast('Progress reset.');
+      });
+    });
+
+    /* ============================================================
+       HUB & SINGLE-INTERVAL TIMER
+    ============================================================ */
+    let selMins = 10, selMix = 'exam_mix', selSubj = 'all';
+    const MIX_SPECS = {
+      exam_mix:   { label:'Exam Mix (Short-Q Heavy)', 10:[1,4], 20:[2,8], 30:[3,12] },
+      short_only: { label:'Short Q Only',             10:[0,5], 20:[0,9], 30:[0,14] },
+      balanced:   { label:'Balanced',                 10:[3,3], 20:[5,5], 30:[8,7] },
+      mcq_warmup: { label:'MCQ Warm-Up',              10:[6,0], 20:[10,0], 30:[14,0] }
+    };
+    function updateLaunchPreview() {
+      const [mcq, sq] = MIX_SPECS[selMix][selMins];
+      const parts = [];
+      if (mcq > 0) parts.push(`${mcq} MCQ`);
+      if (sq > 0) parts.push(`${sq} Short Q`);
+      document.getElementById('launchPreview').textContent = `Plan: ${parts.join(' + ')} (${selMins} min)`;
+    }
+    document.querySelectorAll('#durPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#durPills .pill').forEach(x => x.classList.remove('dur-active'));
+      p.classList.add('dur-active'); selMins = Number(p.dataset.mins); updateLaunchPreview();
+    }));
+    document.querySelectorAll('#mixPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#mixPills .pill').forEach(x => x.classList.remove('mode-active'));
+      p.classList.add('mode-active'); selMix = p.dataset.mix; updateLaunchPreview();
+    }));
+    document.querySelectorAll('#hubSubjPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#hubSubjPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); selSubj = p.dataset.subj;
+    }));
+
+    function renderHub() {
+      updateCountdown();
+      let tot = 0, cor = 0;
+      Object.values(state.topicStats).forEach(s => { tot += s.total || 0; cor += s.correct || 0; });
+      document.getElementById('hubXpStat').textContent = state.xp;
+      document.getElementById('hubLevelStat').textContent = getLevel(state.xp);
+      document.getElementById('hubStreakStat').textContent = `${state.streak}d`;
+      document.getElementById('hubAnsweredStat').textContent = Object.keys(state.answered).length;
+      document.getElementById('hubMasteryStat').textContent = tot ? Math.round((cor / tot) * 100) + '%' : '0%';
+      document.getElementById('hubVaultCount').textContent = state.mistakeVault.length;
+
+      let weakest = TOPICS[0], minPct = 2;
+      TOPICS.forEach(t => {
+        const s = state.topicStats[t.key];
+        if (s && s.total > 0) {
+          const pct = s.correct / s.total;
+          if (pct < minPct) { minPct = pct; weakest = t; }
+        }
+      });
+      document.getElementById('focusBadge').textContent = minPct < 2 ? `Weak Spot (${Math.round(minPct*100)}%)` : 'Recommended Starter';
+      document.getElementById('focusTopicTitle').textContent = weakest.label;
+      document.getElementById('focusTopicSub').textContent = minPct < 2 ? 'Retry to turn this topic Green!' : 'Master divisibility by 2, 3, 5 & 10.';
+      document.getElementById('btnDrillFocus').onclick = () => startTopicDrill(weakest.key);
+    }
+
+    let timerId = null, session = null;
+    function clearGlobalTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
+    function stopTimerOnly() {
+      clearGlobalTimer(); session = null;
+      document.getElementById('sessionBar').style.display = 'none';
+      document.getElementById('freeFilterCard').style.display = 'block';
+    }
+    function startTimerInterval() {
+      clearGlobalTimer();
+      timerId = setInterval(() => {
+        if (!session || session.paused) return;
+        session.secsLeft--;
+        if (session.secsLeft <= 0) { session.secsLeft = 0; updateSessionBar(); finishSession(true); }
+        else updateSessionBar();
+      }, 1000);
+    }
+    function updateSessionBar() {
+      if (!session) return;
+      const m = Math.floor(session.secsLeft / 60), s = session.secsLeft % 60;
+      document.getElementById('sessionTimer').textContent = `${m}:${String(s).padStart(2, '0')}`;
+      document.getElementById('sessionProgressText').textContent = `Question ${Math.min(currentIndex+1, session.total)} / ${session.total}`;
+      document.getElementById('sessionProgFill').style.width = `${(currentIndex / Math.max(1, session.total)) * 100}%`;
+      document.getElementById('btnPauseSession').textContent = session.paused ? 'Resume' : 'Pause';
+      const cp = document.getElementById('sessionComboPill');
+      cp.style.display = combo >= 2 ? 'inline-flex' : 'none'; cp.textContent = `⚡ ${combo}x`;
+    }
+
+    document.getElementById('btnStartSession').addEventListener('click', () => {
+      clearGlobalTimer();
+      const [wantMcq, wantSq] = MIX_SPECS[selMix][selMins];
+      const bySubj = QUESTIONS.filter(q => selSubj === 'all' || q.subject === selSubj);
+      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+      const mcqs = shuffle(bySubj.filter(q => q.type === 'mcq')).slice(0, wantMcq);
+      const sqs  = shuffle(bySubj.filter(q => q.type === 'short')).slice(0, wantSq);
+      currentPool = [...sqs, ...mcqs];
+      if (!currentPool.length) { showToast('No questions available.'); return; }
+      currentIndex = 0; hintLevel = 0; combo = 0; activeOptionOrderMap = {};
+      session = {
+        secsLeft: selMins * 60, paused: false, total: currentPool.length,
+        correct: 0, xpEarned: 0, topicAcc: {}, title: `${selMins}m • ${MIX_SPECS[selMix].label}`
+      };
+      document.getElementById('sessionTitle').textContent = session.title;
+      document.getElementById('sessionBar').style.display = 'flex';
+      document.getElementById('freeFilterCard').style.display = 'none';
+      updateSessionBar(); startTimerInterval(); switchTab('practice');
+    });
+    document.getElementById('btnPauseSession').addEventListener('click', () => {
+      if (!session) return;
+      session.paused = !session.paused;
+      if (session.paused) clearGlobalTimer(); else startTimerInterval();
+      updateSessionBar(); showToast(session.paused ? 'Session paused' : 'Session resumed');
+    });
+    document.getElementById('btnEndSession').addEventListener('click', () => {
+      if (!session) return;
+      openConfirmModal('End this session?', 'Your progress so far will be saved and you will see your Session Summary.', () => finishSession(false));
+    });
+    function finishSession(completed) {
+      clearGlobalTimer(); if (!session) return;
+      const summary = { ...session }; session = null;
+      document.getElementById('sessionBar').style.display = 'none';
+      document.getElementById('freeFilterCard').style.display = 'block';
+      if (completed) popConfetti();
+      document.getElementById('practiceArea').innerHTML = `
+        <div style="text-align:center; padding:18px 8px;">
+          <div style="font-size:44px;">${completed ? '🎉' : '✅'}</div>
+          <h2 style="margin:6px 0;">${completed ? 'Session Complete!' : 'Session Ended & Saved'}</h2>
+          <p style="color:var(--text-muted); margin:0 0 14px;">${summary.title}</p>
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="stat-tile"><div class="stat-val">${summary.correct} / ${summary.total}</div><div class="stat-lbl">Score</div></div>
+            <div class="stat-tile"><div class="stat-val" style="color:var(--teal);">+${summary.xpEarned} XP</div><div class="stat-lbl">XP Earned</div></div>
+            <div class="stat-tile"><div class="stat-val" style="color:var(--coral);">${state.mistakeVault.length}</div><div class="stat-lbl">Mistake Vault</div></div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="switchTab('hub')">Back to Hub</button>
+            <button class="btn btn-coral" onclick="retryAllMissed()">Review Mistakes</button>
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       PRACTICE ENGINE
+    ============================================================ */
+    let currentPool = [...QUESTIONS], currentIndex = 0, hintLevel = 0, combo = 0, activeOptionOrderMap = {};
+    function startTopicDrill(topicKey) {
+      stopTimerOnly();
+      currentPool = QUESTIONS.filter(q => q.topic === topicKey);
+      currentIndex = 0; hintLevel = 0; activeOptionOrderMap = {};
+      switchTab('practice');
+    }
+    function applyFreeFilters() {
+      const subj = document.getElementById('pfSubject').value;
+      const mix = document.getElementById('pfMix').value;
+      const st = document.getElementById('pfStatus').value;
+      currentPool = QUESTIONS.filter(q => {
+        if (subj !== 'all' && q.subject !== subj) return false;
+        if (mix === 'short_only' && q.type !== 'short') return false;
+        if (mix === 'mcq_warmup' && q.type !== 'mcq') return false;
+        if (st === 'unseen' && state.answered[q.id]) return false;
+        if (st === 'missed' && !state.mistakeVault.includes(q.id)) return false;
+        return true;
+      });
+      if (mix === 'exam_mix' || mix === 'short_only') currentPool.sort((a,b) => (a.type==='short'?0:1) - (b.type==='short'?0:1));
+      currentIndex = 0; hintLevel = 0; activeOptionOrderMap = {};
+      document.getElementById('poolInfo').textContent = `Showing ${currentPool.length} question(s)`;
+    }
+    ['pfSubject','pfMix','pfStatus'].forEach(id => document.getElementById(id).addEventListener('change', () => { applyFreeFilters(); renderPracticeQuestion(); }));
+
+    function getShuffledOptionOrder(q) {
+      if (activeOptionOrderMap[q.id]) return activeOptionOrderMap[q.id];
+      const opts = q.options || [], order = opts.map((_, i) => i);
+      const pinLastRe = /(All of the above|None of the above|以上皆是|以上皆非)/i;
+      const crossRefRe = /\b([ABCD])\s*(and|or|&)\s*([ABCD])\b|option\s*[ABCD]|只有\s*[ABCD]/i;
+      if (opts.some(o => crossRefRe.test(o))) { activeOptionOrderMap[q.id] = order; return order; }
+      const end = (opts.length > 1 && pinLastRe.test(opts[opts.length - 1])) ? order.length - 1 : order.length;
+      for (let i = end - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      activeOptionOrderMap[q.id] = order; return order;
+    }
+
+    function normalizeMath(s) {
+      return String(s || '').toLowerCase().replace(/\$|cm²|cm\^2|cm|m²|m\^2|m/g,'').replace(/\band\b/g,',').replace(/\s+/g,'').trim();
+    }
+    function checkMath(userVal, q) {
+      const list = q.answer || [];
+      if (q.listAnswer) {
+        const u = userVal.replace(/\band\b/gi,',').split(',').map(x=>normalizeMath(x)).filter(Boolean).sort().join(',');
+        return list.some(a => a.split(',').map(x=>normalizeMath(x)).filter(Boolean).sort().join(',') === u);
+      }
+      const nu = normalizeMath(userVal);
+      return list.some(a => normalizeMath(a) === nu);
+    }
+
+    function recordResult(q, status) {
+      if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+      state.topicStats[q.topic].total += 1;
+      if (q.type === 'short') { state.shortDone = (state.shortDone || 0) + 1; if (state.shortDone >= 10) unlockBadge('short_star'); }
+      const wasInVault = state.mistakeVault.includes(q.id);
+      let gained = 0;
+      if (status === 'full') {
+        state.topicStats[q.topic].correct += 1;
+        state.mistakeVault = state.mistakeVault.filter(id => id !== q.id);
+        combo++; gained = q.type === 'short' ? 20 : 12; state.xp += gained;
+        unlockBadge('first_spark'); if (wasInVault) unlockBadge('mistake_crusher'); playChime(true);
+      } else if (status === 'partial') {
+        state.topicStats[q.topic].correct += 0.5; gained = 8; state.xp += gained; playChime(true);
+      } else {
+        combo = 0; if (!state.mistakeVault.includes(q.id)) state.mistakeVault.push(q.id); playChime(false);
+      }
+      if (session) {
+        if (status === 'full') session.correct += 1;
+        session.xpEarned += gained;
+        if (!session.topicAcc[q.topic]) session.topicAcc[q.topic] = { correct: 0, total: 0 };
+        session.topicAcc[q.topic].total += 1;
+        if (status === 'full') session.topicAcc[q.topic].correct += 1;
+        updateSessionBar();
+      }
+      state.answered[q.id] = { correct: status === 'full', ts: Date.now() };
+      saveState(); updateChrome();
+    }
+
+    let padInkColor = '#1E3A8A', padErasing = false;
+    function initScratchpad() {
+      const c = document.getElementById('scratchCanvas'); if (!c) return;
+      const ctx = c.getContext('2d'), r = c.getBoundingClientRect();
+      if (r.width > 0) { c.width = r.width; c.height = 220; }
+      let drawing = false;
+      const pos = e => { const rc = c.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return { x: pt.clientX - rc.left, y: pt.clientY - rc.top }; };
+      c.addEventListener('pointerdown', e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); });
+      c.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.lineWidth = padErasing ? 18 : 2.8; ctx.lineCap = 'round'; ctx.strokeStyle = padErasing ? '#FFFDF8' : padInkColor; ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+      c.addEventListener('pointerup', () => drawing = false);
+      c.addEventListener('pointercancel', () => drawing = false);
+      document.getElementById('btnPadPen').onclick = () => { padErasing = false; showToast('Pen mode'); };
+      document.getElementById('btnPadErase').onclick = () => { padErasing = true; showToast('Eraser mode'); };
+      document.getElementById('btnPadClear').onclick = () => ctx.clearRect(0, 0, c.width, c.height);
+      document.querySelectorAll('.color-dot').forEach(d => d.onclick = () => {
+        document.querySelectorAll('.color-dot').forEach(x => x.classList.remove('active'));
+        d.classList.add('active'); padInkColor = d.dataset.col; padErasing = false;
+      });
+    }
+
+    function renderPracticeQuestion() {
+      const area = document.getElementById('practiceArea');
+      if (!currentPool.length) {
+        area.innerHTML = `<div style="text-align:center; padding:24px;"><h3>No questions match this filter</h3><p style="color:var(--text-muted);">Try switching Status back to "All Questions".</p></div>`;
+        return;
+      }
+      const q = currentPool[currentIndex];
+      const badgeMap = { math:'b-teal', chinese:'b-coral', english:'b-emerald', music:'b-violet', va:'b-amber' };
+      const lblMap = { math:'數學 Maths', chinese:'中文 Chinese', english:'英文 English', music:'音樂 Music', va:'視藝 VA' };
+      let html = `<div class="q-meta">
+        <span class="badge ${badgeMap[q.subject]||'b-gray'}">${lblMap[q.subject]||q.subject}</span>
+        <span class="badge b-gray">${q.type==='mcq'?'MCQ':'Short Q'}</span>
+        <span class="badge b-indigo">${q.topicName}</span>
+      </div><div class="q-text">${q.q}</div>`;
+      if (q.svg) html += `<div class="svg-box">${q.svg}</div>`;
+      if (q.subject === 'math' && q.type === 'short') {
+        html += `<div style="margin-bottom:10px;"><button type="button" class="btn btn-sm" id="btnTogglePad">✏️ Scratchpad (Draw Working)</button></div>
+        <div id="padWrap" class="scratch-wrap" style="display:none;">
+          <div class="scratch-bar">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="color-dot active" data-col="#1E3A8A" style="background:#1E3A8A;"></span>
+              <span class="color-dot" data-col="#111827" style="background:#111827;"></span>
+              <span class="color-dot" data-col="#DC2626" style="background:#DC2626;"></span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm" id="btnPadPen">Pen</button>
+              <button type="button" class="btn btn-sm" id="btnPadErase">Eraser</button>
+              <button type="button" class="btn btn-sm" id="btnPadClear">Clear</button>
+            </div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>`;
+      }
+      if (q.type === 'mcq') {
+        const letters = ['A','B','C','D'], order = getShuffledOptionOrder(q);
+        html += `<div class="mcq-options">` + order.map((origIdx, dispIdx) =>
+          `<button type="button" class="opt-btn" data-orig="${origIdx}"><span class="opt-key">${letters[dispIdx]}</span><span>${q.options[origIdx]}</span></button>`
+        ).join('') + `</div>`;
+      } else {
+        html += `<textarea id="shortInput" placeholder="Type your answer..."></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="btnCheckShort">Check Answer</button>
+          <button type="button" class="btn" id="btnHint">💡 Hint (${hintLevel}/3)</button>
+          <button type="button" class="btn" id="btnReveal">Show Model Answer</button>
+        </div><div id="hintsArea"></div><div id="rubricArea"></div>`;
+      }
+      html += `<div id="qFeedback"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <button type="button" class="btn btn-sm" id="btnSkipQ">⏭ Skip for Now</button>
+        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Item ${currentIndex + 1} / ${currentPool.length}</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnNextQ">Next →</button>
+      </div>`;
+      area.innerHTML = html;
+
+      if (document.getElementById('btnTogglePad')) {
+        document.getElementById('btnTogglePad').addEventListener('click', () => {
+          const w = document.getElementById('padWrap'); const show = w.style.display === 'none';
+          w.style.display = show ? 'block' : 'none'; if (show) initScratchpad();
+        });
+      }
+      if (q.type === 'mcq') {
+        const letters = ['A','B','C','D'], order = getShuffledOptionOrder(q), correctDisp = order.indexOf(q.ans);
+        area.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => {
+          const pick = Number(btn.dataset.orig), ok = pick === q.ans;
+          area.querySelectorAll('.opt-btn').forEach(b => {
+            b.disabled = true; const bo = Number(b.dataset.orig);
+            if (bo === q.ans) b.classList.add('correct'); else if (bo === pick && !ok) b.classList.add('wrong');
+          });
+          recordResult(q, ok ? 'full' : 'miss');
+          document.getElementById('qFeedback').innerHTML = `<div class="feedback-box ${ok?'ok':'err'}">
+            <strong>${ok ? '✅ Correct! +12 XP' : '❌ Added to Mistake Vault'}</strong><br/>
+            <strong>Correct Answer: [${letters[correctDisp]}] ${q.options[q.ans]}</strong><br/>${q.exp || ''}</div>`;
+        }));
+      } else {
+        document.getElementById('btnHint').addEventListener('click', () => {
+          if (q.hints && hintLevel < q.hints.length) {
+            hintLevel++; document.getElementById('btnHint').textContent = `💡 Hint (${hintLevel}/3)`;
+            document.getElementById('hintsArea').innerHTML = q.hints.slice(0, hintLevel).map((h, i) => `<div class="hint-item"><strong>Hint ${i+1}:</strong> ${h}</div>`).join('');
+          }
+        });
+        document.getElementById('btnCheckShort').addEventListener('click', () => {
+          const val = document.getElementById('shortInput').value.trim(); if (!val) { showToast('Type an answer first!'); return; }
+          const fb = document.getElementById('qFeedback');
+          if (q.answer) {
+            const ok = checkMath(val, q); recordResult(q, ok ? 'full' : 'miss');
+            fb.innerHTML = `<div class="feedback-box ${ok?'ok':'err'}"><strong>${ok?'✅ Correct! +20 XP':'❌ Check your working'}</strong><br/>Model Answer: <strong>${q.answer[0]}</strong><br/>${q.exp || ''}</div>`;
+          } else if (q.keywordGroups) {
+            const hit = [], miss = [];
+            q.keywordGroups.forEach(grp => {
+              const lv = val.toLowerCase();
+              if (grp.some(k => lv.includes(k.toLowerCase()))) hit.push(grp[0]); else miss.push(grp[0]);
+            });
+            const pct = hit.length / q.keywordGroups.length;
+            const status = pct >= 0.75 ? 'full' : pct >= 0.4 ? 'partial' : 'miss';
+            recordResult(q, status);
+            fb.innerHTML = `<div class="feedback-box ${status==='full'?'ok':status==='partial'?'warn':'err'}">
+              <strong>${status==='full'?'✅ Great! +20 XP':status==='partial'?'🟡 Almost! +8 XP':'❌ Needs Review'}</strong>
+              <div style="margin:6px 0;">${hit.map(k=>`<span class="kw-chip kw-hit">✓ ${k}</span>`).join('')}${miss.map(k=>`<span class="kw-chip kw-miss">! ${k}</span>`).join('')}</div>${q.exp || ''}</div>`;
+          }
+        });
+        document.getElementById('btnReveal').addEventListener('click', () => {
+          document.getElementById('rubricArea').innerHTML = `<div class="feedback-box" style="background:var(--bg-soft);">
+            <strong>Model Answer:</strong> ${q.exp || (q.answer && q.answer[0]) || ''}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn btn-emerald btn-sm" onclick="selfGrade('${q.id}','full')">Full Marks</button>
+              <button type="button" class="btn btn-amber btn-sm" onclick="selfGrade('${q.id}','partial')">Partial Credit</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="selfGrade('${q.id}','miss')">Needs Review</button>
+            </div></div>`;
+        });
+      }
+      document.getElementById('btnSkipQ').addEventListener('click', nextQ);
+      document.getElementById('btnNextQ').addEventListener('click', nextQ);
+      if (session) updateSessionBar();
+    }
+    window.selfGrade = (id, st) => { const q = QUESTIONS.find(x => x.id === id); if (q) { recordResult(q, st); showToast('Self-grade saved!'); } };
+    function nextQ() {
+      hintLevel = 0; if (currentPool[currentIndex]) delete activeOptionOrderMap[currentPool[currentIndex].id];
+      if (session) { currentIndex++; if (currentIndex >= session.total) { finishSession(true); return; } }
+      else currentIndex = (currentIndex + 1) % currentPool.length;
+      renderPracticeQuestion();
+    }
+
+    /* ============================================================
+       HEATMAP & MISTAKE VAULT
+    ============================================================ */
+    function renderHeatmap() {
+      const subjs = [
+        { id:'math', name:'數學 Mathematics (4A Ch.6–10 & 4B Ch.12–16, 18 + Prior)' },
+        { id:'chinese', name:'中文 Chinese Language' },
+        { id:'english', name:'英文 English Language' },
+        { id:'music', name:'音樂 Music' },
+        { id:'va', name:'視藝 Visual Arts' }
+      ];
+      document.getElementById('heatmapContainer').innerHTML = subjs.map(sg =>
+        `<h3 style="margin:14px 0 8px; font-size:15px;">${sg.name}</h3><div class="grid-3">` +
+        TOPICS.filter(t => t.subject === sg.id).map(t => {
+          const s = state.topicStats[t.key] || { correct: 0, total: 0 };
+          let cls = 'hm-neutral', val = 'Unattempted';
+          if (s.total > 0) {
+            const pct = Math.round((s.correct / s.total) * 100);
+            val = `${pct}% (${s.correct}/${s.total})`;
+            cls = pct >= 85 ? 'hm-green' : pct >= 60 ? 'hm-amber' : 'hm-red';
+          }
+          return `<div class="hm-tile ${cls}"><div style="font-size:13px;font-weight:800;">${t.label}</div><div style="font-size:17px;font-weight:800;">${val}</div><button type="button" class="btn btn-sm" onclick="startTopicDrill('${t.key}')">Drill</button></div>`;
+        }).join('') + `</div>`
+      ).join('');
+    }
+    function renderVault() {
+      const f = document.getElementById('vaultSubjFilter').value;
+      const items = state.mistakeVault.map(id => QUESTIONS.find(q => q.id === id)).filter(q => q && (f==='all' || q.subject===f));
+      const el = document.getElementById('vaultList');
+      if (!items.length) { el.innerHTML = `<div class="feedback-box ok">✨ Mistake Vault is empty — great job!</div>`; return; }
+      el.innerHTML = items.map(q => `<div class="seq-row">
+        <div style="flex:1; min-width:200px;"><span class="badge b-gray">${q.type==='mcq'?'MCQ':'Short Q'}</span> <span class="badge b-indigo">${q.topicName}</span><div style="font-size:13px;font-weight:700;margin-top:4px;">${q.q.slice(0,90)}</div></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="retrySingleMistake('${q.id}')">Retry</button>
+          <button type="button" class="btn btn-sm" onclick="removeMistake('${q.id}')">Remove</button>
+        </div></div>`).join('');
+    }
+    document.getElementById('vaultSubjFilter').addEventListener('change', renderVault);
+    window.retrySingleMistake = id => { const q = QUESTIONS.find(x => x.id === id); if (!q) return; stopTimerOnly(); currentPool = [q]; currentIndex = 0; hintLevel = 0; delete activeOptionOrderMap[id]; switchTab('practice'); };
+    window.removeMistake = id => { state.mistakeVault = state.mistakeVault.filter(x => x !== id); saveState(); renderVault(); renderHub(); };
+    window.retryAllMissed = () => {
+      const items = state.mistakeVault.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      if (!items.length) { showToast('No mistakes to review!'); return; }
+      stopTimerOnly(); currentPool = items; currentIndex = 0; hintLevel = 0; activeOptionOrderMap = {}; switchTab('practice');
+    };
+    document.getElementById('btnRetryAllMissed').addEventListener('click', window.retryAllMissed);
+
+    /* ============================================================
+       5 INTERACTIVE MINI-LABS
+    ============================================================ */
+    document.querySelectorAll('#labTabs .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#labTabs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      document.querySelectorAll('.lab-panel').forEach(panel => panel.style.display = panel.id === 'lab-' + p.dataset.lab ? 'block' : 'none');
+    }));
+    document.querySelectorAll('#numLabSubtabs .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#numLabSubtabs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      ['div','sieve','hcf'].forEach(k => document.getElementById('nsub-'+k).style.display = k === p.dataset.nsub ? 'block' : 'none');
+    }));
+
+    // Lab 1a: Divisibility Tester
+    function runDivTest() {
+      const n = Math.abs(Math.floor(Number(document.getElementById('divInput').value) || 0));
+      const last = n % 10;
+      const dSum = String(n).split('').reduce((a, b) => a + Number(b), 0);
+      const d2 = last % 2 === 0, d3 = dSum % 3 === 0, d5 = last === 0 || last === 5, d10 = last === 0;
+      document.getElementById('divOutput').innerHTML = `
+        <div class="grid-4">
+          <div class="stat-tile" style="border-color:${d2?'var(--emerald)':'var(--border)'}"><strong>÷ 2</strong><div class="stat-val" style="color:${d2?'var(--emerald)':'var(--danger)'}">${d2?'YES':'NO'}</div><div class="stat-lbl">Last digit: ${last}</div></div>
+          <div class="stat-tile" style="border-color:${d3?'var(--emerald)':'var(--border)'}"><strong>÷ 3</strong><div class="stat-val" style="color:${d3?'var(--emerald)':'var(--danger)'}">${d3?'YES':'NO'}</div><div class="stat-lbl">Digit sum: ${dSum}</div></div>
+          <div class="stat-tile" style="border-color:${d5?'var(--emerald)':'var(--border)'}"><strong>÷ 5</strong><div class="stat-val" style="color:${d5?'var(--emerald)':'var(--danger)'}">${d5?'YES':'NO'}</div><div class="stat-lbl">Last digit: ${last}</div></div>
+          <div class="stat-tile" style="border-color:${d10?'var(--emerald)':'var(--border)'}"><strong>÷ 10</strong><div class="stat-val" style="color:${d10?'var(--emerald)':'var(--danger)'}">${d10?'YES':'NO'}</div><div class="stat-lbl">Last digit: ${last}</div></div>
+        </div>`;
+      unlockBadge('factor_pro');
+    }
+    document.getElementById('btnTestDiv').addEventListener('click', runDivTest); runDivTest();
+
+    // Lab 1b: 1–100 Prime Sieve
+    const PRIMES_100 = new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]);
+    const TRAPS_100 = new Set([51,57,87,91,93]);
+    function getFactors(n) { const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i); return f; }
+    document.getElementById('sieveGrid').innerHTML = Array.from({length:100}, (_,i) => i+1).map(n =>
+      `<button type="button" class="sieve-cell ${n===1?'one':''}" id="sc_${n}" onclick="tapSieve(${n})">${n}</button>`
+    ).join('');
+    window.tapSieve = n => {
+      document.querySelectorAll('.sieve-cell').forEach(c => c.classList.remove('selected'));
+      document.getElementById('sc_'+n).classList.add('selected');
+      const fs = getFactors(n);
+      const kind = n === 1 ? 'NEITHER prime nor composite' : PRIMES_100.has(n) ? 'PRIME' : 'COMPOSITE';
+      const pairs = [];
+      for (let i = 1; i * i <= n; i++) if (n % i === 0) pairs.push(`${i}×${n/i}`);
+      document.getElementById('sieveInfo').innerHTML = `<strong>${n} is ${kind}</strong> • Factor pairs: ${pairs.join(', ')}`;
+      unlockBadge('factor_pro');
+    };
+    document.getElementById('btnSievePrimes').addEventListener('click', () => {
+      for (let i = 1; i <= 100; i++) document.getElementById('sc_'+i).classList.toggle('prime', PRIMES_100.has(i));
+    });
+    document.getElementById('btnSieveTraps').addEventListener('click', () => {
+      for (let i = 1; i <= 100; i++) document.getElementById('sc_'+i).classList.toggle('trap', TRAPS_100.has(i));
+    });
+    document.getElementById('btnSieveClear').addEventListener('click', () => {
+      document.querySelectorAll('.sieve-cell').forEach(c => c.classList.remove('prime','trap','selected'));
+    });
+
+    // Lab 1c: H.C.F. & L.C.M. Factor Lab
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function runFactorLab() {
+      const a = Math.max(2, Math.min(99, Math.floor(Number(document.getElementById('facA').value)||12)));
+      const b = Math.max(2, Math.min(99, Math.floor(Number(document.getElementById('facB').value)||25)));
+      const fa = getFactors(a), fb = getFactors(b), cf = fa.filter(x => fb.includes(x));
+      const hcf = gcd(a, b), lcm = (a * b) / hcf;
+      document.getElementById('factorOutput').innerHTML = `
+        <div class="feedback-box ${hcf===1?'ok':'warn'}" style="margin-top:0;margin-bottom:12px;">
+          <strong>H.C.F.(${a}, ${b}) = ${hcf}</strong> • <strong>L.C.M.(${a}, ${b}) = ${lcm}</strong><br/>
+          ${hcf===1 ? '🎉 Coprime! L.C.M. = Product ('+(a*b)+').' : 'Common factors exist, so L.C.M. < Product ('+(a*b)+').'}
+        </div>
+        <div class="grid-2">
+          <div class="stat-tile"><strong>Factors of ${a}</strong><div>${fa.map(x=>`<span class="num-chip ${x===hcf?'best':cf.includes(x)?'common':''}">${x}</span>`).join('')}</div></div>
+          <div class="stat-tile"><strong>Factors of ${b}</strong><div>${fb.map(x=>`<span class="num-chip ${x===hcf?'best':cf.includes(x)?'common':''}">${x}</span>`).join('')}</div></div>
+        </div>`;
+      unlockBadge('factor_pro');
+    }
+    document.querySelectorAll('#factorPresets .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#factorPresets .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      document.getElementById('facA').value = p.dataset.a; document.getElementById('facB').value = p.dataset.b; runFactorLab();
+    }));
+    document.getElementById('btnRunFactor').addEventListener('click', runFactorLab); runFactorLab();
+
+    // Lab 2: Quadrilateral & Shape Studio
+    const QUAD_INFO = {
+      para: { name:'Parallelogram', props:['2 pairs of parallel opposite sides','Opposite sides are equal','Opposite angles are equal','Diagonals bisect each other'] },
+      rect: { name:'Rectangle', props:['2 pairs of parallel opposite sides','4 RIGHT angles (90°)','Opposite sides are equal','Diagonals are equal in length'] },
+      rho:  { name:'Rhombus', props:['2 pairs of parallel opposite sides','ALL 4 sides are equal','Opposite angles are equal','Diagonals cross at 90°'] },
+      sq:   { name:'Square', props:['ALL 4 sides are equal','4 RIGHT angles (90°)','Is a Rectangle, Rhombus & Parallelogram','Diagonals are equal & cross at 90°'] }
+    };
+    function showQuad(k) {
+      const d = QUAD_INFO[k];
+      document.getElementById('quadInfo').innerHTML = `
+        <div class="stat-tile" style="background:var(--bg-soft);">
+          <strong style="font-size:17px; color:var(--teal);">${d.name}</strong>
+          <ul style="margin:8px 0 0; padding-left:18px; font-size:14px; line-height:1.7;">${d.props.map(p=>`<li>${p}</li>`).join('')}</ul>
+        </div>
+        <div class="stat-tile" style="justify-content:center; align-items:center;">
+          ${k==='rho'?SVGS.rhoTick:SVGS.rectDiag}
+        </div>`;
+    }
+    document.querySelectorAll('#quadButtons .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#quadButtons .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); showQuad(p.dataset.q);
+    }));
+    showQuad('para');
+
+    const FORM_SVGS = {
+      rect: { svg: SVGS.twoRightRect, txt: 'Joining 2 identical right-angled triangles along their slanted side (hypotenuse) forms a Rectangle (4 right angles).' },
+      para: { svg: `<svg width="250" height="130" viewBox="0 0 250 130"><polygon points="40,100 130,100 130,28" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/><polygon points="130,100 130,28 220,28" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/></svg>`, txt: 'Joining 2 identical right-angled triangles along an equal leg (flipped 180°) forms a Parallelogram.' },
+      iso:  { svg: `<svg width="250" height="130" viewBox="0 0 250 130"><polygon points="125,20 125,108 55,108" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/><polygon points="125,20 125,108 195,108" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/></svg>`, txt: 'Mirroring 2 identical right-angled triangles along a vertical leg forms an Isosceles Triangle.' },
+      rho:  { svg: SVGS.twoEq, txt: 'Joining 2 identical equilateral triangles along one side forms a Rhombus (4 equal sides, 60° & 120°).' }
+    };
+    function showForm(k) {
+      document.getElementById('formSvgBox').innerHTML = FORM_SVGS[k].svg;
+      document.getElementById('formExplain').textContent = FORM_SVGS[k].txt;
+    }
+    document.querySelectorAll('#formButtons .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#formButtons .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); showForm(p.dataset.f);
+    }));
+    showForm('rect');
+
+    // Lab 3: Music Sound Lab
+    document.getElementById('btnPlayMajor').addEventListener('click', () => { [261.63,329.63,392,523.25].forEach((f,i)=>playTone(f,i*0.26,0.34,0.15)); unlockBadge('music_ear'); });
+    document.getElementById('btnPlayMinor').addEventListener('click', () => { [261.63,311.13,392,523.25].forEach((f,i)=>playTone(f,i*0.28,0.36,0.15)); unlockBadge('music_ear'); });
+    document.getElementById('btnPlayLegato').addEventListener('click', () => { [261.63,329.63,392,523.25].forEach((f,i)=>playTone(f,i*0.28,0.34,0.14)); unlockBadge('music_ear'); });
+    document.getElementById('btnPlayStaccato').addEventListener('click', () => { [261.63,329.63,392,523.25].forEach((f,i)=>playTone(f,i*0.26,0.08,0.16)); unlockBadge('music_ear'); });
+    const MCARDS = [
+      { t:'Major & Minor (P.3)', d:'Major = bright & happy; Minor = gentle, serious, or sad.' },
+      { t:'Slur (P.9)', d:'Curved line connecting DIFFERENT pitches played smoothly (legato).' },
+      { t:'Ballet (P.26)', d:'Theatrical stage dance telling a story with music and costumes.' },
+      { t:'Overture (P.27)', d:'Opening orchestral piece before an opera, ballet, or musical.' },
+      { t:'Staccato (P.33)', d:'Short and detached notes marked with dots.' },
+      { t:'Legato (P.33)', d:'Smooth and connected notes.' }
+    ];
+    document.getElementById('musicFlipGrid').innerHTML = MCARDS.map((c,i) =>
+      `<div class="flip-card" id="mfc_${i}" onclick="this.classList.toggle('flipped'); this.querySelector('span').style.display=this.classList.contains('flipped')?'block':'none';">
+        <strong>${c.t}</strong><span style="font-size:13px;color:var(--text-muted);display:none;">${c.d}</span></div>`
+    ).join('');
+
+    // Lab 4: Chinese 便條 & 步移法
+    document.querySelectorAll('#chiLabSubtabs .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#chiLabSubtabs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      document.getElementById('chi-sub-note').style.display = p.dataset.sub==='note'?'block':'none';
+      document.getElementById('chi-sub-walk').style.display = p.dataset.sub==='walk'?'block':'none';
+    }));
+    const NOTE_PARTS = [
+      { id:'n1', text:'媽媽：', kind:'good', msg:'✓ 上款稱謂：正確！' },
+      { id:'n2', text:'我今天放學後（四時三十分）要去圖書館溫習，六時回家吃晚飯。', kind:'good', msg:'✓ 正文簡明：包含時間、地點及事項。' },
+      { id:'n3', text:'此致 敬祝 身體健康！', kind:'bad', msg:'✗ 錯誤！便條不需要正式祝頌語，應刪去！' },
+      { id:'n4', text:'妹妹上', kind:'good', msg:'✓ 下款署名：清晰簡潔。' },
+      { id:'n5', text:'一月三日', kind:'good', msg:'✓ 日期：清楚寫明。' }
+    ];
+    let checkedNote = new Set();
+    function renderNoteLab() {
+      const chip = i => `<span class="note-tag ${checkedNote.has(NOTE_PARTS[i].id)?NOTE_PARTS[i].kind:''}" onclick="tapNote(${i})">${NOTE_PARTS[i].text}</span>`;
+      document.getElementById('notePaper').innerHTML = `<div>${chip(0)}</div><div style="text-indent:2em;">${chip(1)}</div><div>${chip(2)}</div><div style="text-align:right;">${chip(3)}</div><div>${chip(4)}</div>`;
+    }
+    window.tapNote = i => {
+      const p = NOTE_PARTS[i]; checkedNote.add(p.id);
+      const b = document.getElementById('noteCheckSummary');
+      b.className = p.kind==='good'?'feedback-box ok':'feedback-box err'; b.innerHTML = `<strong>${p.msg}</strong>`;
+      renderNoteLab();
+    };
+    document.getElementById('btnResetNoteLab').addEventListener('click', () => { checkedNote.clear(); renderNoteLab(); });
+    renderNoteLab();
+
+    const WALK_TRUE = [
+      { id:'w1', text:'走進校門口，兩旁擺放着整齊的盆栽。', tr:'走進' },
+      { id:'w2', text:'穿過小花園，淡淡的花香迎面撲來。', tr:'穿過' },
+      { id:'w3', text:'來到操場，同學們正在開心地打籃球。', tr:'來到' },
+      { id:'w4', text:'往右望去，安靜明亮的圖書館就在眼前。', tr:'往右望去' }
+    ];
+    let walkOrder = [WALK_TRUE[2], WALK_TRUE[0], WALK_TRUE[3], WALK_TRUE[1]], showTransHL = false;
+    function renderWalk() {
+      document.getElementById('walkList').innerHTML = walkOrder.map((w, i) =>
+        `<div class="seq-row"><div style="flex:1;"><span class="badge b-teal">#${i+1}</span> ${showTransHL?w.text.replace(w.tr,`<span class="hl-trans">${w.tr}</span>`):w.text}</div>
+        <div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="moveWalk(${i},-1)">↑</button><button class="btn btn-sm" onclick="moveWalk(${i},1)">↓</button></div></div>`
+      ).join('');
+    }
+    window.moveWalk = (i, d) => { const j = i + d; if (j>=0 && j<4) { [walkOrder[i], walkOrder[j]] = [walkOrder[j], walkOrder[i]]; renderWalk(); } };
+    document.getElementById('btnCheckWalk').addEventListener('click', () => {
+      const ok = walkOrder.filter((w,i)=>w.id===WALK_TRUE[i].id).length;
+      const fb = document.getElementById('walkFeedback'); fb.style.display='block';
+      fb.className = ok===4?'feedback-box ok':'feedback-box warn';
+      fb.innerHTML = ok===4?'<strong>🎉 Perfect (4/4)!</strong> 校門口 → 小花園 → 操場 → 圖書館':`<strong>${ok}/4 correct.</strong>`;
+    });
+    document.getElementById('btnHighlightTrans').addEventListener('click', () => { showTransHL = !showTransHL; renderWalk(); });
+    document.getElementById('btnShuffleWalk').addEventListener('click', () => { walkOrder.sort(()=>Math.random()-0.5); renderWalk(); });
+    renderWalk();
+
+    // Lab 5: Warhol Pop Art Studio
+    const POP_PALETTES = [
+      { name:'Neon', bg:'#FF0080', fg:'#00F5D4', ac:'#FEE440' },
+      { name:'Retro', bg:'#00BBF9', fg:'#FF6B6B', ac:'#FFF3B0' },
+      { name:'Berry', bg:'#9B5DE5', fg:'#F15BB5', ac:'#00F5D4' },
+      { name:'Sunny', bg:'#FEE440', fg:'#3A0CA3', ac:'#FF595E' }
+    ];
+    let warholMotif = 'soup', selPanel = 0, panelPalettes = [0,1,2,3];
+    function motifSvg(t, p) {
+      if (t==='soup') return `<svg viewBox="0 0 100 100"><rect x="24" y="16" width="52" height="68" rx="6" fill="${p.fg}" stroke="#111" stroke-width="4"/><rect x="24" y="42" width="52" height="22" fill="${p.ac}" stroke="#111" stroke-width="3"/><text x="50" y="57" font-size="11" font-weight="900" fill="#111" text-anchor="middle">SOUP</text></svg>`;
+      if (t==='star') return `<svg viewBox="0 0 100 100"><polygon points="50,10 61,37 91,37 67,56 76,84 50,67 24,84 33,56 9,37 39,37" fill="${p.fg}" stroke="#111" stroke-width="4"/></svg>`;
+      if (t==='ball') return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="${p.fg}" stroke="#111" stroke-width="4"/><path d="M14,50 L86,50 M50,14 L50,86" stroke="${p.ac}" stroke-width="3.5"/></svg>`;
+      return `<svg viewBox="0 0 100 100"><polygon points="28,54 72,54 64,86 36,86" fill="${p.ac}" stroke="#111" stroke-width="4"/><path d="M22,54 Q50,16 78,54 Z" fill="${p.fg}" stroke="#111" stroke-width="4"/></svg>`;
+    }
+    function renderWarhol() {
+      document.getElementById('warholGrid').innerHTML = panelPalettes.map((pi, i) =>
+        `<div class="warhol-panel ${i===selPanel?'selected':''}" style="background:${POP_PALETTES[pi].bg};" onclick="selPanel=${i};renderWarhol();">${motifSvg(warholMotif, POP_PALETTES[pi])}</div>`
+      ).join('');
+    }
+    document.getElementById('warholPalettes').innerHTML = POP_PALETTES.map((p, i) =>
+      `<button class="pill" style="background:${p.bg};color:${i===3?'#111':'#fff'};border-color:#111;" onclick="panelPalettes[selPanel]=${i};unlockBadge('pop_artist');renderWarhol();">${p.name}</button>`
+    ).join('');
+    document.querySelectorAll('#warholMotifs .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#warholMotifs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); warholMotif = p.dataset.motif; renderWarhol();
+    }));
+    document.getElementById('btnRandomPop').addEventListener('click', () => { panelPalettes = panelPalettes.map(()=>Math.floor(Math.random()*POP_PALETTES.length)); unlockBadge('pop_artist'); renderWarhol(); });
+    renderWarhol();
+
+    /* ============================================================
+       SCOPE CHECKLIST (7 SUBJECTS + EXCLUDED MATHS NOTE)
+    ============================================================ */
+    let scopeFilter = 'all';
+    function renderScope() {
+      const q = (document.getElementById('scopeSearch').value || '').toLowerCase();
+      let tot = 0, ck = 0;
+      SCOPE_DATA.forEach(s => s.items.forEach((_, i) => { tot++; if (state.scopeChecked[`${s.id}_${i}`]) ck++; }));
+      const pct = tot ? Math.round((ck / tot) * 100) : 0;
+      document.getElementById('scopePctText').textContent = `${pct}% (${ck}/${tot})`;
+      document.getElementById('scopeProgBar').style.width = `${pct}%`;
+      document.getElementById('scopeList').innerHTML = SCOPE_DATA.filter(s => {
+        if (q && !s.name.toLowerCase().includes(q) && !s.items.some(i => i.toLowerCase().includes(q))) return false;
+        if (scopeFilter === 'ready' && s.tag !== 'ready') return false;
+        if (scopeFilter === 'need' && s.tag !== 'need') return false;
+        return true;
+      }).map(s => `<div class="scope-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <strong style="font-size:15px;">${s.name}</strong><span class="badge ${s.badge}">${s.status}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${s.meta}</div>
+        ${s.items.map((it, i) => {
+          const cid = `${s.id}_${i}`, checked = !!state.scopeChecked[cid];
+          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:5px 0;cursor:pointer;font-size:13px;">
+            <input type="checkbox" ${checked?'checked':''} onchange="state.scopeChecked['${cid}']=this.checked;saveState();renderScope();" style="width:20px;height:20px;flex-shrink:0;" />
+            <span style="${checked?'text-decoration:line-through;opacity:0.6;':''}">${it}</span>
+          </label>`;
+        }).join('')}
+        ${s.excluded ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-muted);color:var(--text-muted);font-size:12px;">ℹ️ ${s.excluded}</div>` : ''}
+      </div>`).join('');
+    }
+    document.getElementById('scopeSearch').addEventListener('input', renderScope);
+    document.querySelectorAll('#scopeFilters .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#scopeFilters .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); scopeFilter = p.dataset.sf; renderScope();
+    }));
+
+    /* INIT */
+    updateChrome(); updateLaunchPreview(); renderHub(); applyFreeFilters();
+  </script>
+</body>
+</html>
